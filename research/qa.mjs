@@ -1,5 +1,6 @@
-// QA for the landing page, desktop first: the load, each beat of the theatre, every section settled.
-// Fails (exit 1) on console errors, uncaught exceptions or horizontal overflow. Output: research/qa/
+// QA for the landing page, desktop first with a phone pass: the load, each beat of the theatre, every section settled.
+// Fails (exit 1) on console errors, uncaught exceptions, horizontal overflow, or a hero button below the first screen.
+// Output: research/qa/
 import { chromium } from '/Users/shivanshsingh/Professional/lurq/node_modules/playwright/index.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -33,6 +34,10 @@ async function run(label, opts, plan, file = 'index.html') {
   for (const t of plan.load) {
     await page.waitForTimeout(t - clock); clock = t;
     await page.screenshot({ path: path.join(OUT, `${label}-load-${t}.png`) });
+  }
+  if (file === 'index.html') {
+    const fold = await page.evaluate(() => Math.round(document.querySelector('.hero .btn').getBoundingClientRect().bottom - innerHeight));
+    if (fold > 0) errors.push(`[${label}] the hero button is ${fold}px below the first screen`);
   }
   for (const [name, go, ms] of plan.shots) {
     await go(page);
@@ -80,6 +85,24 @@ const calm = {
   load: [1500],
   shots: [['still', still, 0], ['beat-3', page => toBeat(page, 3), 900], ['how', page => toEl(page, '.c-cheat', 'center'), 900]],
 };
+// Phone (390x844): one column, the camera off, every card stacked.
+const phone = {
+  load: [800, 2500],
+  shots: [
+    ['painting', page => toEl(page, '.stage'), 900],
+    ['beat-3', page => toEl(page, '.beat[data-beat="3"]'), 600],
+    ['how', page => toEl(page, '#how'), 1200],
+    ...['read', 'inspect', 'cheat', 'rerun', 'sign', 'replay'].map(c => [`card-${c}`, page => toEl(page, `.c-${c}`), 9500]),
+    ['scorecard', page => toEl(page, '#scorecard'), 1500],
+    ['upstream', page => toEl(page, '.upstream', 'center'), 1200],
+    ['honesty', page => toEl(page, '#say'), 1500],
+    ['legend', page => toEl(page, '.legend'), 1500],
+    ['pricing', page => toEl(page, '#pricing'), 1500],
+    ['calc', page => toEl(page, '.calc', 'center'), 1200],
+    ['audit', page => toEl(page, '#audit'), 1500],
+    ['footer', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 1200],
+  ],
+};
 // The method page: top and bottom.
 const method = { load: [800], shots: [['end', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 300]] };
 
@@ -88,6 +111,7 @@ try {
   if (!only || only === 'lap') await run('lap', { viewport: { width: 1470, height: 830 } }, hero);
   if (!only || only === 'wide') await run('wide', { viewport: { width: 1920, height: 960 } }, hero);
   if (!only || only === 'calm') await run('calm', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, calm);
+  if (!only || only === 'phone') await run('phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true }, phone);
   if (!only || only === 'method') await run('method', { viewport: { width: 1440, height: 900 } }, method, 'method.html');
 } finally {
   await browser.close();

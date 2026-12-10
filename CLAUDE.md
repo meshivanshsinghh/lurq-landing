@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-Sample landing page for lurq's pivot (independent hack audits for RL environments). Static: `index.html`, `styles.css`, `main.js`. No build step, no dependencies. Serve with `python3 -m http.server 4321`. The design and the plan are in `PLAN.md`; read it before changing the look.
+Sample landing page for lurq's pivot (independent hack audits for RL environments). Static: `index.html`, `method.html`, `styles.css`, `main.js`. No build step, no dependencies. Serve with `python3 -m http.server 4321`. The design and the plan are in `PLAN.md`; read it before changing the look.
 
 ## Project rules
 
-- **Desktop first.** Mobile is not designed yet, so don't add breakpoints piecemeal.
+- **Desktop first, with a single-column fallback under 820px.** Every phone rule lives in the one `@media (max-width: 820px)` block near the end of `styles.css`, so don't add breakpoints piecemeal.
 - **Punctuation.** Never use em dashes in copy, comments or commit messages.
 - **Numbers.** No fabricated numbers.
   - Anything not measured yet shows as a blank, a skeleton or "Not run yet".
@@ -34,6 +34,6 @@ Touch only what you must. Match existing style. Remove only the orphans your own
 
 ### 4. Goal-driven execution
 Turn tasks into verifiable goals and loop until verified. For this repo the check is `node research/qa.mjs`.
-- **What it does:** screenshots the page at 1440x900, 1470x830 and 1920x960, mid-animation and settled, and with reduced motion.
-- **When it fails:** on console errors or horizontal overflow.
+- **What it does:** screenshots the page at 1440x900, 1470x830, 1920x960 and on a 390x844 phone, mid-animation and settled, with reduced motion, and the method page. `node research/qa.mjs phone` runs one pass.
+- **When it fails:** on console errors, horizontal overflow, a hero button below the first screen, or a painting that follows the mouse under reduced motion.
 - **What it can't judge:** layout. Look at the screenshots in `research/qa/` before calling a visual change done.

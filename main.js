@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = matchMedia('(max-width: 820px)'); // phones get a still painting, not the camera
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const inOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -95,11 +96,14 @@
     segs.forEach((s, j) => s.style.setProperty('--f', clamp(p - j, 0, 1).toFixed(3)));
     if (running) requestAnimationFrame(frame);
   };
+  let inView = false;
   const play = on => {
+    on = on && !phone.matches;
     if (on && !running) { running = true; last = 0; requestAnimationFrame(frame); }
     running = on;
   };
-  new IntersectionObserver(([e]) => play(e.isIntersecting)).observe(theatre);
+  new IntersectionObserver(([e]) => play(inView = e.isIntersecting)).observe(theatre);
+  phone.addEventListener('change', () => { measure(); play(inView); });
   addEventListener('pointermove', e => {
     if (calm || e.pointerType !== 'mouse') return; // no parallax with reduced motion
     mouse.tx = -(e.clientX / innerWidth - .5);
