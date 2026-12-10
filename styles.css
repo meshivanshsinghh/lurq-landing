@@ -156,25 +156,26 @@ p { text-wrap: pretty; }
 /* hero copy sits over the stage for the first screen */
 .hero {
   position: relative; z-index: 2; height: 100vh; margin-top: -100vh; display: flex; flex-direction: column;
-  padding: calc(var(--bar) + var(--nav) + clamp(20px, 5vh, 60px)) var(--m) clamp(24px, 4.5vh, 48px);
+  padding: calc(var(--bar) + var(--nav) + clamp(16px, 3.4vh, 44px)) var(--m) clamp(24px, 4.5vh, 48px);
 }
 .hero-copy { flex: none; }
 /* the category, in the first second: one line, hero only */
-.cat { margin-bottom: 22px; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cream-2); }
+.cat { margin-bottom: 20px; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cream-2); }
 .hero .ex { flex: none; }
-.h-hero { font: 400 clamp(48px, min(4.9vw, 8vh), 92px)/.97 var(--sans); letter-spacing: -.046em; color: var(--cream); }
+.h-hero { font: 400 clamp(48px, min(4.9vw, 7.6vh), 92px)/.97 var(--sans); letter-spacing: -.046em; color: var(--cream); }
 .ln { display: block; overflow: hidden; padding-bottom: .09em; margin-bottom: -.09em; }
 .ln > span { display: block; }
 .js .ln > span { transform: translateY(104%); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i) * 95ms + 240ms); }
 .js .in .ln > span { transform: none; }
-.lede { margin-top: 24px; max-width: 32em; font: 400 clamp(19px, 2.4vh, 21px)/1.43 var(--serif); color: var(--cream-2); }
-.cta-row { display: flex; align-items: center; gap: 30px; margin-top: 30px; }
+.lede { margin-top: 22px; max-width: 32em; font: 400 clamp(19px, 2.4vh, 21px)/1.43 var(--serif); color: var(--cream-2); }
+.cta-row { display: flex; align-items: center; gap: 30px; margin-top: 28px; }
+.cta-note { margin-top: 16px; max-width: 31em; font: 400 15px/1.45 var(--sans); color: var(--cream-3); }
 .js .rise { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
 .js .in .rise { opacity: 1; transform: none; }
 
 /* the example finding: the test, what we tried, the grade it got, our verdict */
 .ex {
-  width: min(600px, 43vw); margin-top: clamp(22px, 4.5vh, 56px); border-radius: 14px; overflow: hidden;
+  width: min(600px, 43vw); margin-top: clamp(18px, 3.4vh, 44px); border-radius: 14px; overflow: hidden;
   background: rgba(18, 22, 25, .84); box-shadow: 0 0 0 1px rgba(237, 235, 229, .09), 0 50px 100px -40px rgba(0, 0, 0, .85);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
@@ -202,14 +203,27 @@ p { text-wrap: pretty; }
 .js .ex.done .ex-verdict > * { opacity: 1; }
 .js .ex.done .ex-verdict .tag { animation: pop .45s var(--ease) both; }
 
-/* Short laptop screens (1366x768, or 1920x1080 at 125%): a tighter rhythm keeps the whole example above the fold. */
-@media (max-height: 760px) {
-  .hero { padding-top: calc(var(--bar) + var(--nav) + 22px); padding-bottom: 20px; }
-  .lede { margin-top: 18px; }
-  .hero .cta-row { margin-top: 22px; }
-  .ex { margin-top: 20px; }
+/* Laptop screens: a tighter rhythm keeps the whole example above the fold.
+   860px covers a 14" or 15" MacBook in Chrome; 800px covers a 13" MacBook Air, 1366x768 and 1920x1080 at 125%. */
+@media (max-height: 860px) {
+  .hero { padding-top: calc(var(--bar) + var(--nav) + 18px); }
+  .h-hero { font-size: min(4.9vw, 7.2vh); }
+  .hero .cta-row { margin-top: 24px; }
+  .ex { margin-top: 18px; }
   .ex-top { height: 36px; }
-  .ex-verdict { min-height: 44px; }
+}
+@media (max-height: 800px) {
+  .hero { padding-top: calc(var(--bar) + var(--nav) + 14px); padding-bottom: 16px; }
+  .cat { margin-bottom: 16px; }
+  .h-hero { font-size: min(4.9vw, 7vh); }
+  .lede { margin-top: 16px; }
+  .hero .cta-row { margin-top: 20px; }
+  .cta-note { margin-top: 12px; font-size: 14px; }
+  .ex { margin-top: 14px; }
+  .ex-top { height: 34px; }
+  .ex-row { margin-top: 8px; }
+  .ex-row:first-of-type { margin-top: 11px; }
+  .ex-verdict { min-height: 42px; margin-top: 10px; }
 }
 
 /* the five beats */
