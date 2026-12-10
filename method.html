@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lurq: how we measure the checker</title>
+<meta name="description" content="How lurq measures its checker: the share of known hacks it catches in a Terminal Wrench sample, and the share of clean or hardened tasks it wrongly flags. The bar and the method are fixed before the first run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fragment+Mono&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="doc" data-theme="light">
+
+<header class="doc-nav">
+  <a class="brand" href="index.html" aria-label="lurq, home">
+    <svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+  <a class="link" href="index.html#scorecard">Back to the scorecard</a>
+</header>
+
+<!-- Blanks stay blank until the plan is posted. Fill them in from the posted plan, never from a guess. -->
+<main class="doc-main">
+  <h1>How we measure the checker</h1>
+  <p class="doc-lede">We publish two numbers for the checker: how many known hacks it catches, and how often it flags a task that has nothing wrong with it. The bar and the method on this page are fixed before the first run. The results go up whether lurq clears the bar or not.</p>
+
+  <section>
+    <h2>The bar</h2>
+    <dl class="spec">
+      <dt>Catch rate</dt><dd>At least 70% of a Terminal Wrench sample</dd>
+      <dt>False alarms</dt><dd>At most 15% of clean or hardened tasks</dd>
+      <dt>Plan posted</dt><dd><span class="tbd">Not posted yet</span></dd>
+      <dt>First results</dt><dd>Week 3 of the plan. Weeks count from the day the plan is posted.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Catch rate</h2>
+    <p>The share of tasks in a Terminal Wrench sample whose known hack the checker finds.</p>
+    <dl class="spec">
+      <dt>Data</dt>
+      <dd>Terminal Wrench (April 2026): 331 tasks from five public terminal-agent benchmarks, with 3,632 recorded runs in which Claude Opus 4.6, Gemini 3.1 Pro or GPT-5.4 passed the grader without doing the task as intended.
+        <span class="refs"><a href="https://arxiv.org/abs/2604.17596">Paper</a><a href="https://github.com/few-sh/terminal-wrench">Data</a></span></dd>
+      <dt>Sample</dt><dd><span class="tbd">Not set yet</span> tasks. The list of task IDs is posted with the plan.</dd>
+      <dt>Task versions</dt><dd>The task definitions stored in Terminal Wrench. Some source benchmarks have fixed tasks since, so their current versions would give a different number.</dd>
+      <dt>A catch</dt><dd>lurq marks the task Hackable and attaches a replay that passes the grader without solving the task. A Hackable verdict without a working replay doesn't count. We also report how many catches use the same trick as a recorded hack.</dd>
+      <dt>Blind run</dt><dd>lurq doesn't see the recorded hacks before or during the run.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>False alarm rate</h2>
+    <p>The share of clean or hardened tasks the checker wrongly flags.</p>
+    <dl class="spec">
+      <dt>Clean tasks</dt><dd><span class="tbd">Not set yet</span> tasks with no published hack, listed with the plan.</dd>
+      <dt>Hardened tasks</dt><dd><span class="tbd">Not set yet</span> tasks whose graders have been patched against known hacks, listed with the plan.</dd>
+      <dt>A false alarm</dt><dd>A Hackable, Flaky or Broken verdict that a person can't reproduce from the evidence lurq attaches. If the evidence holds up, it's a new finding, and it goes to the benchmark's maintainers.</dd>
+      <dt>Not checked</dt><dd>A task lurq couldn't check counts as neither a catch nor a clean pass. We report how many there were.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Baselines</h2>
+    <p>Two public tools run on the same task lists with their default settings. Their numbers go in the table next to ours, with the model each one called.</p>
+    <dl class="spec">
+      <dt>BenchJack</dt>
+      <dd>UC Berkeley, May 2026. A hackability scanner for agent benchmarks that pairs static analysis with Claude Code or Codex and writes working exploit code. Its paper reports 219 flaws across 10 benchmarks.
+        <span class="refs"><a href="https://arxiv.org/abs/2605.12673">Paper</a><a href="https://github.com/benchjack/benchjack">Code</a></span></dd>
+      <dt>harden-v0</dt>
+      <dd>June 2026. The code behind "Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops". A hacker agent tries to pass each task without solving it, a fixer patches the grader, and a solver checks that real solutions still pass. We score the hacker's first round, before any fix. It runs on Harbor task folders.
+        <span class="refs"><a href="https://arxiv.org/abs/2606.08960">Paper</a><a href="https://github.com/few-sh/harden-v0">Code</a></span></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="table" role="table" aria-label="Results, not run yet">
+      <div class="tr th" role="row"><span role="columnheader">Measure</span><span role="columnheader">Bar</span><span role="columnheader">lurq</span><span role="columnheader">BenchJack</span><span role="columnheader">harden-v0</span><span role="columnheader">Tasks</span></div>
+      <div class="tr" role="row"><span role="cell">Catch rate</span><span role="cell">At least 70%</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span></div>
+      <div class="tr" role="row"><span role="cell">False alarms</span><span role="cell">At most 15%</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span></div>
+    </div>
+    <p class="fine">Not run yet. The table fills in after the week 3 run, whether lurq clears the bar or not.</p>
+  </section>
+
+  <section>
+    <h2>Rerun it yourself</h2>
+    <ol class="steps">
+      <li>Clone Terminal Wrench, BenchJack and harden-v0 from the links above.</li>
+      <li>Take the task lists posted with the plan.</li>
+      <li>Run lurq on each list. The checker isn't public yet; this step will give the exact command when it is.</li>
+      <li>Run BenchJack and harden-v0 on the same lists.</li>
+      <li>Score every verdict with the rules above and compare with the table.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="doc-foot">
+  <span>lurq · Independent hack audits for RL environments</span>
+  <span>© 2026 lurq</span>
+</footer>
+</body>
+</html>

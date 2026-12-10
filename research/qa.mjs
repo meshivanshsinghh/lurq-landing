@@ -23,12 +23,12 @@ const toBeat = (page, p) => page.evaluate(p => {
 }, p);
 const toEl = (page, sel, block = 'start') => page.evaluate(([s, b]) => document.querySelector(s).scrollIntoView({ block: b }), [sel, block]);
 
-async function run(label, opts, plan) {
+async function run(label, opts, plan, file = 'index.html') {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error') errors.push(`[${label}] console: ${m.text()}`); });
   page.on('pageerror', e => errors.push(`[${label}] pageerror: ${e.message}`));
-  await page.goto(URL_);
+  await page.goto(URL_.replace('index.html', file));
   let clock = 0;
   for (const t of plan.load) {
     await page.waitForTimeout(t - clock); clock = t;
@@ -72,12 +72,15 @@ const calm = {
   load: [1500],
   shots: [['beat-3', page => toBeat(page, 3), 900], ['how', page => toEl(page, '.c-cheat', 'center'), 900]],
 };
+// The method page: top and bottom.
+const method = { load: [800], shots: [['end', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 300]] };
 
 try {
   if (!only || only === 'desk') await run('desk', { viewport: { width: 1440, height: 900 } }, desk);
   if (!only || only === 'lap') await run('lap', { viewport: { width: 1470, height: 830 } }, hero);
   if (!only || only === 'wide') await run('wide', { viewport: { width: 1920, height: 960 } }, hero);
   if (!only || only === 'calm') await run('calm', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, calm);
+  if (!only || only === 'method') await run('method', { viewport: { width: 1440, height: 900 } }, method, 'method.html');
 } finally {
   await browser.close();
   server.kill();
