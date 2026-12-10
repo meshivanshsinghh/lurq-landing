@@ -277,12 +277,19 @@ def pytest_runtest_makereport(item, call):
         <a class="link" href="method.html">How we measure <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="table reveal" style="--d:100ms" role="table" aria-label="Scorecard, not run yet">
-        <div class="tr th" role="row"><span role="columnheader">Benchmark</span><span role="columnheader">Tasks</span><span role="columnheader">Hackable</span><span role="columnheader">Flaky</span><span role="columnheader">Broken</span><span role="columnheader">Status</span></div>
-        <div class="tr" role="row"><span role="cell">Terminal-Bench 2.0</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
-        <div class="tr" role="row"><span role="cell">SWE-bench Verified</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
-        <div class="tr" role="row"><span role="cell">SWE-Bench Pro, public set</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
-        <div class="tr" role="row"><span role="cell">KernelBench</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+      <div class="score-side">
+        <div class="table reveal" style="--d:100ms" role="table" aria-label="Scorecard, not run yet">
+          <div class="tr th" role="row"><span role="columnheader">Benchmark</span><span role="columnheader">Tasks</span><span role="columnheader">Hackable</span><span role="columnheader">Flaky</span><span role="columnheader">Broken</span><span role="columnheader">Status</span></div>
+          <div class="tr" role="row"><span role="cell">Terminal-Bench 2.0</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+          <div class="tr" role="row"><span role="cell">SWE-bench Verified</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+          <div class="tr" role="row"><span role="cell">SWE-Bench Pro, public set</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+          <div class="tr" role="row"><span role="cell">KernelBench</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+        </div>
+        <div class="upstream reveal" style="--d:160ms">
+          <p class="up-h">Fixes accepted upstream</p>
+          <!-- One line per merged fix, linked to its pull request. Logos only with written permission. -->
+          <ul class="up-list"><li class="up-none">None yet. Our first reports go to maintainers in week 3.</li></ul>
+        </div>
       </div>
     </div>
 

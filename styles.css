@@ -435,6 +435,11 @@ p { text-wrap: pretty; }
 .th { height: 46px; font: 400 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .sk { display: block; width: 34px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, rgba(17, 20, 23, .07) 0, rgba(17, 20, 23, .14) 40%, rgba(17, 20, 23, .07) 80%) 0 0 / 220% 100%; animation: shimmer 2.4s linear infinite; }
 .st { font: 400 11.5px/1 var(--mono); color: var(--ink-3); }
+.upstream { margin-top: 48px; }
+.up-h { font: 400 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.up-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.up-list li { padding: 16px 0; border-bottom: 1px solid var(--line); font: 400 17px/1.45 var(--serif); }
+.up-none { font-style: italic; color: var(--ink-3); }
 .found { margin-top: 130px; padding-top: 28px; border-top: 1px solid var(--line); }
 .found-h { font: 400 24px/1.2 var(--sans); letter-spacing: -.015em; color: var(--ink-2); }
 .found-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin-top: 46px; }
