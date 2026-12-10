@@ -318,40 +318,45 @@ def pytest_runtest_makereport(item, call):
   <!-- Pricing -->
   <section class="sheet pricing" id="pricing" data-theme="light">
     <div class="sec-head">
-      <h2 class="h2 reveal">Free to run.<br>$15 a task to sign.</h2>
+      <h2 class="h2 reveal">Free to try.<br>$15 a task to sign.</h2>
     </div>
     <div class="plans">
       <div class="plan reveal">
-        <p class="plan-k">Checker</p>
+        <p class="plan-k">Shadow audit</p>
         <p class="plan-price">Free</p>
-        <p class="plan-sub">Open source. Runs on your machines, so your tasks never leave them.</p>
+        <p class="plan-sub">For the first ten task builders. We run every check on your next delivery before it ships and show you what we would flag.</p>
         <ul class="plan-list">
           <li>Reads Harbor tasks, verifiers next</li>
           <li>Leak checks before anything runs</li>
           <li>Answer-key, do-nothing and rerun checks</li>
           <li>The scripted cheats from public research</li>
+          <li>An attacker model on every task</li>
         </ul>
-        <a class="link" href="mailto:contact@lurq.run?subject=Checker%20early%20access">In development. Ask for early access <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ink" href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a>
       </div>
       <div class="plan reveal" style="--d:100ms">
         <p class="plan-k">Signed audit</p>
         <p class="plan-price">$15<span>per task</span></p>
         <p class="plan-sub">$1,500 minimum. We run the checker on your private tasks, a person reviews every flag, and we sign the report.</p>
         <ul class="plan-list">
-          <li>Everything in the checker</li>
-          <li>An attacker model on every task</li>
+          <li>Every check in the shadow audit</li>
           <li>Human review of every flagged task</li>
           <li>A signed report your buyer can verify</li>
           <li>A fix for each problem we find</li>
         </ul>
-        <a class="btn btn-ink" href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a>
+        <a class="link" href="#sign">See a sample report <span aria-hidden="true">→</span></a>
       </div>
+    </div>
+    <div class="addon reveal">
+      <p class="plan-k">Continuous checks</p>
+      <div class="addon-r"><p class="addon-t">Every new task you add gets checked before it ships.</p><p class="addon-p">$2,500<span>a month</span></p></div>
     </div>
     <div class="calc reveal">
       <label class="calc-q" for="tasks">Delivering <output id="n-out">200</output> tasks to a lab at $1,000 each?</label>
       <input id="tasks" type="range" min="50" max="1000" step="10" value="200">
       <p class="calc-a">The audit costs <b id="a-out">$3,000</b>, about <b id="p-out">1.5%</b> of the <span id="c-out">$200,000</span> contract it protects.</p>
     </div>
+    <p class="fine reveal">Difficulty measurement, which runs real model attempts to estimate how often a task gets solved, is billed at our compute cost plus 30%.</p>
   </section>
 
   <!-- Closing -->

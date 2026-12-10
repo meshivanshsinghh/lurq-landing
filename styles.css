@@ -473,9 +473,14 @@ p { text-wrap: pretty; }
 .plan-list li { display: flex; align-items: center; gap: 14px; height: 50px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .plan-list li::before { content: ""; width: 5px; height: 10px; margin: -3px 4px 0 5px; border-right: 1.6px solid var(--ink-2); border-bottom: 1.6px solid var(--ink-2); transform: rotate(45deg); flex: none; }
 .plan .link, .plan .btn { align-self: flex-start; margin-top: auto; }
+.addon { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.addon-r { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; padding-left: 60px; }
+.addon-t { font: 400 20px/1.42 var(--serif); color: var(--ink-2); }
+.addon-p { flex: none; display: flex; align-items: baseline; white-space: nowrap; font: 300 48px/1 var(--sans); letter-spacing: -.045em; }
+.addon-p span { margin-left: 12px; font: italic 400 20px/1 var(--serif); letter-spacing: 0; color: var(--ink-2); }
 .calc {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 22px 64px;
-  margin-top: 80px; padding: 30px 34px; border-radius: 18px; background: var(--paper-2);
+  margin-top: 64px; padding: 30px 34px; border-radius: 18px; background: var(--paper-2);
 }
 .calc-q { font: 400 18px/1.3 var(--sans); letter-spacing: -.01em; }
 .calc-q output { font-weight: 600; font-variant-numeric: tabular-nums; }
