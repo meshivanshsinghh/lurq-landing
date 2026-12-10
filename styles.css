@@ -159,6 +159,8 @@ p { text-wrap: pretty; }
   padding: calc(var(--bar) + var(--nav) + clamp(20px, 5vh, 60px)) var(--m) clamp(24px, 4.5vh, 48px);
 }
 .hero-copy { flex: none; }
+/* the category, in the first second: one line, hero only */
+.cat { margin-bottom: 22px; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cream-2); }
 .hero .ex { flex: none; }
 .h-hero { font: 400 clamp(48px, min(4.9vw, 8vh), 92px)/.97 var(--sans); letter-spacing: -.046em; color: var(--cream); }
 .ln { display: block; overflow: hidden; padding-bottom: .09em; margin-bottom: -.09em; }
