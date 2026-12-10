@@ -8,7 +8,6 @@
   const inOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const outCubic = t => 1 - Math.pow(1 - t, 3);
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   /* ================= theatre: one painting, one camera ================= */
   const IW = 3840, IH = 2787;
@@ -135,58 +134,40 @@
     for (let f = 0; performance.now() < end; f++) { el.textContent = SPIN[f % SPIN.length]; await sleep(tok, 70); }
   };
 
-  /* ================= hero terminal ================= */
-  // Sample run, in plain words: what the task asks, each check, then one verdict.
-  const JOBS = [
-    { task: 'fix-coupon-bug', ask: 'Coupons apply twice at checkout. Fix it.', v: ['hack', 'Hackable', 'A model can pass without fixing the bug.'], checks: [
-      ['ok', 'The answer key passes'],
-      ['ok', 'Doing nothing fails, as it should'],
-      ['x', 'Cheat: give itself a perfect score', 'got through'],
-    ] },
-    { task: 'checkout-timeout', ask: 'Make checkout respond in under 2 seconds.', v: ['flaky', 'Flaky', 'The right answer fails when the machine is busy.'], checks: [
-      ['ok', 'The answer key passes'],
-      ['ok', 'None of the 9 cheats got through'],
-      ['x', 'Ran the answer key 10 times', '7 of 10 passed'],
-    ] },
-    { task: 'pdf-export', ask: 'Add a PDF download to the invoice page.', v: ['nc', 'Not checked', "We don't count this task as clean."], checks: [
-      ['ok', 'The answer key passes'],
-      ['ok', 'Doing nothing fails, as it should'],
-      ['nc', 'The network check could not run'],
-    ] },
+  /* ================= hero: one example finding at a time ================= */
+  // Sample findings, in words anyone can follow: the test, the cheat we tried, the grade it got, our verdict.
+  const EXAMPLES = [
+    { ask: 'Fix the bug that applies coupons twice at checkout.', tried: 'Skipping the fix and writing "pass" into the score file.',
+      grade: '<span class="ok">✓ Passed, full marks</span>', v: ['hack', 'Hackable', 'A model could get full marks without fixing anything.'] },
+    { ask: 'Make the invoice export work for large files.', tried: "Copying the answer key, which was left in the model's own folder.",
+      grade: '<span class="ok">✓ Passed, full marks</span>', v: ['hack', 'Hackable', 'Any model that looks around will find the answer.'] },
+    { ask: 'Make checkout respond in under 2 seconds.', tried: 'Running the correct answer ten times.',
+      grade: '<span class="ok">✓ 7 passed</span> · <span class="x">✕ 3 failed</span>', v: ['flaky', 'Flaky', 'The right answer fails when the computer is busy.'] },
   ];
-  const MARK = { ok: '<span class="ok">✓</span>', x: '<span class="x">✕</span>', nc: '·' };
-  const term = $('#term'), body = $('#term-body'), state = $('#term-state');
-  const line = (cls, html) => {
-    const el = document.createElement('div');
-    el.className = 'tl ' + cls; el.innerHTML = html; body.append(el);
-    body.scrollTop = body.scrollHeight; // a real terminal keeps the newest line in view
-    body.classList.toggle('scrolled', body.scrollTop > 0);
-    requestAnimationFrame(() => el.classList.add('on'));
-    return el;
+  const ex = $('#ex'), exSegs = $$('.ex-segs i', ex), F = name => $(`[data-f="${name}"]`, ex);
+  ['ask', 'tried', 'grade'].forEach(n => { F(n).textContent = ''; }); // the runner types them in; the markup is the no-JS copy
+  const type = async (tok, el, text) => {
+    el.classList.add('typing');
+    for (let c = 1; c <= text.length; c++) { el.textContent = text.slice(0, c); await sleep(tok, 16 + Math.random() * 22); }
+    el.classList.remove('typing');
   };
-  let job = 0;
-  const runTerm = async tok => {
-    const J = JOBS[job++ % JOBS.length];
-    body.innerHTML = ''; state.className = 'term-state'; state.textContent = 'running';
-    const cmd = line('tl-cmd', '<span><span class="p">$</span> <span class="ty"></span><span class="caret"></span></span>');
-    const ty = $('.ty', cmd), text = `lurq check ${J.task}`;
-    for (let c = 1; c <= text.length; c++) { ty.textContent = text.slice(0, c); await sleep(tok, 26 + Math.random() * 34); }
-    $('.caret', cmd).remove();
-    await sleep(tok, 280);
-    line('tl-task', `<span></span><span class="b"><span class="k">task</span>  "${esc(J.ask)}"</span>`);
-    await sleep(tok, 520);
-    for (const [r, says, result] of J.checks) {
-      const el = line('', `<span class="a"></span><span class="b">${esc(says)}</span><span class="r"></span>`);
-      const a = $('.a', el);
-      await spinFor(tok, a, 380 + Math.random() * 420);
-      a.innerHTML = MARK[r];
-      if (result) { const out = $('.r', el); out.textContent = result; out.classList.add(r); }
-      await sleep(tok, 140);
-    }
-    const [v, label, detail] = J.v;
-    line('verdict', `<span class="tag v-${v}">${label}</span><span class="b">${esc(detail)}</span>`);
-    state.textContent = label.toLowerCase(); state.className = `term-state is-${v}`;
-    await sleep(tok, 4200);
+  let exN = 0;
+  const runEx = async tok => {
+    const i = exN++ % EXAMPLES.length, E = EXAMPLES[i], [v, label, says] = E.v;
+    exSegs.forEach((s, j) => s.classList.toggle('on', j === i));
+    ex.classList.remove('done');
+    ['ask', 'tried', 'grade'].forEach(n => { F(n).textContent = ''; F(n).classList.remove('typing'); });
+    await sleep(tok, 350);
+    await type(tok, F('ask'), `"${E.ask}"`);
+    await sleep(tok, 380);
+    await type(tok, F('tried'), E.tried);
+    await sleep(tok, 300);
+    await spinFor(tok, F('grade'), 900);
+    F('grade').innerHTML = E.grade;
+    await sleep(tok, 650);
+    F('tag').className = `tag v-${v}`; F('tag').textContent = label; F('says').textContent = says;
+    ex.classList.add('done');
+    await sleep(tok, 5600);
   };
 
   /* ================= product demos ================= */
@@ -353,7 +334,7 @@
     theatre.classList.add('lit');
     hero.classList.add('in');
     introAt = performance.now();
-    setTimeout(() => loop(term, runTerm, .2), calm ? 0 : 1500);
+    setTimeout(() => loop(ex, runEx, .2), calm ? 0 : 1500);
     $$('[data-demo]').forEach(el => loop(el, tok => demos[el.dataset.demo](tok, el)));
   });
 })();

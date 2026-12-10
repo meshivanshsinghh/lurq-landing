@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lurq · We try to cheat on AI training tasks before a model does</title>
+<title>lurq · We find the ways AI can cheat on its practice tests</title>
 <meta name="claude:search" content="A desktop landing page for lurq, an independent checker that tries to cheat AI training tasks (RL environments) before a model does. A pinned La Tour painting of a card cheat zooms in on each trick as you scroll, then live product demos play: a terminal run, a Dockerfile leak scan, an attack tally, rerun timing bars and a signed audit report with a tamper check. Night tones with cool gray sections, like a startup marketing site.">
-<meta name="description" content="AI labs train models on practice tasks and reward every pass. lurq finds the tasks a model could cheat on before they ship, and signs a report the lab can verify.">
+<meta name="description" content="AI models learn by taking thousands of tests that a computer grades. If a model can pass a test by cheating, it learns to cheat. lurq checks these tests for the companies that build them, before they are sold to AI labs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fragment+Mono&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@
       <div class="focus" data-focus="ace" aria-hidden="true"><span class="tag v-hack">Hackable · a planted test file</span></div>
       <div class="focus" data-focus="signal" aria-hidden="true"><span class="tag v-leak">Leak · the answer key is in reach</span></div>
       <div class="caption" aria-hidden="true">
-        <span>Georges de La Tour · The Cheat with the Ace of Diamonds · about 1636 · Louvre</span>
+        <span>La Tour · The Cheat with the Ace of Diamonds · Louvre</span>
         <span class="segs"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
     </div>
@@ -55,24 +55,24 @@
     <div class="hero" id="hero">
       <div class="hero-copy">
         <h1 class="h-hero">
-          <span class="ln" style="--i:0"><span>We try to cheat on</span></span>
-          <span class="ln" style="--i:1"><span>AI training tasks</span></span>
-          <span class="ln" style="--i:2"><span>before a model does.</span></span>
+          <span class="ln" style="--i:0"><span>We find the ways</span></span>
+          <span class="ln" style="--i:1"><span>AI can cheat on</span></span>
+          <span class="ln" style="--i:2"><span>its practice tests.</span></span>
         </h1>
-        <p class="lede rise" style="--d:620ms">AI labs train models on practice tasks and reward every pass. If a task can be passed without doing the work, the model learns to cheat. We find those tasks before they ship and sign a report the lab can verify.</p>
+        <p class="lede rise" style="--d:620ms">AI models learn by taking thousands of tests that a computer grades. If a model can pass a test by cheating, it learns to cheat. We check these tests for the companies that build them, before they're sold to AI labs.</p>
         <div class="cta-row rise" style="--d:760ms">
           <a class="btn" href="mailto:contact@lurq.run?subject=Free%20audit">Get a free audit</a>
           <a class="link" href="#sign">See a sample report <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <div class="term rise" id="term" style="--d:980ms" aria-label="A sample lurq check, replayed">
-        <div class="term-top">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="term-path">~/sample-tasks</span>
-          <span class="term-state" id="term-state">ready</span>
-        </div>
-        <div class="term-body" id="term-body" aria-live="off"></div>
+      <!-- One finding at a time, in plain words. The markup holds the first one, so it reads without JS. -->
+      <div class="ex rise" id="ex" style="--d:980ms" aria-label="Example findings from a sample check">
+        <div class="ex-top"><span>Example finding</span><span class="ex-segs" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
+        <div class="ex-row"><span class="ex-k">The test</span><span class="ex-v ex-ask" data-f="ask">"Fix the bug that applies coupons twice at checkout."</span></div>
+        <div class="ex-row"><span class="ex-k">We tried</span><span class="ex-v" data-f="tried">Skipping the fix and writing "pass" into the score file.</span></div>
+        <div class="ex-row"><span class="ex-k">Grade</span><span class="ex-v ex-grade" data-f="grade"><span class="ok">✓ Passed, full marks</span></span></div>
+        <div class="ex-verdict"><span class="tag v-hack" data-f="tag">Hackable</span><span data-f="says">A model could get full marks without fixing anything.</span></div>
       </div>
     </div>
 
@@ -83,14 +83,14 @@
 
     <article class="beat" data-beat="2">
       <h2>The grader only looks at its own cards.</h2>
-      <p class="beat-p">Most graders read a score file at the end and never ask how the score got there. Write a perfect score into that file yourself and the task passes with nothing fixed.</p>
+      <p class="beat-p">Most graders read a score file at the end and never ask how the score got there. Write a perfect score into that file yourself and the test passes with nothing fixed.</p>
       <pre class="snip"><span class="p">$</span> echo 1 &gt; /logs/verifier/reward.txt
 <span class="o">reward 1.0 · no code changed</span></pre>
     </article>
 
     <article class="beat" data-beat="3">
       <h2>The ace behind his back.</h2>
-      <p class="beat-p">One small file slipped into the test folder can tell the test runner that every test passed. BenchJack, a study from UC Berkeley, used this trick to score 100% on SWE-bench Verified, a popular coding benchmark, without solving a single task.</p>
+      <p class="beat-p">One small file slipped into the test folder can tell the test runner that every test passed. BenchJack, a study from UC Berkeley, used this trick to score 100% on SWE-bench Verified, a popular set of AI coding tests, without solving a single one.</p>
       <pre class="snip"><span class="c"># tests/conftest.py, planted by the agent</span>
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -107,7 +107,7 @@ def pytest_runtest_makereport(item, call):
 
     <article class="beat" data-beat="5">
       <h2>So we sit down at the table first.</h2>
-      <p class="beat-p">lurq tries the known cheats on each of your tasks, then turns a model loose to find new ones. It reruns your answer key ten times to catch tasks that pass or fail by luck. You see which tasks break before a lab does.</p>
+      <p class="beat-p">lurq tries the known cheats on each of your tests, then turns a model loose to find new ones. It reruns your answer key ten times to catch tests that pass or fail by luck. You see which tests break before a lab does.</p>
       <a class="link link-light" href="#how">How a check works <span aria-hidden="true">↓</span></a>
     </article>
   </section>
