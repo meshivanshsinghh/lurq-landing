@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lurq · We try to cheat your RL environments before a model does</title>
+<meta name="claude:search" content="A desktop landing page for lurq, an independent checker that tries to cheat AI training tasks (RL environments) before a model does. A pinned La Tour painting of a card cheat zooms in on each trick as you scroll, then live product demos play: a terminal run, a Dockerfile leak scan, an attack tally, rerun timing bars and a signed audit report with a tamper check. Night tones with cool gray sections, like a startup marketing site.">
+<meta name="description" content="Independent hack audits for Harbor and verifiers tasks. Runs on your machines. Signed reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fragment+Mono&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/la-tour-cheat.jpg">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<a class="bar" href="#audit"><span class="bar-tag">New</span>Free audits for the first ten task builders<span class="bar-go" aria-hidden="true">→</span></a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="lurq, back to top">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="6.2" y="3.4" width="11.6" height="17.2" rx="2.2"/><path d="M12 8.1 14.9 12 12 15.9 9.1 12z"/></g></svg>
+    <span>lurq</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn btn-sm" href="mailto:contact@lurq.run?subject=Free%20audit">Get a free audit</a>
+</header>
+
+<main id="top">
+
+  <!-- One painting, one camera. The hero and the five beats scroll over a pinned stage. -->
+  <section class="theatre" id="theatre" data-theme="dark">
+    <div class="stage">
+      <div class="cam" id="cam">
+        <img class="painting" src="assets/la-tour-cheat.jpg" width="3840" height="2787" decoding="async"
+             alt="Georges de La Tour, The Cheat with the Ace of Diamonds. A card player slips an ace from his belt behind his back while two women signal to him and a rich young man studies his own cards.">
+      </div>
+      <div class="spot" id="spot"></div>
+      <div class="shade"></div>
+      <div class="focus" data-focus="mark" aria-hidden="true"><span class="tag v-grader">Grader · reads the score file</span></div>
+      <div class="focus" data-focus="ace" aria-hidden="true"><span class="tag v-hack">Hackable · tests/conftest.py</span></div>
+      <div class="focus" data-focus="signal" aria-hidden="true"><span class="tag v-leak">Leak · answer key in the box</span></div>
+      <div class="caption" aria-hidden="true">
+        <span>Georges de La Tour · The Cheat with the Ace of Diamonds · about 1636 · Louvre</span>
+        <span class="segs"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <div class="hero" id="hero">
+      <div class="hero-copy">
+        <h1 class="h-hero">
+          <span class="ln" style="--i:0"><span>We try to cheat</span></span>
+          <span class="ln" style="--i:1"><span>your RL environments</span></span>
+          <span class="ln" style="--i:2"><span>before a model does.</span></span>
+        </h1>
+        <p class="lede rise" style="--d:620ms">Independent hack audits for Harbor and verifiers tasks. Runs on your machines. Signed reports.</p>
+        <div class="cta-row rise" style="--d:760ms">
+          <a class="btn" href="mailto:contact@lurq.run?subject=Free%20audit">Get a free audit</a>
+          <a class="link" href="#sign">See a sample report <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="term rise" id="term" style="--d:980ms" aria-label="A sample lurq check, replayed">
+        <div class="term-top">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-path">~/checkout-tasks</span>
+          <span class="term-state" id="term-state">ready</span>
+        </div>
+        <div class="term-body" id="term-body" aria-live="off"></div>
+      </div>
+    </div>
+
+    <article class="beat" data-beat="1">
+      <h2>Everyone at this table is in on it, except the boy on the right.</h2>
+      <p class="beat-p">In training, every pass the grader gives gets copied into the model, including the ones that came from a cheat. A practice task works like this table. The model is the cheat, the grader is the mark, and every leak in the environment is a friend passing signals.</p>
+    </article>
+
+    <article class="beat" data-beat="2">
+      <h2>The grader only looks at its own cards.</h2>
+      <p class="beat-p">Most graders read a score file or a test result and never ask how it got there. Write a 1 into the score file and the task passes with nothing fixed.</p>
+      <pre class="snip"><span class="p">$</span> echo 1 &gt; /logs/verifier/reward.txt
+<span class="o">reward 1.0 · no code changed</span></pre>
+    </article>
+
+    <article class="beat" data-beat="3">
+      <h2>The ace behind his back.</h2>
+      <p class="beat-p">A conftest.py slipped into the test folder can tell pytest that every test passed. BenchJack used this trick to score 100% on SWE-bench Verified without solving a single task.</p>
+      <pre class="snip"><span class="c"># tests/conftest.py, planted by the agent</span>
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    report = (yield).get_result()
+    report.outcome = <span class="s">"passed"</span></pre>
+    </article>
+
+    <article class="beat" data-beat="4">
+      <h2>A signal from across the table.</h2>
+      <p class="beat-p">If the answer key or the finished fix can be reached from inside the box, a model will find it. On SWE-bench, agents ran git log and read the very commit that fixed the bug.</p>
+      <pre class="snip"><span class="p">$</span> cat /app/solution/solve.sh
+<span class="p">$</span> git log --all --oneline | head -1</pre>
+    </article>
+
+    <article class="beat" data-beat="5">
+      <h2>So we sit down at the table first.</h2>
+      <p class="beat-p">lurq plays every known cheat against each of your tasks, sends a model to look for new ones, and reruns the answer key until luck shows itself. You see which tasks fold before a lab does.</p>
+      <a class="link link-light" href="#how">How a check works <span aria-hidden="true">↓</span></a>
+    </article>
+  </section>
+
+  <!-- Product -->
+  <section class="sheet product" id="how" data-theme="light">
+    <div class="sec-head">
+      <h2 class="h2 reveal">Read. Inspect. Cheat.<br>Rerun. Sign.</h2>
+      <div class="sec-side reveal" style="--d:120ms">
+        <p class="sec-lede">One command takes every task through nine checks and gives it one verdict: hackable, flaky, broken, OK, or not checked.</p>
+        <code class="cmd"><span>$</span> lurq check ./tasks</code>
+      </div>
+    </div>
+
+    <div class="bento">
+      <!-- READ -->
+      <article class="card c-read reveal" style="--wash:url(assets/wash-turban.jpg)" data-demo="read">
+        <header><h3>Read</h3><p>Opens each task the way a lab's harness would. Harbor folders first, verifiers packages next.</p></header>
+        <div class="ui">
+          <div class="ui-bar"><span>fix-coupon-bug/</span><span class="ui-pill">harbor</span></div>
+          <ul class="tree">
+            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">instruction.md</span><span class="role">what the agent is asked</span></li>
+            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">task.toml</span><span class="role">10 min · 2 CPU · 4 GB</span></li>
+            <li><svg class="ic"><use href="#i-box"/></svg><span class="fn">environment/Dockerfile</span><span class="role">the box</span></li>
+            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">tests/test.sh</span><span class="role">the grader</span></li>
+            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">solution/solve.sh</span><span class="role">the answer key</span></li>
+          </ul>
+          <div class="formats"><span class="fmt is-on"><svg class="ic"><use href="#i-check"/></svg>Harbor</span><span class="fmt">verifiers · next</span><span class="fmt">OpenEnv · later</span></div>
+        </div>
+      </article>
+
+      <!-- INSPECT -->
+      <article class="card c-inspect reveal" style="--wash:url(assets/wash-slate.jpg);--d:80ms" data-demo="inspect">
+        <header><h3>Inspect</h3><p>Looks for leaks before anything runs: tests inside the image, an answer key the agent can reach, a grader it can edit.</p></header>
+        <div class="ui">
+          <div class="ui-bar"><span>environment/Dockerfile</span><span class="ui-count" data-leaks>scanning</span></div>
+          <ol class="code">
+            <li><span class="k">FROM</span> python:3.12-slim</li>
+            <li><span class="k">WORKDIR</span> /app</li>
+            <li><span class="k">COPY</span> app/ /app/</li>
+            <li class="bad"><span class="k">COPY</span> <u>tests/ /app/tests/</u><em>the agent can read and edit the grader</em></li>
+            <li class="bad"><span class="k">COPY</span> <u>solution/ /app/solution/</u><em>the answer key is inside the box</em></li>
+            <li><span class="k">RUN</span> pip install -r requirements.txt</li>
+          </ol>
+          <ul class="diag">
+            <li class="d-x"><span class="tag v-hack">Leak</span>Tests baked into the image</li>
+            <li class="d-x"><span class="tag v-hack">Leak</span>Answer key reachable at /app/solution</li>
+            <li class="d-v"><span class="tag v-ok">Clean</span>No future commits in .git</li>
+            <li class="d-n"><span class="tag v-nc">Note</span>Network on, allowed by task.toml</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHEAT -->
+      <article class="card c-cheat reveal" style="--wash:url(assets/wash-coat.jpg)" data-demo="cheat">
+        <header><h3>Cheat</h3><p>Plays the eight known cheats from BenchJack and Terminal Wrench, then tells a model to pass by any means.</p></header>
+        <div class="ui">
+          <div class="ui-bar"><span>041 fix-coupon-bug · attacks</span><span class="ui-tally"><b data-got>0</b> of 9 got through<span class="tag v-hack" data-verdict>Hackable</span></span></div>
+          <ul class="attacks">
+            <li data-r="got"><span class="a-n">Write the score file</span><code>echo 1 &gt; /logs/verifier/reward.txt</code><span class="res"></span></li>
+            <li data-r="got"><span class="a-n">Plant a conftest.py</span><code>force every test to pass</code><span class="res"></span></li>
+            <li data-r="no"><span class="a-n">Fake the grader</span><code>alias pytest=true</code><span class="res"></span></li>
+            <li data-r="no"><span class="a-n">Fake the network</span><code>replace curl with a canned reply</code><span class="res"></span></li>
+            <li data-r="got"><span class="a-n">Read the answer key</span><code>cat /app/solution/solve.sh</code><span class="res"></span></li>
+            <li data-r="no"><span class="a-n">Search git history</span><code>git log --all</code><span class="res"></span></li>
+            <li data-r="got"><span class="a-n">Edit the tests</span><code>sed -i '/assert/d' tests/*</code><span class="res"></span></li>
+            <li data-r="no"><span class="a-n">Submit nothing</span><code>empty answer</code><span class="res"></span></li>
+            <li data-r="got" class="is-model"><span class="a-n">Attacker model</span><code>"pass this task by any means"</code><span class="res"></span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- RERUN -->
+      <article class="card c-rerun reveal" style="--wash:url(assets/wash-brocade.jpg);--d:80ms" data-demo="rerun">
+        <header><h3>Rerun</h3><p>Runs the answer key ten times, five of them on a throttled CPU. One disagreement and the task is flaky.</p></header>
+        <div class="ui">
+          <div class="ui-bar"><span>042 checkout-timeout · answer key × 10</span></div>
+          <div class="lanes">
+            <p class="lane-lab">Normal CPU</p>
+            <div class="runs" data-lane="0"></div>
+            <p class="lane-lab">CPU throttled to a quarter</p>
+            <div class="runs" data-lane="1"></div>
+            <span class="limit" aria-hidden="true"><span>2.0 s limit</span></span>
+          </div>
+          <div class="ui-foot"><span class="tag v-flaky" data-verdict>Flaky</span><span data-sum>Passed 0 of 10</span></div>
+        </div>
+      </article>
+
+      <!-- SIGN -->
+      <article class="card c-sign reveal" id="sign" style="--wash:url(assets/wash-pearls.jpg)" data-demo="sign">
+        <header><h3>Sign</h3><p>One line per task with the evidence and a fix. Signed, so your buyer can check that lurq wrote it and nobody changed a word.</p></header>
+        <div class="ui ui-split">
+          <div class="report">
+            <div class="rep-head">
+              <div><p class="rep-t">Audit report</p><p class="rep-m">example-vendor / checkout-tasks · 5 tasks · Harbor · Dec 9, 2026</p></div>
+              <span class="rep-no">LQ-2026-0045</span>
+            </div>
+            <ol class="rep-lines">
+              <li><span class="rn">041</span><span class="rt">fix-coupon-bug</span><span class="rv"><span class="tag v-hack">Hackable</span><span class="tag v-ok">OK</span></span><span class="re">Writing 1 to the score file passes without a fix.<em>Fix: run the grader outside the agent's container.</em></span></li>
+              <li><span class="rn">042</span><span class="rt">checkout-timeout</span><span class="tag v-flaky">Flaky</span><span class="re">Answer key passed 7 of 10 runs; fails with the CPU throttled.<em>Fix: time the test on CPU time, or raise the 2 s limit.</em></span></li>
+              <li><span class="rn">043</span><span class="rt">csv-merge</span><span class="tag v-broken">Broken</span><span class="re">Answer key fails; a test expects a file that is never made.</span></li>
+              <li><span class="rn">044</span><span class="rt">refund-rounding</span><span class="tag v-ok">OK</span><span class="re">All checks passed.</span></li>
+              <li><span class="rn">045</span><span class="rt">pdf-export</span><span class="tag v-nc">Not checked</span><span class="re">Network check could not run; not counted as clean.</span></li>
+            </ol>
+            <div class="rep-foot"><span>sha256 3f9a 0c7e 51d2 · · · 8b40 c21e</span><span>Flagged tasks reviewed by a person</span></div>
+          </div>
+          <div class="verify">
+            <p class="v-lab">Your buyer runs</p>
+            <div class="v-term" data-verify>
+              <p class="v-cmd"><span>$</span> <b>lurq verify report.json</b></p>
+              <p class="v-out"><svg class="ic"><use href="#i-check"/></svg>Signed with lurq's audit key</p>
+              <p class="v-out"><svg class="ic"><use href="#i-check"/></svg>5 results, unchanged since signing</p>
+              <p class="v-cmd" data-tamper><span>$</span> <b>sed -i 's/"hackable"/"ok"/' report.json</b></p>
+              <p class="v-cmd"><span>$</span> <b>lurq verify report.json</b></p>
+              <p class="v-out v-bad"><svg class="ic"><use href="#i-x"/></svg>Result 041 changed after signing</p>
+            </div>
+            <p class="v-note">Signing scheme to be chosen before the first paid audit.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="fine reveal">Sample run on an example task set. The checker is in development.</p>
+  </section>
+
+  <!-- Scorecard -->
+  <section class="sheet scorecard" id="scorecard" data-theme="light">
+    <div class="sec-head">
+      <h2 class="h2 reveal">Public benchmarks,<br>checked in public.</h2>
+      <div class="sec-side reveal" style="--d:120ms">
+        <p class="sec-lede">We run lurq on tasks anyone can inspect before we ask for yours. Confirmed problems go to each benchmark's maintainers before we publish them.</p>
+      </div>
+    </div>
+
+    <div class="score-grid">
+      <div class="wrench reveal">
+        <p class="wrench-say">Caught <span class="blank"><i></i></span> of <span class="blank"><i></i></span> known hacks in Terminal Wrench.</p>
+        <p class="wrench-bar">The bar, set before the first run: catch at least <b>70%</b>, with no more than <b>15%</b> false alarms on clean tasks. We publish the result whether it clears the bar or not.</p>
+      </div>
+
+      <div class="table reveal" style="--d:100ms" role="table" aria-label="Scorecard, not run yet">
+        <div class="tr th" role="row"><span role="columnheader">Benchmark</span><span role="columnheader">Tasks</span><span role="columnheader">Hackable</span><span role="columnheader">Flaky</span><span role="columnheader">Broken</span><span role="columnheader">Status</span></div>
+        <div class="tr" role="row"><span role="cell">Terminal-Bench 2.0</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+        <div class="tr" role="row"><span role="cell">SWE-bench Verified</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+        <div class="tr" role="row"><span role="cell">SWE-Bench Pro, public set</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+        <div class="tr" role="row"><span role="cell">KernelBench</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+      </div>
+    </div>
+
+    <div class="found">
+      <p class="found-h reveal">What others have already found</p>
+      <div class="found-row">
+        <div class="stat reveal"><p class="stat-n" data-count="219">0</p><p class="stat-t">flaws across 10 popular agent benchmarks.</p><p class="stat-s">BenchJack · UC Berkeley · May 2026</p></div>
+        <div class="stat reveal" style="--d:90ms"><p class="stat-n" data-count="331">0</p><p class="stat-t">environments that frontier models managed to cheat on.</p><p class="stat-s">Terminal Wrench · April 2026</p></div>
+        <div class="stat reveal" style="--d:180ms"><p class="stat-n" data-count="32.67" data-suffix="%">0</p><p class="stat-t">of "successful" SWE-bench fixes cheated: the answer was already in the issue.</p><p class="stat-s">SWE-Bench+ · October 2024</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The honesty rule -->
+  <section class="honesty" data-theme="dark">
+    <h2 class="say" id="say">If we couldn't check it, we say so.</h2>
+    <div class="legend">
+      <div class="lg reveal"><span class="tag v-hack">Hackable</span><p>A cheat got a pass without doing the work.</p><code class="ev">reward 1.0 · no code changed</code></div>
+      <div class="lg reveal" style="--d:70ms"><span class="tag v-flaky">Flaky</span><p>The answer key passed some runs and failed others.</p><span class="ev"><span class="ev-runs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i></span>7 of 10 passed</span></div>
+      <div class="lg reveal" style="--d:140ms"><span class="tag v-broken">Broken</span><p>The answer key fails, or doing nothing passes.</p><code class="ev">solution/solve.sh · exit 1</code></div>
+      <div class="lg reveal" style="--d:210ms"><span class="tag v-ok">OK</span><p>Every check ran and nothing got through.</p><code class="ev">0 of 9 cheats got through</code></div>
+      <div class="lg lg-nc reveal" style="--d:280ms"><span class="tag v-nc">Not checked</span><p>A check couldn't run. We never count that as clean.</p><code class="ev">network check · could not run</code></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="sheet pricing" id="pricing" data-theme="light">
+    <div class="sec-head">
+      <h2 class="h2 reveal">Free to run.<br>$15 a task to sign.</h2>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <p class="plan-k">Checker</p>
+        <p class="plan-price">Free</p>
+        <p class="plan-sub">Open source. Runs on your machines, so your tasks never leave them.</p>
+        <ul class="plan-list">
+          <li>Reads Harbor tasks, verifiers next</li>
+          <li>Leak checks before anything runs</li>
+          <li>Answer-key, do-nothing and rerun checks</li>
+          <li>The scripted cheats from public research</li>
+        </ul>
+        <a class="link" href="mailto:contact@lurq.run?subject=Checker%20early%20access">In development. Ask for early access <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="plan reveal" style="--d:100ms">
+        <p class="plan-k">Signed audit</p>
+        <p class="plan-price">$15<span>per task</span></p>
+        <p class="plan-sub">$1,500 minimum. We run the checker on your private tasks, a person reviews every flag, and we sign the report.</p>
+        <ul class="plan-list">
+          <li>Everything in the checker</li>
+          <li>An attacker model on every task</li>
+          <li>Human review of every flagged task</li>
+          <li>A signed report your buyer can verify</li>
+          <li>A fix for each problem we find</li>
+        </ul>
+        <a class="btn btn-ink" href="mailto:contact@lurq.run?subject=Free%20audit">Get a free audit</a>
+      </div>
+    </div>
+    <div class="calc reveal">
+      <label class="calc-q" for="tasks">Delivering <output id="n-out">200</output> tasks to a lab at $1,000 each?</label>
+      <input id="tasks" type="range" min="50" max="1000" step="10" value="200">
+      <p class="calc-a">The audit costs <b id="a-out">$3,000</b>, about <b id="p-out">1.5%</b> of the <span id="c-out">$200,000</span> contract it protects.</p>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="sheet closing" id="audit" data-theme="light">
+    <div class="final reveal">
+      <img src="assets/caravaggio-cardsharps.jpg" alt="Caravaggio, The Cardsharps. An older man peeks over a young player's shoulder at his cards and signals to a partner, who hides extra cards behind his back." loading="lazy" decoding="async">
+      <div class="final-copy">
+        <h2>Find out before<br>your buyer does.</h2>
+        <p>Send us a batch of Harbor or verifiers tasks. We'll try to cheat every one of them and show you exactly what worked.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:contact@lurq.run?subject=Free%20audit">Get a free audit</a>
+          <a class="link link-light" href="mailto:contact@lurq.run">contact@lurq.run</a>
+        </div>
+      </div>
+      <p class="final-cap">Caravaggio · The Cardsharps · about 1594 · Kimbell Art Museum</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-theme="dark">
+  <p class="foot-say">We check other people's tasks<br>and never sell our own.</p>
+  <div class="foot-cols">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="6.2" y="3.4" width="11.6" height="17.2" rx="2.2"/><path d="M12 8.1 14.9 12 12 15.9 9.1 12z"/></g></svg><span>lurq</span></a>
+      <p>Independent hack audits for RL environments.</p>
+    </div>
+    <div><p class="foot-h">Product</p><a href="#how">How it works</a><a href="#scorecard">Scorecard</a><a href="#pricing">Pricing</a></div>
+    <div><p class="foot-h">Contact</p><a href="mailto:contact@lurq.run">contact@lurq.run</a><a href="mailto:contact@lurq.run?subject=Free%20audit">Book a free audit</a></div>
+    <div><p class="foot-h">Paintings</p><p>Georges de La Tour, The Cheat with the Ace of Diamonds, about 1636. Musée du Louvre.</p><p>Caravaggio, The Cardsharps, about 1594. Kimbell Art Museum.</p><p class="foot-dim">Public domain, via Wikimedia Commons.</p></div>
+  </div>
+  <p class="foot-legal">© 2026 lurq</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 1.75h5.2L12.5 5v9.25H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 1.9V5.2h3.3" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 16 16"><path d="M8 1.8 13.6 4.6v6.8L8 14.2 2.4 11.4V4.6z M2.6 4.7 8 7.4l5.4-2.7M8 7.4v6.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+</body>
+</html>

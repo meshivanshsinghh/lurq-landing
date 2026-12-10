@@ -1,0 +1,85 @@
+// QA for the landing page, desktop first: the load, each beat of the theatre, every section settled.
+// Fails (exit 1) on console errors, uncaught exceptions or horizontal overflow. Output: research/qa/
+import { chromium } from '/Users/shivanshsingh/Professional/lurq/node_modules/playwright/index.mjs';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const OUT = path.join(ROOT, 'research/qa');
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+const PORT = 4329;
+const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+await new Promise(r => setTimeout(r, 700));
+const URL_ = `http://127.0.0.1:${PORT}/index.html`;
+const errors = [];
+const browser = await chromium.launch({ executablePath: process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell' });
+const only = process.argv[2]; // optional: run one pass, e.g. "desk"
+
+const toBeat = (page, p) => page.evaluate(p => {
+  const t = document.querySelector('#theatre').getBoundingClientRect().top + scrollY;
+  scrollTo(0, t + p * innerHeight);
+}, p);
+const toEl = (page, sel, block = 'start') => page.evaluate(([s, b]) => document.querySelector(s).scrollIntoView({ block: b }), [sel, block]);
+
+async function run(label, opts, plan) {
+  const ctx = await browser.newContext(opts);
+  const page = await ctx.newPage();
+  page.on('console', m => { if (m.type() === 'error') errors.push(`[${label}] console: ${m.text()}`); });
+  page.on('pageerror', e => errors.push(`[${label}] pageerror: ${e.message}`));
+  await page.goto(URL_);
+  let clock = 0;
+  for (const t of plan.load) {
+    await page.waitForTimeout(t - clock); clock = t;
+    await page.screenshot({ path: path.join(OUT, `${label}-load-${t}.png`) });
+  }
+  for (const [name, go, ms] of plan.shots) {
+    await go(page);
+    await page.waitForTimeout(ms);
+    await page.screenshot({ path: path.join(OUT, `${label}-${name}.png`) });
+  }
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (overflow > 1) errors.push(`[${label}] horizontal overflow: ${overflow}px`);
+  await ctx.close();
+}
+
+const desk = {
+  load: [200, 700, 1300, 2200, 3600, 7000],
+  shots: [
+    ...[0.5, 1, 2, 3, 4, 5].map(p => [`beat-${p}`, page => toBeat(page, p), 2000]),
+    ['how', page => toEl(page, '#how'), 1500],
+    ['card-read', page => toEl(page, '.c-read', 'center'), 4200],
+    ['card-inspect', page => toEl(page, '.c-inspect', 'center'), 4200],
+    ['card-cheat', page => toEl(page, '.c-cheat', 'center'), 5600],
+    ['card-rerun', page => toEl(page, '.c-rerun', 'center'), 6400],
+    ['card-sign', page => toEl(page, '.c-sign', 'center'), 6000],
+    ['card-sign-end', page => page.waitForTimeout(0), 3600],
+    ['scorecard', page => toEl(page, '#scorecard'), 1500],
+    ['found', page => toEl(page, '.found', 'center'), 2200],
+    ['say-half', page => page.evaluate(() => { const s = document.querySelector('#say'); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight * .62); }), 900],
+    ['honesty', page => toEl(page, '.legend', 'center'), 1500],
+    ['pricing', page => toEl(page, '#pricing'), 1500],
+    ['calc', page => toEl(page, '.calc', 'center'), 1200],
+    ['audit', page => toEl(page, '#audit'), 1500],
+    ['footer', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 1200],
+  ],
+};
+// The hero on other common desktop viewports: a 13" laptop in Chrome, and a 1080p monitor.
+const hero = { load: [7000], shots: [] };
+const calm = {
+  load: [1500],
+  shots: [['beat-3', page => toBeat(page, 3), 900], ['how', page => toEl(page, '.c-cheat', 'center'), 900]],
+};
+
+try {
+  if (!only || only === 'desk') await run('desk', { viewport: { width: 1440, height: 900 } }, desk);
+  if (!only || only === 'lap') await run('lap', { viewport: { width: 1470, height: 830 } }, hero);
+  if (!only || only === 'wide') await run('wide', { viewport: { width: 1920, height: 960 } }, hero);
+  if (!only || only === 'calm') await run('calm', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, calm);
+} finally {
+  await browser.close();
+  server.kill();
+}
+console.log(errors.length ? errors.join('\n') : 'QA: no console errors, no overflow');
+process.exit(errors.length ? 1 : 0);

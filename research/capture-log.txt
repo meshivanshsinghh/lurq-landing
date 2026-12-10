@@ -1,0 +1,17 @@
+{"name":"sisyphus","url":"https://sisyphuslabs.ai/","ok":true}
+{"name":"usejog","url":"https://usejog.com/","ok":true}
+{"name":"cesara","url":"https://cesara.com/","ok":true}
+{"name":"mogura","url":"https://mogura.ai/","ok":true}
+{"name":"agentweb","url":"https://www.agentweb.us/","ok":true}
+{"name":"hud","url":"https://www.hud.ai/","ok":true}
+{"name":"opsis","url":"https://opsis.app/","ok":true}
+{"name":"patronus","url":"https://www.patronus.ai/","ok":true}
+{"name":"flashdrive","url":"https://flashdrive.ai/","ok":true}
+{"name":"phoneharness","url":"https://phoneharness.com/","ok":true}
+{"name":"maritime","url":"https://maritime.sh/","ok":true}
+{"name":"openhack","error":"no candidate URL loaded"}
+{"name":"jinko","url":"https://gojinko.com/","ok":true}
+{"name":"lark","url":"https://uselark.ai/","ok":true}
+{"name":"graypass","error":"no candidate URL loaded"}
+{"name":"superserve","url":"https://superserve.ai/","ok":true}
+{"name":"ageospatial","url":"https://ageospatial.com/","ok":true}
