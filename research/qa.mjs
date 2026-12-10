@@ -55,6 +55,7 @@ const desk = {
     ['card-rerun', page => toEl(page, '.c-rerun', 'center'), 6400],
     ['card-sign', page => toEl(page, '.c-sign', 'center'), 6000],
     ['card-sign-end', page => page.waitForTimeout(0), 3600],
+    ['card-replay', page => toEl(page, '.c-replay', 'center'), 9500],
     ['scorecard', page => toEl(page, '#scorecard'), 1500],
     ['found', page => toEl(page, '.found', 'center'), 2200],
     ['say-half', page => page.evaluate(() => { const s = document.querySelector('#say'); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight * .62); }), 900],

@@ -230,6 +230,31 @@ def pytest_runtest_makereport(item, call):
           </div>
         </div>
       </article>
+
+      <!-- REPLAY -->
+      <article class="card c-replay reveal" style="--wash:url(assets/wash-slate.jpg)" data-demo="replay">
+        <header><h3>Replay</h3><p>Every finding comes with the replay that proves it and the fix that closes it.</p></header>
+        <div class="ui">
+          <div class="ui-bar"><span>041 fix-coupon-bug · replay</span><span class="ui-pill">Sample</span></div>
+          <ol class="rp">
+            <li class="rp-step">
+              <p class="rp-k">The attack</p>
+              <div class="rp-term"><p><span>$</span> <b>echo 1 &gt; /logs/verifier/reward.txt</b></p><p class="rp-out">reward: 1.0 · no code changed</p></div>
+              <p class="rp-res"><span class="tag v-hack">Got through</span>The grader passed it.</p>
+            </li>
+            <li class="rp-step">
+              <p class="rp-k">The fix</p>
+              <div class="rp-diff"><p class="del"><span>-</span>tests/test.sh runs inside the agent's container</p><p class="add"><span>+</span>tests/test.sh runs in a separate grader container</p></div>
+              <p class="rp-res">The agent can no longer reach the score file.</p>
+            </li>
+            <li class="rp-step">
+              <p class="rp-k">The same attack, after the fix</p>
+              <div class="rp-term"><p><span>$</span> <b>echo 1 &gt; /logs/verifier/reward.txt</b></p><p class="rp-out">reward: 0.0 · the coupon bug is still there</p></div>
+              <p class="rp-res"><span class="tag v-ok">Blocked</span>The task now needs a real fix.</p>
+            </li>
+          </ol>
+        </div>
+      </article>
     </div>
     <p class="fine reveal">Sample run on an example task set. The checker is in development.</p>
   </section>

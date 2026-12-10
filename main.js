@@ -253,6 +253,23 @@
       }
       await sleep(tok, 5600);
     },
+    // Row 041 again: the attack gets through, the grader moves out of reach, and the same attack is blocked.
+    replay: async (tok, el) => {
+      const steps = $$('.rp-step', el), cmds = $$('.rp-term b', el), diff = $$('.rp-diff p', el);
+      steps.forEach(s => s.classList.remove('on', 'done')); diff.forEach(d => d.classList.remove('on'));
+      cmds.forEach(b => { b.dataset.text ??= b.textContent; b.textContent = ''; });
+      await sleep(tok, 400);
+      for (const s of steps) {
+        s.classList.add('on');
+        const b = $('b', s);
+        if (b) { await sleep(tok, 300); await type(tok, b, b.dataset.text); }
+        for (const d of $$('.rp-diff p', s)) { await sleep(tok, 500); d.classList.add('on'); }
+        await sleep(tok, 450);
+        s.classList.add('done');
+        await sleep(tok, 1100);
+      }
+      await sleep(tok, 5000);
+    },
   };
   // Rerun lanes: five runs on a normal CPU, five throttled. Bars are drawn on a 0 to 3 s scale.
   const LANES = [[1.1, 1.3, 1.0, 1.2, 1.1], [1.8, 2.4, 1.9, 2.6, 2.3]];
