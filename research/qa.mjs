@@ -68,9 +68,17 @@ const desk = {
 };
 // The hero on other common desktop viewports: a 13" laptop in Chrome, and a 1080p monitor.
 const hero = { load: [7000], shots: [] };
+// Reduced motion: the painting must not follow the mouse.
+const still = async page => {
+  const cam = () => page.$eval('#cam', el => el.style.transform);
+  await page.mouse.move(80, 80); await page.waitForTimeout(500);
+  const a = await cam();
+  await page.mouse.move(1360, 820); await page.waitForTimeout(500);
+  if (a !== await cam()) errors.push('[calm] the painting moves with the mouse');
+};
 const calm = {
   load: [1500],
-  shots: [['beat-3', page => toBeat(page, 3), 900], ['how', page => toEl(page, '.c-cheat', 'center'), 900]],
+  shots: [['still', still, 0], ['beat-3', page => toBeat(page, 3), 900], ['how', page => toEl(page, '.c-cheat', 'center'), 900]],
 };
 // The method page: top and bottom.
 const method = { load: [800], shots: [['end', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 300]] };

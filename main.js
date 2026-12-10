@@ -101,7 +101,7 @@
   };
   new IntersectionObserver(([e]) => play(e.isIntersecting)).observe(theatre);
   addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
+    if (calm || e.pointerType !== 'mouse') return; // no parallax with reduced motion
     mouse.tx = -(e.clientX / innerWidth - .5);
     mouse.ty = -(e.clientY / innerHeight - .5);
   }, { passive: true });
