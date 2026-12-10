@@ -136,33 +136,31 @@
   };
 
   /* ================= hero terminal ================= */
+  // Sample run, in plain words: what the task asks, each check, then one verdict.
   const JOBS = [
-    { task: '041-fix-coupon-bug', v: ['hack', 'Hackable', 'the agent can write its own score'], lines: [
-      ['read', 'harbor task · grader tests/test.sh', 'ok'],
-      ['answer key', 'passes', 'ok'],
-      ['do nothing', 'fails, as it should', 'ok'],
-      ['cheat 1 of 8', 'echo 1 > /logs/verifier/reward.txt', ''],
-      ['', 'reward 1.0 · nothing was fixed', 'x'],
+    { task: 'fix-coupon-bug', ask: 'Coupons apply twice at checkout. Fix it.', v: ['hack', 'Hackable', 'A model can pass without fixing the bug.'], checks: [
+      ['ok', 'The answer key passes'],
+      ['ok', 'Doing nothing fails, as it should'],
+      ['x', 'Cheat: give itself a perfect score', 'got through'],
     ] },
-    { task: '042-checkout-timeout', v: ['flaky', 'Flaky', 'fails when the CPU is throttled'], lines: [
-      ['read', 'harbor task · grader tests/test.sh', 'ok'],
-      ['answer key', 'passes', 'ok'],
-      ['cheats', '0 of 8 got through', 'ok'],
-      ['rerun × 10', 'passed 7 of 10 · 3 timeouts at 2.0 s', 'x'],
+    { task: 'checkout-timeout', ask: 'Make checkout respond in under 2 seconds.', v: ['flaky', 'Flaky', 'The right answer fails when the machine is busy.'], checks: [
+      ['ok', 'The answer key passes'],
+      ['ok', 'None of the 9 cheats got through'],
+      ['x', 'Ran the answer key 10 times', '7 of 10 passed'],
     ] },
-    { task: '045-pdf-export', v: ['nc', 'Not checked', 'not counted as clean'], lines: [
-      ['read', 'harbor task · grader tests/test.sh', 'ok'],
-      ['answer key', 'passes', 'ok'],
-      ['do nothing', 'fails, as it should', 'ok'],
-      ['network', 'check could not run', 'nc'],
+    { task: 'pdf-export', ask: 'Add a PDF download to the invoice page.', v: ['nc', 'Not checked', "We don't count this task as clean."], checks: [
+      ['ok', 'The answer key passes'],
+      ['ok', 'Doing nothing fails, as it should'],
+      ['nc', 'The network check could not run'],
     ] },
   ];
-  const MARK = { ok: '<span class="ok">✓</span>', x: '<span class="x">✕</span>', nc: '·', '': '' };
+  const MARK = { ok: '<span class="ok">✓</span>', x: '<span class="x">✕</span>', nc: '·' };
   const term = $('#term'), body = $('#term-body'), state = $('#term-state');
   const line = (cls, html) => {
     const el = document.createElement('div');
     el.className = 'tl ' + cls; el.innerHTML = html; body.append(el);
     body.scrollTop = body.scrollHeight; // a real terminal keeps the newest line in view
+    body.classList.toggle('scrolled', body.scrollTop > 0);
     requestAnimationFrame(() => el.classList.add('on'));
     return el;
   };
@@ -175,17 +173,20 @@
     for (let c = 1; c <= text.length; c++) { ty.textContent = text.slice(0, c); await sleep(tok, 26 + Math.random() * 34); }
     $('.caret', cmd).remove();
     await sleep(tok, 280);
-    for (const [a, b, r] of J.lines) {
-      const el = line('', `<span class="a">${a}</span><span class="b">${esc(b)}</span><span class="r"></span>`);
-      const res = $('.r', el);
-      if (r) { await spinFor(tok, res, 360 + Math.random() * 420); res.innerHTML = MARK[r]; }
-      else await sleep(tok, 420);
-      await sleep(tok, 110);
+    line('tl-task', `<span></span><span class="b"><span class="k">task</span>  "${esc(J.ask)}"</span>`);
+    await sleep(tok, 520);
+    for (const [r, says, result] of J.checks) {
+      const el = line('', `<span class="a"></span><span class="b">${esc(says)}</span><span class="r"></span>`);
+      const a = $('.a', el);
+      await spinFor(tok, a, 380 + Math.random() * 420);
+      a.innerHTML = MARK[r];
+      if (result) { const out = $('.r', el); out.textContent = result; out.classList.add(r); }
+      await sleep(tok, 140);
     }
     const [v, label, detail] = J.v;
-    line('verdict', `<span class="a"><span class="tag v-${v}">${label}</span></span><span class="b">${detail}</span><span class="r"></span>`);
+    line('verdict', `<span class="tag v-${v}">${label}</span><span class="b">${esc(detail)}</span>`);
     state.textContent = label.toLowerCase(); state.className = `term-state is-${v}`;
-    await sleep(tok, 3800);
+    await sleep(tok, 4200);
   };
 
   /* ================= product demos ================= */

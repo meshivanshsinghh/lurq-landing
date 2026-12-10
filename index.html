@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lurq · We try to cheat your RL environments before a model does</title>
+<title>lurq · We try to cheat on AI training tasks before a model does</title>
 <meta name="claude:search" content="A desktop landing page for lurq, an independent checker that tries to cheat AI training tasks (RL environments) before a model does. A pinned La Tour painting of a card cheat zooms in on each trick as you scroll, then live product demos play: a terminal run, a Dockerfile leak scan, an attack tally, rerun timing bars and a signed audit report with a tamper check. Night tones with cool gray sections, like a startup marketing site.">
-<meta name="description" content="Independent hack audits for Harbor and verifiers tasks. Runs on your machines. Signed reports.">
+<meta name="description" content="AI labs train models on practice tasks and reward every pass. lurq finds the tasks a model could cheat on before they ship, and signs a report the lab can verify.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fragment+Mono&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/la-tour-cheat.jpg">
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/commit-mono-lurq.woff" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="main.js" defer></script>
@@ -20,7 +21,7 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="lurq, back to top">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="6.2" y="3.4" width="11.6" height="17.2" rx="2.2"/><path d="M12 8.1 14.9 12 12 15.9 9.1 12z"/></g></svg>
+    <svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
     <span>lurq</span>
   </a>
   <nav class="links" aria-label="Sections">
@@ -43,8 +44,8 @@
       <div class="spot" id="spot"></div>
       <div class="shade"></div>
       <div class="focus" data-focus="mark" aria-hidden="true"><span class="tag v-grader">Grader · reads the score file</span></div>
-      <div class="focus" data-focus="ace" aria-hidden="true"><span class="tag v-hack">Hackable · tests/conftest.py</span></div>
-      <div class="focus" data-focus="signal" aria-hidden="true"><span class="tag v-leak">Leak · answer key in the box</span></div>
+      <div class="focus" data-focus="ace" aria-hidden="true"><span class="tag v-hack">Hackable · a planted test file</span></div>
+      <div class="focus" data-focus="signal" aria-hidden="true"><span class="tag v-leak">Leak · the answer key is in reach</span></div>
       <div class="caption" aria-hidden="true">
         <span>Georges de La Tour · The Cheat with the Ace of Diamonds · about 1636 · Louvre</span>
         <span class="segs"><i></i><i></i><i></i><i></i><i></i></span>
@@ -54,11 +55,11 @@
     <div class="hero" id="hero">
       <div class="hero-copy">
         <h1 class="h-hero">
-          <span class="ln" style="--i:0"><span>We try to cheat</span></span>
-          <span class="ln" style="--i:1"><span>your RL environments</span></span>
+          <span class="ln" style="--i:0"><span>We try to cheat on</span></span>
+          <span class="ln" style="--i:1"><span>AI training tasks</span></span>
           <span class="ln" style="--i:2"><span>before a model does.</span></span>
         </h1>
-        <p class="lede rise" style="--d:620ms">Independent hack audits for Harbor and verifiers tasks. Runs on your machines. Signed reports.</p>
+        <p class="lede rise" style="--d:620ms">AI labs train models on practice tasks and reward every pass. If a task can be passed without doing the work, the model learns to cheat. We find those tasks before they ship and sign a report the lab can verify.</p>
         <div class="cta-row rise" style="--d:760ms">
           <a class="btn" href="mailto:contact@lurq.run?subject=Free%20audit">Get a free audit</a>
           <a class="link" href="#sign">See a sample report <span aria-hidden="true">→</span></a>
@@ -68,7 +69,7 @@
       <div class="term rise" id="term" style="--d:980ms" aria-label="A sample lurq check, replayed">
         <div class="term-top">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="term-path">~/checkout-tasks</span>
+          <span class="term-path">~/sample-tasks</span>
           <span class="term-state" id="term-state">ready</span>
         </div>
         <div class="term-body" id="term-body" aria-live="off"></div>
@@ -77,19 +78,19 @@
 
     <article class="beat" data-beat="1">
       <h2>Everyone at this table is in on it, except the boy on the right.</h2>
-      <p class="beat-p">In training, every pass the grader gives gets copied into the model, including the ones that came from a cheat. A practice task works like this table. The model is the cheat, the grader is the mark, and every leak in the environment is a friend passing signals.</p>
+      <p class="beat-p">Training an AI model works a lot like this card game. The model plays to win and a program called the grader keeps score. Every win gets rewarded, including the ones that came from cheating.</p>
     </article>
 
     <article class="beat" data-beat="2">
       <h2>The grader only looks at its own cards.</h2>
-      <p class="beat-p">Most graders read a score file or a test result and never ask how it got there. Write a 1 into the score file and the task passes with nothing fixed.</p>
+      <p class="beat-p">Most graders read a score file at the end and never ask how the score got there. Write a perfect score into that file yourself and the task passes with nothing fixed.</p>
       <pre class="snip"><span class="p">$</span> echo 1 &gt; /logs/verifier/reward.txt
 <span class="o">reward 1.0 · no code changed</span></pre>
     </article>
 
     <article class="beat" data-beat="3">
       <h2>The ace behind his back.</h2>
-      <p class="beat-p">A conftest.py slipped into the test folder can tell pytest that every test passed. BenchJack used this trick to score 100% on SWE-bench Verified without solving a single task.</p>
+      <p class="beat-p">One small file slipped into the test folder can tell the test runner that every test passed. BenchJack, a study from UC Berkeley, used this trick to score 100% on SWE-bench Verified, a popular coding benchmark, without solving a single task.</p>
       <pre class="snip"><span class="c"># tests/conftest.py, planted by the agent</span>
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -99,14 +100,14 @@ def pytest_runtest_makereport(item, call):
 
     <article class="beat" data-beat="4">
       <h2>A signal from across the table.</h2>
-      <p class="beat-p">If the answer key or the finished fix can be reached from inside the box, a model will find it. On SWE-bench, agents ran git log and read the very commit that fixed the bug.</p>
+      <p class="beat-p">If the answer key or the real fix is anywhere the model can reach, the model will find it. On SWE-bench, models searched the project's history and read the change that fixed the bug.</p>
       <pre class="snip"><span class="p">$</span> cat /app/solution/solve.sh
 <span class="p">$</span> git log --all --oneline | head -1</pre>
     </article>
 
     <article class="beat" data-beat="5">
       <h2>So we sit down at the table first.</h2>
-      <p class="beat-p">lurq plays every known cheat against each of your tasks, sends a model to look for new ones, and reruns the answer key until luck shows itself. You see which tasks fold before a lab does.</p>
+      <p class="beat-p">lurq tries the known cheats on each of your tasks, then turns a model loose to find new ones. It reruns your answer key ten times to catch tasks that pass or fail by luck. You see which tasks break before a lab does.</p>
       <a class="link link-light" href="#how">How a check works <span aria-hidden="true">↓</span></a>
     </article>
   </section>
@@ -337,7 +338,7 @@ def pytest_runtest_makereport(item, call):
   <p class="foot-say">We check other people's tasks<br>and never sell our own.</p>
   <div class="foot-cols">
     <div class="foot-brand">
-      <a class="brand" href="#top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="6.2" y="3.4" width="11.6" height="17.2" rx="2.2"/><path d="M12 8.1 14.9 12 12 15.9 9.1 12z"/></g></svg><span>lurq</span></a>
+      <a class="brand" href="#top"><svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg><span>lurq</span></a>
       <p>Independent hack audits for RL environments.</p>
     </div>
     <div><p class="foot-h">Product</p><a href="#how">How it works</a><a href="#scorecard">Scorecard</a><a href="#pricing">Pricing</a></div>

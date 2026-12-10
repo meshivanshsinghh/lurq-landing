@@ -25,7 +25,7 @@ The check writes screenshots to `research/qa/`. It exits 1 on a console error, a
 | `index.html` | The page |
 | `styles.css` | All styles; tokens at the top |
 | `main.js` | The theatre camera, the hero terminal, the five product demos, reveals, the pricing slider |
-| `assets/` | Two public-domain paintings (Wikimedia Commons) and five washes cropped from the La Tour |
+| `assets/` | Two public-domain paintings (Wikimedia Commons), five washes cropped from the La Tour, and the wordmark font |
 | `research/` | The study of the reference sites and the QA script; see [research/README.md](research/README.md) |
 | `PLAN.md` | Concept, sections, palette, type, motion spec, what is placeholder, and how to port it into `apps/web` |
 
@@ -42,3 +42,5 @@ The check writes screenshots to `research/qa/`. It exits 1 on a console error, a
 - Caravaggio, *The Cardsharps*, about 1594, Kimbell Art Museum.
 
 Both are public domain, via Wikimedia Commons.
+
+The wordmark is set in Commit Mono (Commit Mono authors, SIL Open Font License 1.1), subset to four letters.

@@ -16,12 +16,23 @@ The pivot doc's landing spec, top to bottom:
 
 The doc also says to avoid "AI-powered" and "ecosystem", and that there are no numbers until week 3.
 
+**The hero copy is no longer the doc's.** The second round of feedback (Dec 10) said an angel investor could not tell from the hero what lurq does. "RL environments", "Harbor" and "verifiers" mean nothing to them, and the subhead read as fragments. The page now says:
+- Headline: "We try to cheat on AI training tasks before a model does."
+- Subhead: "AI labs train models on practice tasks and reward every pass. If a task can be passed without doing the work, the model learns to cheat. We find those tasks before they ship and sign a report the lab can verify."
+
+Harbor and verifiers still appear lower down, in the product section and pricing, where a task builder looks for them.
+
 Feedback on the first sample ("Specimen"), which was thrown out:
 - No ornament standing in for product: seals, stamps, guilloche, "signed by lurq" badges.
 - No kicker label on every section.
 - No Playfair Display.
 - No generic black and white.
 - Show the product.
+
+Feedback on the second sample (this one), Dec 10:
+- The hero must make sense to a non-expert, in plain words.
+- The logo is lurq's own two-chevron mark, not a playing card.
+- Next: rework "Read. Inspect. Cheat. Rerun. Sign." with lines that move beside the text, as on Patronus.
 
 ## 2. What the reference sites taught
 
@@ -59,8 +70,8 @@ It works as a pitch because a lab researcher gets the joke in one look, and it e
 | # | Section | What is on it | Doc spec |
 |---|---|---|---|
 | 0 | Bar + nav | "Free audits for the first ten task builders", three links, one button | 7 |
-| 1 | Hero | Headline, subhead, both CTAs, and a terminal replaying `lurq check` on three tasks (Hackable, Flaky, Not checked). The La Tour cheat comes out of the dark on the right. | 1, 2, 7 |
-| 2 | The table (pinned) | Five beats while the camera moves over the painting: the whole table, the mark's cards (the grader), the ace (conftest.py), the courtesan's glance (a leak), then all three marked. Each detail gets a framed box and a verdict chip. | story |
+| 1 | Hero | Headline, subhead, both CTAs, and a terminal replaying `lurq check` on three tasks (Hackable, Flaky, Not checked). Each run prints, in plain words, what the task asks, each check and one verdict. The La Tour cheat comes out of the dark on the right. | 1, 2, 7 |
+| 2 | The table (pinned) | Five beats while the camera moves over the painting: the whole table, the mark's cards (the grader), the ace (a planted test file), the courtesan's glance (a leak), then all three marked. Each detail gets a framed box and a verdict chip. | story |
 | 3 | Read. Inspect. Cheat. Rerun. Sign. | `lurq check ./tasks`, then a bento of five live demos: the Harbor task tree, a Dockerfile with two leaks underlined, nine attacks with a running tally, ten answer-key runs racing a 2.0 s limit, and the signed report with a tamper check. | 4, 3 (sample report) |
 | 4 | Scorecard | "Caught ___ of ___ known hacks in Terminal Wrench" with the pre-registered bar (70% caught, at most 15% false alarms), a benchmark table that says "Not run yet", and three sourced findings by others (BenchJack 219, Terminal Wrench 331, SWE-Bench+ 32.67%). | 3 |
 | 5 | Honesty | "If we couldn't check it, we say so." fills word by word as you scroll. A legend of the five verdicts, each with a line of the evidence that produces it. | 5 |
@@ -120,10 +131,11 @@ crop=W:H:X:Y,scale=520:-2,gblur=sigma=20,eq=gamma=2.1:saturation=1.6:contrast=.8
 
 ## 6. Type
 
-- **Hanken Grotesk 300 to 700** for display and UI. The hero is 400 weight at `clamp(56px, 5.15vw, 98px)`, leading .97, tracking -.046em. Big type is never bold.
+- **Hanken Grotesk 300 to 700** for display and UI. The hero is 400 weight at `clamp(52px, min(5.15vw, 9vh), 98px)`, leading .97, tracking -.046em, so it shrinks on short laptop screens too. Big type is never bold.
 - **EB Garamond** for prose: ledes, beat paragraphs, notes. Italic for asides and fix lines in the report.
 - **Fragment Mono** for anything a person would type or a machine would print: the terminal, code, chips, table headers.
 - **Never Playfair Display.** No other display serif replaces it either. The serif is for reading only.
+- **The logo** is lurq's two-chevron mark, with the paths copied from `apps/web/src/components/site/wordmark.tsx` (traced off `public/logos/logo.png`). The wordmark is Commit Mono, as on lurq.run, subset to the letters l, u, r and q (`assets/fonts/commit-mono-lurq.woff`, 1 KB, SIL OFL).
 
 ## 7. Motion
 
@@ -151,7 +163,7 @@ Ease everywhere: `cubic-bezier(.22, 1, .36, 1)`.
 
 | Demo | What happens |
 |---|---|
-| Terminal | Types at 26 to 60 ms a character. A spinner runs 360 to 780 ms per line, then the verdict lands. Each verdict holds for 3.8 s, cycling Hackable, Flaky, Not checked. |
+| Terminal | Types at 26 to 60 ms a character, then prints the task's instruction. A spinner runs 380 to 800 ms per check, then the verdict lands. Each verdict holds for 4.2 s, cycling Hackable, Flaky, Not checked. On short screens older lines scroll away under a fade. |
 | Read | Rows light 440 ms apart, then the format chips appear. |
 | Inspect | A scan bar runs, the two leaks underline in red with an italic aside, then the four findings appear. |
 | Cheat | Nine attacks run 380 to 580 ms each; the model attacker takes 1.5 s. Results are "Got through" or "Blocked", with a live tally and the Hackable verdict at the end. |

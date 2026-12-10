@@ -3,6 +3,9 @@
    Paper is a cool gallery gray, not ivory: warmth lives in the paintings only.
    Verdicts are one five-hue set: red, amber, violet, mint, gray. */
 
+/* The wordmark is Commit Mono, as on lurq.run, subset to the four letters it needs. SIL OFL 1.1. */
+@font-face { font-family: 'lurq wordmark'; src: url(assets/fonts/commit-mono-lurq.woff) format('woff'); font-display: block; }
+
 :root {
   --night: #0d1013;
   --night-2: #151a1d;
@@ -88,9 +91,8 @@ p { text-wrap: pretty; }
 .js .nav { opacity: 0; transition: opacity .9s var(--ease) .15s, color .35s; }
 .js .nav.ready { opacity: 1; }
 
-.brand { display: inline-flex; align-items: center; gap: 7px; font: 600 23px/1 var(--sans); letter-spacing: -.05em; }
-.mark { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.mark path { fill: currentColor; stroke: none; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font: 400 21px/1 'lurq wordmark', var(--mono); letter-spacing: -.01em; }
+.mark { width: 14.67px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.72; }
 .links { display: flex; gap: 32px; margin-left: auto; font-size: 14.5px; }
 .links a { opacity: .72; transition: opacity .2s; }
 .links a:hover { opacity: 1; }
@@ -154,23 +156,23 @@ p { text-wrap: pretty; }
 /* hero copy sits over the stage for the first screen */
 .hero {
   position: relative; z-index: 2; height: 100vh; margin-top: -100vh; display: flex; flex-direction: column;
-  padding: calc(var(--bar) + var(--nav) + clamp(24px, 6.5vh, 72px)) var(--m) clamp(28px, 5vh, 52px);
+  padding: calc(var(--bar) + var(--nav) + clamp(20px, 5vh, 60px)) var(--m) clamp(24px, 4.5vh, 48px);
 }
 .hero-copy { flex: none; }
 .hero .term { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.h-hero { font: 400 clamp(56px, 5.15vw, 98px)/.97 var(--sans); letter-spacing: -.046em; color: var(--cream); }
+.h-hero { font: 400 clamp(52px, min(5.15vw, 9vh), 98px)/.97 var(--sans); letter-spacing: -.046em; color: var(--cream); }
 .ln { display: block; overflow: hidden; padding-bottom: .09em; margin-bottom: -.09em; }
 .ln > span { display: block; }
 .js .ln > span { transform: translateY(104%); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i) * 95ms + 240ms); }
 .js .in .ln > span { transform: none; }
-.lede { margin-top: 26px; max-width: 25em; font: 400 23px/1.34 var(--serif); color: var(--cream-2); }
-.cta-row { display: flex; align-items: center; gap: 30px; margin-top: 32px; }
+.lede { margin-top: 24px; max-width: 31em; font: 400 clamp(19px, 2.4vh, 21px)/1.43 var(--serif); color: var(--cream-2); }
+.cta-row { display: flex; align-items: center; gap: 30px; margin-top: 30px; }
 .js .rise { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
 .js .in .rise { opacity: 1; transform: none; }
 
 /* the terminal */
 .term {
-  width: min(580px, 42vw); margin-top: clamp(32px, 6.5vh, 76px); border-radius: 14px; overflow: hidden;
+  width: min(600px, 43vw); margin-top: clamp(24px, 5vh, 60px); border-radius: 14px; overflow: hidden;
   background: rgba(18, 22, 25, .84); box-shadow: 0 0 0 1px rgba(237, 235, 229, .09), 0 50px 100px -40px rgba(0, 0, 0, .85);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
@@ -184,17 +186,21 @@ p { text-wrap: pretty; }
 .term-state.is-hack { color: #ef7d83; }
 .term-state.is-flaky { color: #e8bb64; }
 .term-state.is-nc { color: #b2b1ae; }
-.term-body { flex: 0 1 200px; min-height: 100px; padding: 12px 18px; font: 400 12.5px/1.9 var(--mono); color: var(--cream); overflow: hidden; }
-.tl { display: grid; grid-template-columns: 12.5ch minmax(0, 1fr) 2ch; column-gap: 14px; align-items: center; white-space: pre; opacity: 0; transform: translateY(3px); transition: opacity .3s, transform .4s var(--ease); }
+.term-body { flex: 0 1 172px; min-height: 96px; padding: 12px 18px; font: 400 12.5px/1.9 var(--mono); color: var(--cream); overflow: hidden; }
+/* once older lines scroll away, the top one fades instead of being cut in half */
+.term-body.scrolled { -webkit-mask-image: linear-gradient(transparent 0, #000 30px); mask-image: linear-gradient(transparent 0, #000 30px); }
+.tl { display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; column-gap: 10px; align-items: center; white-space: pre; opacity: 0; transform: translateY(3px); transition: opacity .3s, transform .4s var(--ease); }
 .tl.on { opacity: 1; transform: none; }
 .tl .a { color: var(--cream-3); }
 .tl .b { overflow: hidden; text-overflow: ellipsis; }
-.tl .r { justify-self: end; color: var(--cream-3); }
+.tl .r { color: var(--cream-3); }
 .tl .ok { color: #79cfab; }
 .tl .x { color: #ef7d83; }
 .tl.tl-cmd { grid-template-columns: 1fr; margin-bottom: 2px; }
 .tl-cmd .p { color: var(--cream-3); }
-.tl.verdict { margin-top: 6px; }
+.tl-task .b { color: var(--cream-2); }
+.tl-task .k { color: var(--cream-3); }
+.tl.verdict { grid-template-columns: auto minmax(0, 1fr); margin-top: 6px; }
 .tl.verdict .b { color: var(--cream-2); }
 .caret { display: inline-block; width: 7px; height: 15px; margin-left: 1px; vertical-align: -3px; background: var(--cream); animation: blink 1s steps(1) infinite; }
 
