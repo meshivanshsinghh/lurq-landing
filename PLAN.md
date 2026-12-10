@@ -1,6 +1,6 @@
 # lurq landing: design and plan
 
-A sample landing page for the pivot in "lurq: what we build next" (Dec 9, 2026). Desktop first; mobile is not designed yet. This file covers what the page says, how it looks and moves, what is placeholder, and how to port it into `apps/web`.
+A sample landing page for the pivot in "lurq: what we build next" (Dec 9, 2026). Desktop first, with a single-column phone layout under 820px. This file covers what the page says, how it looks and moves, what is placeholder, and how to port it into `apps/web`.
 
 ## 1. The brief
 
@@ -38,6 +38,20 @@ Feedback on the second sample (this one), Dec 10:
 - Code in the hero (a terminal) reads as noise to that reader. Show the finding in words instead.
 - Next: rework "Read. Inspect. Cheat. Rerun. Sign." with lines that move beside the text, as on Patronus.
 
+Changes from "Landing page changes for lurq" (Dec 10), in that doc's order:
+1. A category line above the headline, "Hack audits for RL environments", in the hero only. The title is "lurq: hack audits for RL environments".
+2. The offer is a shadow audit. Every button reads "Run a shadow audit" and opens the same prefilled email: company, task format, number of tasks, delivery date, and whether the tasks can leave their machines.
+3. A sixth card, Replay: row 041's attack, the fix as a diff, and the same attack blocked after the fix.
+4. A "Where it runs" strip with one chip, CLI, marked "in development" until it ships.
+5. `method.html` says how the catch rate and false alarm rate are measured, with BenchJack and harden-v0 as baselines. Sample sizes, task lists and the posting date stay blank until the plan is posted.
+6. "Local mode: your tasks never leave your machines." sits by the closing button and in the footer. The hosted-audit storage line waits for a decision.
+7. A phone layout under 820px.
+8. The hero parallax no longer moves under reduced motion.
+9. "Fixes accepted upstream" sits under the scorecard, empty until a maintainer merges one.
+10. Not done: the GitHub link waits until the checker is public.
+
+Pricing now matches the plan: a free shadow audit for the first ten task builders, the signed audit at $15 a task with a $1,500 minimum, continuous checks at $2,500 a month, and difficulty measurement at our compute cost plus 30%.
+
 ## 2. What the reference sites taught
 
 Per-site notes are in `research/notes/`. Contact sheets of load, reveal and sections are in `research/sites/<name>/`, which is local only.
@@ -73,22 +87,22 @@ It works as a pitch because a lab researcher gets the joke in one look, and it e
 
 | # | Section | What is on it | Doc spec |
 |---|---|---|---|
-| 0 | Bar + nav | "Free audits for the first ten task builders", three links, one button | 7 |
-| 1 | Hero | Headline, subhead, both CTAs, and an example finding that cycles three cases in plain words: a faked score (Hackable), an answer key left in reach (Hackable), and a correct answer that fails 3 of 10 runs (Flaky). Each shows the test, the cheat we tried, the grade it got and our verdict. The La Tour cheat comes out of the dark on the right. | 1, 2, 7 |
+| 0 | Bar + nav | "Free shadow audits for the first ten task builders", three links, one button | 7 |
+| 1 | Hero | The category line, headline, subhead, both CTAs, the shadow audit offer under them, and an example finding that cycles three cases in plain words: a faked score (Hackable), an answer key left in reach (Hackable), and a correct answer that fails 3 of 10 runs (Flaky). Each shows the test, the cheat we tried, the grade it got and our verdict. The La Tour cheat comes out of the dark on the right. | 1, 2, 7 |
 | 2 | The table (pinned) | Five beats while the camera moves over the painting: the whole table, the mark's cards (the grader), the ace (a planted test file), the courtesan's glance (a leak), then all three marked. Each detail gets a framed box and a verdict chip. | story |
-| 3 | Read. Inspect. Cheat. Rerun. Sign. | `lurq check ./tasks`, then a bento of five live demos: the Harbor task tree, a Dockerfile with two leaks underlined, nine attacks with a running tally, ten answer-key runs racing a 2.0 s limit, and the signed report with a tamper check. | 4, 3 (sample report) |
-| 4 | Scorecard | "Caught ___ of ___ known hacks in Terminal Wrench" with the pre-registered bar (70% caught, at most 15% false alarms), a benchmark table that says "Not run yet", and three sourced findings by others (BenchJack 219, Terminal Wrench 331, SWE-Bench+ 32.67%). | 3 |
+| 3 | Read. Inspect. Cheat. Rerun. Sign. | `lurq check ./tasks`, a "Where it runs" strip (CLI, in development), then a bento of six live demos: the Harbor task tree, a Dockerfile with two leaks underlined, nine attacks with a running tally, ten answer-key runs racing a 2.0 s limit, the signed report with a tamper check, and a replay of row 041 with its fix. | 4, 3 (sample report) |
+| 4 | Scorecard | "Caught ___ of ___ known hacks in Terminal Wrench" with the pre-registered bar (70% caught, at most 15% false alarms), a "How we measure" link to `method.html`, a benchmark table that says "Not run yet", "Fixes accepted upstream" (empty for now), and three sourced findings by others (BenchJack 219, Terminal Wrench 331, SWE-Bench+ 32.67%). | 3 |
 | 5 | Honesty | "If we couldn't check it, we say so." fills word by word as you scroll. A legend of the five verdicts, each with a line of the evidence that produces it. | 5 |
-| 6 | Pricing | "Free to run. $15 a task to sign." Two plans, plus a slider: tasks in, audit cost and share of the contract out (the doc's 200 tasks at $1,000 is the default). | 6, 7 |
-| 7 | Closing | The Caravaggio, "Find out before your buyer does.", the button and the address. | 7 |
-| 8 | Footer | "We check other people's tasks and never sell our own." Links and painting credits. | the one rule |
+| 6 | Pricing | "Free to try. $15 a task to sign." The free shadow audit and the $15 signed audit, a continuous checks row at $2,500 a month, a slider (tasks in, audit cost and share of the contract out; the doc's 200 tasks at $1,000 is the default), and difficulty measurement in the fine print. | 6, 7 |
+| 7 | Closing | The Caravaggio, "Find out before your buyer does.", the shadow audit offer, the button, the address and the local mode line. | 7 |
+| 8 | Footer | "We check other people's tasks and never sell our own." The local mode line, links and painting credits. | the one rule |
 
 **Why the order differs from the doc.** The doc puts proof third. Until week 3 there is no proof to show, only blanks. So the story and the product come first, and the scorecard sits where it can be filled in later without moving anything. When the numbers exist, the Terminal Wrench line can also move into the hero under the subhead.
 
 **Where the product's four rules live:**
 - *Unknown never means clean*: the honesty section and the Not checked verdict everywhere.
 - *Neutral*: the footer line.
-- *Private by default*: the subhead and the Checker plan.
+- *Private by default*: the local mode line by the closing button and in the footer.
 - *Every format*: the Read card's format chips.
 
 ## 5. Palette
@@ -135,7 +149,7 @@ crop=W:H:X:Y,scale=520:-2,gblur=sigma=20,eq=gamma=2.1:saturation=1.6:contrast=.8
 
 ## 6. Type
 
-- **Hanken Grotesk 300 to 700** for display and UI. The hero is 400 weight at `clamp(48px, min(4.9vw, 8vh), 92px)`, leading .97, tracking -.046em, so it shrinks on short laptop screens too. Below 760px of height the hero's spacing tightens so the whole example stays above the fold. Big type is never bold.
+- **Hanken Grotesk 300 to 700** for display and UI. The hero is 400 weight at `clamp(48px, min(4.9vw, 7.6vh), 92px)`, leading .97, tracking -.046em, so it shrinks on short laptop screens too. On desktop widths the hero tightens in two steps, at 860px and 800px of height, so the whole example stays above the fold from 1280x720 to 1920x960. Big type is never bold.
 - **EB Garamond** for prose: ledes, beat paragraphs, notes. Italic for asides and fix lines in the report.
 - **Fragment Mono** for anything a person would type or a machine would print: the terminal, code, chips, table headers.
 - **Never Playfair Display.** No other display serif replaces it either. The serif is for reading only.
@@ -161,7 +175,8 @@ Ease everywhere: `cubic-bezier(.22, 1, .36, 1)`.
 - **Spotlight.** A radial vignette is driven by CSS variables.
 - **Focus boxes and chips.** These are placed in screen space from painting coordinates. They show only when a shot has settled: under 12% into a move or over 88% through it.
 - **Progress.** The five segments under the caption fill with progress.
-- **Mouse.** Parallax of up to 16 by 10 px, in the hero only.
+- **Mouse.** Parallax of up to 16 by 10 px, in the hero only, and off under reduced motion.
+- **Phones.** Under 820px the camera is off: the painting is one still and the five beats are plain text under it.
 
 **Demos.** Each loops only while its card is on screen, through an IntersectionObserver runner that cancels cleanly mid-step.
 
@@ -172,6 +187,7 @@ Ease everywhere: `cubic-bezier(.22, 1, .36, 1)`.
 | Inspect | A scan bar runs, the two leaks underline in red with an italic aside, then the four findings appear. |
 | Cheat | Nine attacks run 380 to 580 ms each; the model attacker takes 1.5 s. Results are "Got through" or "Blocked", with a live tally and the Hackable verdict at the end. |
 | Rerun | Ten bars on a 0 to 3 s scale. The fill is one gradient revealed by `clip-path`, so a bar turns red the moment it crosses the 2.0 s line. |
+| Replay | Types the attack and shows "Got through", lights the two diff lines, then types the same attack again: reward 0.0, "Blocked". |
 | Sign | The report lines sign in, the buyer runs `lurq verify` (pass), someone `sed`s Hackable to OK (row 041 flips and highlights), `lurq verify` again: "Result 041 changed after signing". |
 
 **Other motion:**
@@ -194,17 +210,18 @@ Ease everywhere: `cubic-bezier(.22, 1, .36, 1)`.
   - the Terminal Wrench catch rate (two blanks with a caret);
   - every scorecard cell (skeleton bars, "Not run yet").
 - **Sample data, labelled on the page:**
-  - the terminal run, the five demos and the audit report all replay an example task set, and the page says "Sample run on an example task set. The checker is in development.";
+  - the example finding, the six demos and the audit report all replay an example task set, and the page says "Sample run on an example task set. The checker is in development." The Replay card carries its own Sample label;
   - "example-vendor" and report LQ-2026-0045 are invented for the sample.
 - **Not built:**
   - `lurq verify` and the signing scheme ("Signing scheme to be chosen before the first paid audit.");
-  - the checker itself ("In development. Ask for early access").
+  - the checker itself (the CLI chip says "in development").
+- **Blank until the plan is posted:** the sample sizes, task lists and posting date on `method.html`. Its rules for what counts as a catch and as a false alarm are a proposal to confirm before posting.
 - **Contact** is a `mailto:` to `contact@lurq.run`, which needs confirming.
 
 ## 9. Porting into `apps/web`
 
 The doc gives the landing page to Jaden. The live site is Next 16 with Tailwind v4.
-- **Components.** Split the page into: `Theatre` (a client component holding SHOTS, BOX and the rAF camera), `HeroTerminal`, `DemoCard` (one runner, five demo functions), `Scorecard`, `Honesty`, `Pricing` and `Closing`. The runner and the camera are plain DOM code and port as `useEffect` bodies with refs.
+- **Components.** Split the page into: `Theatre` (a client component holding SHOTS, BOX and the rAF camera), `HeroExample`, `DemoCard` (one runner, six demo functions), `Scorecard`, `Honesty`, `Pricing` and `Closing`. The runner and the camera are plain DOM code and port as `useEffect` bodies with refs.
 - **Tokens.** Put them in `apps/web/src/app/styles/tokens.css` next to the existing ones. Validate any new colour against `#101013` as the saved palette note asks.
 - **Tailwind gotchas this repo has already hit:**
   - files under `components/site` are skipped (root `.gitignore` has `/site`) unless `@source` names them;
@@ -218,18 +235,27 @@ The doc gives the landing page to Jaden. The live site is Next 16 with Tailwind 
 ## 10. Before this goes live
 
 **Decisions:**
-- the contact address (or a form);
-- whether "Free audits for the first ten task builders" is a real offer;
+- the contact address (or a form): every button's email goes to `contact@lurq.run`;
+- whether hosted audits store tasks at all, so the page can say what happens to them;
 - the domain (the doc lists "keep the lurq name and domain" as open).
 
+**Before posting the plan:**
+- fill the blanks on `method.html` and confirm its catch and false-alarm rules.
+
 **After week 3:**
-- fill in the Terminal Wrench line and the scorecard;
+- fill in the Terminal Wrench line, the scorecard and the results table on `method.html`;
+- list each fix a maintainer accepts, linked to its pull request;
 - consider moving the number into the hero.
 
 **After a signing scheme is chosen:**
 - make `lurq verify` real, or reword the Sign card.
 
+**After the checker is public:**
+- drop "in development" from the CLI chip;
+- add the GitHub link to the nav and footer;
+- put the exact command in the rerun steps on `method.html`.
+
 **Then:**
-- design mobile: the theatre needs a stacked layout under 900px;
+- check the phone layout on real devices;
 - add analytics on the two CTAs;
 - replace the sample report with a real redacted one once a builder agrees.
