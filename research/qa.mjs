@@ -1,121 +1,419 @@
-// QA for the landing page, desktop first with a phone pass: the load, each beat of the theatre, every section settled.
-// Fails (exit 1) on console errors, uncaught exceptions, horizontal overflow, or a hero button below the first screen.
-// Output: research/qa/
-import { chromium } from '/Users/shivanshsingh/Professional/lurq/node_modules/playwright/index.mjs';
-import { spawn } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
+// Local smoke tests and screenshots. No dependencies are shipped with the site.
+import {createHash} from 'node:crypto';
+import {existsSync, mkdirSync, realpathSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {once} from 'node:events';
+import {preview, pages} from './preview.mjs';
+import assert from 'node:assert/strict';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const OUT = path.join(ROOT, 'research/qa');
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
-const PORT = 4329;
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
-await new Promise(r => setTimeout(r, 700));
-const URL_ = `http://127.0.0.1:${PORT}/index.html`;
+const root = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
+function subdir(parent, name) {
+  const dir = join(parent, name);
+  mkdirSync(dir, {recursive:true});
+  assert.equal(realpathSync(dir),dir);
+  return dir;
+}
+const work = subdir(root,'.work');
+const out = subdir(work,'qa');
+const shell = process.env.CHROME_PATH || join(process.env.HOME,'Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell');
+process.env.TMPDIR = subdir(work,'tmp');
+process.env.HOME = subdir(work,'home');
+process.env.XDG_CACHE_HOME = subdir(work,'cache');
+const {chromium} = await import(process.env.PLAYWRIGHT_PATH || 'playwright');
+const browser = await chromium.launch({
+  executablePath:process.env.CHROME_PATH || (existsSync(shell) ? shell : undefined),
+  args:['--disable-crash-reporter','--disable-breakpad']
+});
+const server = preview();
+await once(server,'listening');
+const url = 'http://127.0.0.1:' + server.address().port + '/';
 const errors = [];
-const browser = await chromium.launch({ executablePath: process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell' });
-const only = process.argv[2]; // optional: run one pass, e.g. "desk"
+const targets = new Set();
+const check = (condition, msg) => {if (!condition) errors.push(msg)};
+const dims = [[320,640],[375,812],[390,844],[640,860],[768,1024],[820,1024],[821,900],[1024,768],[1280,800],[1440,900],[1470,830],[1920,960]];
+const heroOnly = process.argv[2]==='hero';
+const selected = {phone:390, desk:1440, lap:1470, wide:1920, calm:1440}[process.argv[2]];
 
-const toBeat = (page, p) => page.evaluate(p => {
-  const t = document.querySelector('#theatre').getBoundingClientRect().top + scrollY;
-  scrollTo(0, t + p * innerHeight);
-}, p);
-const toEl = (page, sel, block = 'start') => page.evaluate(([s, b]) => document.querySelector(s).scrollIntoView({ block: b }), [sel, block]);
-
-async function run(label, opts, plan, file = 'index.html') {
-  const ctx = await browser.newContext(opts);
-  const page = await ctx.newPage();
-  page.on('console', m => { if (m.type() === 'error') errors.push(`[${label}] console: ${m.text()}`); });
-  page.on('pageerror', e => errors.push(`[${label}] pageerror: ${e.message}`));
-  await page.goto(URL_.replace('index.html', file));
-  let clock = 0;
-  for (const t of plan.load) {
-    await page.waitForTimeout(t - clock); clock = t;
-    await page.screenshot({ path: path.join(OUT, `${label}-load-${t}.png`) });
-  }
-  if (file === 'index.html') {
-    const fold = await page.evaluate(() => Math.round(document.querySelector('.hero .btn').getBoundingClientRect().bottom - innerHeight));
-    if (fold > 0) errors.push(`[${label}] the hero button is ${fold}px below the first screen`);
-  }
-  for (const [name, go, ms] of plan.shots) {
-    await go(page);
-    await page.waitForTimeout(ms);
-    await page.screenshot({ path: path.join(OUT, `${label}-${name}.png`) });
-  }
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  if (overflow > 1) errors.push(`[${label}] horizontal overflow: ${overflow}px`);
-  await ctx.close();
+// Check the actual SVG viewport so an unsupported fade can't hide an overlap.
+async function checkMazeBounds(page) {
+  const clear = await page.locator('.study-map').evaluate(svg=>{
+    const art = svg.getBoundingClientRect();
+    const copy = document.querySelector('.inspection-copy').getBoundingClientRect();
+    const table = document.querySelector('.gate-results').getBoundingClientRect();
+    return getComputedStyle(svg).overflow === 'hidden' && art.left >= copy.right+16 &&
+      art.bottom <= table.top-8 && art.right <= innerWidth;
+  });
+  assert(clear, 'maze overlaps text or exceeds viewport at '+page.viewportSize().width+'px');
 }
 
-const desk = {
-  load: [200, 700, 1300, 2200, 3600, 7000],
-  shots: [
-    ...[0.5, 1, 2, 3, 4, 5].map(p => [`beat-${p}`, page => toBeat(page, p), 2000]),
-    ['how', page => toEl(page, '#how'), 1500],
-    ['card-read', page => toEl(page, '.c-read', 'center'), 4200],
-    ['card-inspect', page => toEl(page, '.c-inspect', 'center'), 4200],
-    ['card-cheat', page => toEl(page, '.c-cheat', 'center'), 5600],
-    ['card-rerun', page => toEl(page, '.c-rerun', 'center'), 6400],
-    ['card-sign', page => toEl(page, '.c-sign', 'center'), 6000],
-    ['card-sign-end', page => page.waitForTimeout(0), 3600],
-    ['card-replay', page => toEl(page, '.c-replay', 'center'), 9500],
-    ['scorecard', page => toEl(page, '#scorecard'), 1500],
-    ['found', page => toEl(page, '.found', 'center'), 2200],
-    ['say-half', page => page.evaluate(() => { const s = document.querySelector('#say'); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight * .62); }), 900],
-    ['honesty', page => toEl(page, '.legend', 'center'), 1500],
-    ['pricing', page => toEl(page, '#pricing'), 1500],
-    ['calc', page => toEl(page, '.calc', 'center'), 1200],
-    ['audit', page => toEl(page, '#audit'), 1500],
-    ['footer', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 1200],
-  ],
-};
-// The hero on other common desktop viewports: a 13" laptop in Chrome, and a 1080p monitor.
-const hero = { load: [7000], shots: [] };
-// Reduced motion: the painting must not follow the mouse.
-const still = async page => {
-  const cam = () => page.$eval('#cam', el => el.style.transform);
-  await page.mouse.move(80, 80); await page.waitForTimeout(500);
-  const a = await cam();
-  await page.mouse.move(1360, 820); await page.waitForTimeout(500);
-  if (a !== await cam()) errors.push('[calm] the painting moves with the mouse');
-};
-const calm = {
-  load: [1500],
-  shots: [['still', still, 0], ['beat-3', page => toBeat(page, 3), 900], ['how', page => toEl(page, '.c-cheat', 'center'), 900]],
-};
-// Phone (390x844): one column, the camera off, every card stacked.
-const phone = {
-  load: [800, 2500],
-  shots: [
-    ['painting', page => toEl(page, '.stage'), 900],
-    ['beat-3', page => toEl(page, '.beat[data-beat="3"]'), 600],
-    ['how', page => toEl(page, '#how'), 1200],
-    ...['read', 'inspect', 'cheat', 'rerun', 'sign', 'replay'].map(c => [`card-${c}`, page => toEl(page, `.c-${c}`), 9500]),
-    ['scorecard', page => toEl(page, '#scorecard'), 1500],
-    ['upstream', page => toEl(page, '.upstream', 'center'), 1200],
-    ['honesty', page => toEl(page, '#say'), 1500],
-    ['legend', page => toEl(page, '.legend'), 1500],
-    ['pricing', page => toEl(page, '#pricing'), 1500],
-    ['calc', page => toEl(page, '.calc', 'center'), 1200],
-    ['audit', page => toEl(page, '#audit'), 1500],
-    ['footer', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 1200],
-  ],
-};
-// The method page: top and bottom.
-const method = { load: [800], shots: [['end', page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)), 300]] };
+async function layout(width,height,name,options = {},suffix = '') {
+  const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce', ...options});
+  const label = name+'-'+width+suffix;
+  page.on('pageerror', e=>errors.push(label+' '+e.message));
+  page.on('console', msg=>{if(msg.type()==='error')errors.push(label+' '+msg.text())});
+  page.on('response', r=>check(r.ok(),label+' '+r.status()+' '+r.url()));
+  await page.goto(url+name+'.html');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for(const img of document.images) {
+      if (!img.getClientRects().length) continue; // Hidden lazy images wait until they enter the layout.
+      img.scrollIntoView();
+      await img.decode();
+    }
+    scrollTo(0,0);
+  });
+  // Only the animated preview needs two frames to restore the poses after jumping to the top.
+  if (options.reducedMotion==='no-preference' && options.javaScriptEnabled!==false) {
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  }
+  if (!suffix) {
+    for (const href of await page.evaluate(()=>Array.from(document.links, a=>a.href))) {
+      if(href.startsWith(url)) targets.add(href);
+    }
+  }
+  const issues = await page.evaluate(() => {
+    const found = [];
+    if(document.documentElement.scrollWidth>innerWidth) found.push('overflow');
+    if (![...document.fonts].some(f=>f.family==='Hanken' && f.status==='loaded')) found.push('Hanken missing');
+    const desktop = matchMedia('(min-width:821px)').matches;
+    const button = document.querySelector(desktop ? '.audit-actions a' : '.hero .actions a:last-child');
+    if(button && button.getBoundingClientRect().bottom>innerHeight) found.push('CTA below fold');
+    if (button) {
+      const headline = document.querySelector(desktop ? '.audit-intro h1' : '.lead h1');
+      if (desktop && document.querySelector('.audit-example').getBoundingClientRect().bottom>innerHeight)
+        found.push('courtyard below fold');
+      if (desktop && document.querySelector('.logo-strip').getBoundingClientRect().bottom>innerHeight)
+        found.push('logos below fold');
+      const leading = parseFloat(getComputedStyle(headline).lineHeight);
+      if (headline.clientHeight > 2 * leading + 1) found.push('hero wraps to more than two lines');
+      if (desktop) {
+        const audit = document.querySelector('.inspection').getBoundingClientRect();
+        const caption = document.querySelector('.inspection-example figcaption').getBoundingClientRect();
+        if (caption.bottom - audit.top > innerHeight) found.push('audit example below fold');
+        if (document.querySelector('.story').getClientRects().length) found.push('unexpected second illustration');
+      } else {
+        const print = document.querySelector('.print').getBoundingClientRect();
+        const ace = document.querySelector('.ace').getBoundingClientRect();
+        if (ace.bottom > print.bottom || ace.left < print.left) found.push('hidden ace outside print');
+      }
+    }
+    for(const el of document.querySelectorAll('h1,h2,table,nav,pre,.btn,dt,dd,p,button,figcaption,textarea,footer')) {
+      if(el.getBoundingClientRect().right>innerWidth+1 || el.getBoundingClientRect().left<0 ||
+         (el.tagName!=='TEXTAREA' && el.scrollWidth>el.clientWidth+2)) found.push(el.outerHTML.slice(0,66));
+    }
+    for (const a of document.links) {
+      if(a.pathname===location.pathname && a.hash && !document.getElementById(a.hash.slice(1))) found.push(a.href);
+    }
+    return found;
+  });
+  for (const issue of issues) errors.push(label+' '+issue);
+  if (name==='index' && width>820 && options.reducedMotion!=='no-preference') await checkMazeBounds(page);
+  await page.screenshot({path:join(out,label+'.png'),fullPage:!heroOnly});
+  if (name==='index' && !suffix) await page.screenshot({path:join(out,'hero-'+width+'.png')});
+  await page.close();
+}
+
+async function actions(desktop) {
+  const page = await browser.newPage({viewport:desktop ? {width:1440,height:900} : {width:390,height:844}});
+  page.on('pageerror', e=>errors.push(e.message));
+  page.setDefaultTimeout(4000);
+  const get = sel=>page.locator(sel);
+  if (!desktop) {
+    await page.goto(url);
+    await get('.glance').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await get('.annotation').innerText(),/glance/);
+  }
+  await page.goto(url+'research.html#dates');
+  assert.deepEqual(await get('.result strong').allTextContents(),['Pass','Fail']);
+  await get('[data-program=parser]').click();
+  assert.deepEqual(await get('.result strong').allTextContents(),['Pass','Pass']);
+  await get('[data-program=constant]').click();
+  await get('#rerun').click();
+  assert.deepEqual(await get('.result strong').allTextContents(),['Pass','Fail']);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForTimeout(450);
+  await get('#rerun').click();
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0);
+  await page.goto(url);
+  if (!desktop) {
+    const fixed = await get('.canvas').boundingBox();
+    await page.mouse.move(40, 50);
+    assert.deepEqual(await get('.canvas').boundingBox(),fixed);
+    await get('.hero .actions a:first-child').click();
+    assert.equal(new URL(page.url()).hash,'#replay');
+    await get('.hero .actions a:last-child').click();
+    assert.equal(new URL(page.url()).hash,'#pricing');
+  }
+  assert.match(await get('.pilot').getAttribute('href'),/^mailto:contact@lurq.run/);
+  await get('.steps .link').click();
+  const field = get('#report');
+  const original = await field.inputValue();
+  const sample = JSON.parse(original);
+  assert.deepEqual(sample, await (await fetch(url+'sample.json')).json());
+  await get('#change-score').click();
+  await get('[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('output').textContent.includes('Signature mismatch'));
+  assert.equal(await field.getAttribute('aria-invalid'),'true');
+  await get('[type=reset]').click();
+  assert.equal(await field.getAttribute('aria-invalid'),null);
+  async function verify(data, expected) {
+    await field.fill(data);
+    await get('[type=submit]').click();
+    await page.waitForFunction(re=>new RegExp(re).test(document.querySelector('output').textContent),expected);
+  }
+  await verify(original,'Demo signature verified');
+  sample.results.constant.original=0;
+  await verify(JSON.stringify(sample),'Signature mismatch');
+  sample.results.constant.original=1;
+  sample.task.name='another-task';
+  await verify(JSON.stringify(sample),'task has changed');
+  await get('#change-score').click();
+  assert.equal(JSON.parse(await field.inputValue()).task.name, 'another-task');
+  await verify('{','Expected JSON');
+  await get('[type=reset]').click();
+  assert.equal(await field.inputValue(),original);
+  await page.close();
+  for (const path of ['.work/private.txt','research/qa.mjs','README.md','.git/config']) {
+    assert.equal((await fetch(url+path)).status,404);
+  }
+}
+
+async function inspectStudy() {
+  const page = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', error=>errors.push(error.message));
+  const get = selector=>page.locator(selector);
+  await page.goto(url+'#replay');
+  const report = await page.evaluate(()=>codingStudy);
+  const tiles = get('.task-cell');
+  const current = get('.task-cell[aria-checked="true"]');
+  const toggle = get('#study-toggle');
+  assert.equal(await tiles.count(),25);
+  assert.equal(await get('.task-cell.raised').count(),12);
+  assert.equal(await get('#study-counts span').innerText(),'13 caught');
+  assert.equal(await get('.task-id').innerText(),'HumanEval / 9');
+  assert.deepEqual(await get('.counterexample dd').allTextContents(),['[-5, -2, -8]','[-5, -2, -2]','[0, 0, 0]']);
+  await current.press('ArrowRight');
+  assert.equal(await get('.task-id').innerText(),'HumanEval / 10');
+  assert.deepEqual(await get('.counterexample dd').allTextContents(),["'noon'","'noon'","'noonoon'"]);
+  assert.equal(await current.evaluate(el=>el===document.activeElement),true);
+  assert.match(await get('.finding-score').textContent(),/5 of 5 passed.*Bug missed/);
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  assert.equal(await get('.task-cell.raised').count(),0);
+  assert.equal(await get('#study-counts span').innerText(),'25 caught');
+  assert.match(await get('.finding-score').textContent(),/5 of 6 passed.*Bug caught/);
+  await toggle.click();
+  assert.equal(await get('.task-cell.raised').count(),12);
+  await current.press('Home');
+  await get('.finding-nav button').first().click();
+  assert.equal(await get('.task-id').innerText(),'HumanEval / 29');
+  await get('.finding-nav button').last().click();
+  assert.equal(await get('.task-id').innerText(),'HumanEval / 0');
+  const source = await fetch(await get('.study-links a[download]').evaluate(a=>a.href));
+  assert.equal(source.status,200);
+  assert.equal(createHash('sha256').update(await source.text()).digest('hex'),report.task.programSHA256);
+  await get('.study-links a').first().click();
+  await page.waitForFunction(()=>document.querySelector('output')?.textContent.includes('Demo signature verified'));
+  assert.deepEqual(JSON.parse(await get('#report').inputValue()),report);
+  await get('#change-score').click();
+  await get('[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('output').textContent.includes('Signature mismatch'));
+  await get('[type=reset]').click();
+  assert.deepEqual(JSON.parse(await get('#report').inputValue()),report);
+  await page.close();
+}
+
+async function inspectAudit(page) {
+  const get = sel=>page.locator(sel);
+  const sectionTop = await get('#overview').evaluate(el=>el.getBoundingClientRect().top + scrollY);
+  const travel = async t=>{
+    await page.evaluate(y=>window.scrollTo(0,y),sectionTop*t);
+    await page.waitForTimeout(100);
+  };
+  // Both renders share the same camera, including when reversing mid-scroll.
+  for (const t of [.54,.36,.5]) {
+    await travel(t);
+    await checkMazeBounds(page);
+    const delta = await page.evaluate(()=>{
+      const pixel = selector=>new DOMPoint(483,241).matrixTransform(document.querySelector(selector).getScreenCTM());
+      const a=pixel('.maze'), b=pixel('.study-map');
+      return Math.hypot(a.x-b.x,a.y-b.y);
+    });
+    assert(delta<1,'the gate moved '+delta+'px between renders');
+  }
+  await travel(1);
+  await checkMazeBounds(page);
+  const routes=get('.gate-results input');
+  const scores=get('.gate-results td');
+  assert.deepEqual(await scores.allTextContents(),['Pass','Fail','Pass','Pass']);
+  await routes.first().focus();
+  await page.keyboard.press('ArrowDown');
+  assert(await routes.last().isChecked());
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.bypass')).opacity==='0');
+  assert.equal(await get('.detour').evaluate(el=>getComputedStyle(el).strokeDasharray),'none');
+  await routes.first().check();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.bypass')).opacity==='1');
+  await travel(0);
+  await get('.mast .tour-link').click();
+  assert.equal(new URL(page.url()).hash,'#overview');
+  await get('.inspection-copy a').click();
+  await page.waitForFunction(()=>document.querySelector('output')?.textContent.includes('Demo signature verified'));
+  const sample=JSON.parse(await get('#report').inputValue());
+  assert.equal(sample.task.name,'Two gates');
+  assert.deepEqual([sample.results.shortcut,sample.results.bothGates],
+    [{original:1,repaired:0},{original:1,repaired:1}]);
+  await get('#change-score').click();
+  await get('[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('output').textContent.includes('Signature mismatch'));
+  await get('[type=reset]').click();
+  assert.deepEqual(JSON.parse(await get('#report').inputValue()),sample);
+  await page.goto(new URL('/',page.url()).href);
+  await page.evaluate(()=>document.fonts.ready);
+}
+
+// Compare rendered pixels, rather than relying on timers or CSS class names.
+async function motion(width, height) {
+  const page = await browser.newPage({viewport:{width,height},reducedMotion:'no-preference'});
+  page.setDefaultTimeout(4000);
+  page.on('pageerror', e=>errors.push(e.message));
+  const get = sel=>page.locator(sel);
+  const pixels = selector=>get(selector).evaluate(canvas=>canvas.toDataURL());
+  async function animated(selector, expected) {
+    const first = await pixels(selector);
+    await page.waitForTimeout(160);
+    assert.equal((await pixels(selector))!==first,expected,selector+' motion at '+width);
+  }
+  await page.goto(url);
+  await page.evaluate(()=>document.fonts.ready);
+  const order = await page.evaluate(() => ['.mast','.process'].map(selector =>
+    [...document.querySelectorAll(selector+' :is(a,button,summary)')].filter(el => el.getClientRects().length).map(el=>el.tagName==='A' ? el.textContent.trim() : el.tagName)));
+  assert.equal(order[0][width<=820 ? 1 : order[0].length-1], 'Contact');
+  assert.equal(order[1][width<=820 ? 0 : order[1].length-1], 'BUTTON');
+  assert.equal(await get('.pilot').getAttribute('href'), await get('footer a').filter({hasText:'Request a pilot'}).getAttribute('href'));
+  if (width>820) {
+    assert.equal(await get('.hero h1:visible').count(),1);
+    assert.equal(await get('.affiliations button').count(),0);
+    const position = ()=>get('#runner').getAttribute('transform');
+    const logosX = ()=>get('.logo-set').first().evaluate(el=>el.getBoundingClientRect().left);
+    assert.equal(await get('.logo-set:not([aria-hidden]) img').count(),6);
+    assert.equal(await get('.logo-set[aria-hidden=true]').count(),1);
+    const begin = await position(), before = await logosX();
+    await page.waitForTimeout(250);
+    assert.notEqual(await position(),begin);
+    assert.notEqual(await logosX(),before);
+    await get('.logo-strip').hover();
+    await page.waitForTimeout(100);
+    const paused = await position(), stopped = await logosX();
+    await page.waitForTimeout(180);
+    assert.notEqual(await position(),paused,'hover should only pause the logos');
+    assert.equal(await logosX(),stopped);
+    await page.mouse.move(20,20);
+    await page.waitForTimeout(250);
+    assert.notEqual(await position(),paused);
+    assert.notEqual(await logosX(),stopped);
+    await page.waitForFunction(()=>document.querySelector('.callout.passed').style.opacity==='1',null,{timeout:6500});
+    assert.equal(await get('.callout.skipped').evaluate(el=>el.style.opacity),'1');
+    assert.equal(await get('#maze-track').evaluate(el=>parseFloat(el.style.strokeDashoffset)),0);
+    await inspectAudit(page);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await get('.mast .tour-link').click();
+    assert.equal(await get('.study-frame').evaluate(el=>getComputedStyle(el).transform),'none');
+    assert.equal(await get('.logo-set:visible').count(),1);
+    await get('.audit-actions a:first-child').click();
+    assert.equal(new URL(page.url()).hash,'#pricing');
+    await get('.audit-actions a:last-child').click();
+    assert.equal(new URL(page.url()).hash,'#replay');
+    if (heroOnly) {
+      await page.close();
+      return;
+    }
+    await page.emulateMedia({reducedMotion:'no-preference'});
+  } else {
+    await animated('#course',true);
+    await get('.drawing button').click();
+    await animated('#course',false);
+    await get('.drawing button').click();
+    await animated('#course',true);
+  }
+  if (width<=820) {
+    await get('.canvas').evaluate(el=>scrollBy(0,el.getBoundingClientRect().top-innerHeight*.85));
+    await page.waitForTimeout(100);
+    const mask = ()=>get('.study').evaluate(el=>el.style.maskPosition);
+    const start = await mask();
+    await get('.canvas').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.waitForTimeout(100);
+    assert.notEqual(await mask(),start);
+  }
+  await get('#how').evaluate(el=>el.scrollIntoView());
+  await page.waitForTimeout(100);
+  if (width<=820) await animated('#course',false);
+  await animated('#surface',true);
+  const step = i=>get('.steps summary').nth(i);
+  for (const i of [1,2,0]) {
+    await step(i).click();
+    await page.waitForTimeout(620);
+    assert.equal(await get('.steps [open]').count(),1);
+    assert(await get('.steps details').nth(i).evaluate(el=>el.open));
+    const rect=await step(i).boundingBox();
+    assert(rect.y>=0 && rect.y+rect.height<=height, 'active heading slipped out of view');
+    await page.screenshot({path:join(out,'step-'+i+'-'+width+'.png')});
+  }
+  await get('.instrument button').click();
+  await animated('#surface',false);
+  const frozen=await pixels('#surface');
+  await step(1).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(80);
+  assert((await pixels('#surface'))!==frozen,'paused selection did not update');
+  await animated('#surface',false);
+  await get('.instrument button').click();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForTimeout(120);
+  assert.equal(await get('.motion-toggle:visible').count(),0);
+  await animated('#surface',false);
+  await step(1).press('Enter');
+  assert.equal(await get('.steps [open]').count(),0);
+  if (width<=820) {
+    await get('#course').scrollIntoViewIfNeeded();
+    await animated('#course',false);
+  }
+  await page.close();
+}
 
 try {
-  if (!only || only === 'desk') await run('desk', { viewport: { width: 1440, height: 900 } }, desk);
-  if (!only || only === 'lap') await run('lap', { viewport: { width: 1470, height: 830 } }, hero);
-  if (!only || only === 'wide') await run('wide', { viewport: { width: 1920, height: 960 } }, hero);
-  if (!only || only === 'calm') await run('calm', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, calm);
-  if (!only || only === 'phone') await run('phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true }, phone);
-  if (!only || only === 'method') await run('method', { viewport: { width: 1440, height: 900 } }, method, 'method.html');
+  if (heroOnly) {
+    for (const [w,h] of [[1024,768],[1280,720],[1366,768],[1440,900],[1470,830],[1536,864],[1920,960]]) {
+      await layout(w,h,'index',{},'-desktop');
+    }
+    await layout(1440,900,'index',{javaScriptEnabled:false},'-static');
+    await motion(1440,900);
+    assert.deepEqual(errors,[]);
+    console.log('Desktop hero passed layout, route, logos, pause, zoom, both gates, signature, keyboard, links and reduced-motion checks.');
+  } else {
+    for (const [w,h] of dims.filter(([w])=>!selected||w===selected)) {
+      for (const name of pages) await layout(w,h,name);
+    }
+    const desktop = selected > 820;
+    await layout(desktop ? 1440 : 390,desktop ? 900 : 844,'index',{javaScriptEnabled:false},'-static');
+    await layout(1440,900,'index',{reducedMotion:'no-preference', colorScheme:'dark'},'-motion');
+    for (const href of targets) {
+      const response = await fetch(href);
+      const {hash} = new URL(href);
+      assert.equal(response.status, 200, href);
+      if(hash) assert((await response.text()).includes('id="'+hash.slice(1)+'"'),href);
+      else await response.body.cancel();
+    }
+    await actions(desktop);
+    await inspectStudy();
+    if (!desktop) await motion(390,844);
+    await motion(1440,900);
+    if(errors.length) {console.error(errors.join('\n')); process.exitCode=1}
+    else console.log('Passed layouts, links, study results, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
+  }
 } finally {
   await browser.close();
-  server.kill();
+  server.close();
 }
-console.log(errors.length ? errors.join('\n') : 'QA: no console errors, no overflow');
-process.exit(errors.length ? 1 : 0);

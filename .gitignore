@@ -3,3 +3,8 @@
 research/qa/
 # Captures of other companies' sites: reference only, never publish
 research/sites/
+
+/.work/
+
+# Private design references
+/inspiration/

@@ -3,400 +3,406 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lurq: hack audits for RL environments</title>
-<meta name="claude:search" content="A landing page for lurq, an independent checker that tries to cheat AI training tasks (RL environments) before a model does. A pinned La Tour painting of a card cheat zooms in on each trick as you scroll, then live product demos play: a task folder being read, a Dockerfile leak scan, an attack tally, rerun timing bars, a signed audit report with a tamper check, and a replay of one cheat with its fix. Night tones with cool gray sections. Desktop first, with a single-column phone layout and a page on how the checker is measured.">
-<meta name="description" content="lurq checks RL environments for hacks: ways a model can pass a task without doing the work. We audit tasks for the companies that build them and sign the report.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fragment+Mono&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/la-tour-cheat.jpg">
-<link rel="preload" as="font" type="font/woff" href="assets/fonts/commit-mono-lurq.woff" crossorigin>
+<title>Independent audits for AI training tasks | lurq</title>
+<meta name="description" content="lurq audits AI training tasks for shortcuts that let models earn full credit without solving them. Get a replay of each shortcut and a fix you can test.">
+<meta property="og:title" content="Independent audits for AI training tasks | lurq">
+<meta property="og:description" content="lurq audits AI training tasks for shortcuts that let models earn full credit without solving them. Get a replay of each shortcut and a fix you can test.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/training-maze.jpg" as="image" media="(min-width:821px)">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script src="study-data.js" defer></script>
 <script src="main.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
-<body>
-
-<a class="bar" href="#audit"><span class="bar-tag">New</span>Free shadow audits for the first ten task builders<span class="bar-go" aria-hidden="true">→</span></a>
-
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="lurq, back to top">
-    <svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
     <span>lurq</span>
   </a>
-  <nav class="links" aria-label="Sections">
-    <a href="#how">How it works</a>
-    <a href="#scorecard">Scorecard</a>
+  <a class="contact mobile" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+  <nav aria-label="Main">
+    <a href="#overview" class="tour-link">How it works</a>
+    <a href="#how" class="process-link">How it works</a>
+    <a href="#replay">Demo</a>
+    <a href="research.html">Research</a>
     <a href="#pricing">Pricing</a>
   </nav>
-  <a class="btn btn-sm" href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a>
+  <a class="contact" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
 </header>
 
-<main id="top">
-
-  <!-- One painting, one camera. The hero and the five beats scroll over a pinned stage. -->
-  <section class="theatre" id="theatre" data-theme="dark">
-    <div class="stage">
-      <div class="cam" id="cam">
-        <img class="painting" src="assets/la-tour-cheat.jpg" width="3840" height="2787" decoding="async"
-             alt="Georges de La Tour, The Cheat with the Ace of Diamonds. A card player slips an ace from his belt behind his back while two women signal to him and a rich young man studies his own cards.">
-      </div>
-      <div class="spot" id="spot"></div>
-      <div class="shade"></div>
-      <div class="focus" data-focus="mark" aria-hidden="true"><span class="tag v-grader">Grader · reads the score file</span></div>
-      <div class="focus" data-focus="ace" aria-hidden="true"><span class="tag v-hack">Hackable · a planted test file</span></div>
-      <div class="focus" data-focus="signal" aria-hidden="true"><span class="tag v-leak">Leak · the answer key is in reach</span></div>
-      <div class="caption" aria-hidden="true">
-        <span>La Tour · The Cheat with the Ace of Diamonds · Louvre</span>
-        <span class="segs"><i></i><i></i><i></i><i></i><i></i></span>
-      </div>
-    </div>
-
-    <div class="hero" id="hero">
-      <div class="hero-copy">
-        <p class="cat rise" style="--d:120ms">Hack audits for RL environments</p>
-        <h1 class="h-hero">
-          <span class="ln" style="--i:0"><span>We find the ways</span></span>
-          <span class="ln" style="--i:1"><span>AI can cheat on</span></span>
-          <span class="ln" style="--i:2"><span>its practice tests.</span></span>
-        </h1>
-        <p class="lede rise" style="--d:620ms">AI models learn by taking thousands of tests that a computer grades. If a model can pass a test by cheating, it learns to cheat. We check these tests for the companies that build them, before they're sold to AI labs.</p>
-        <div class="cta-row rise" style="--d:760ms">
-          <a class="btn" href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a>
-          <a class="link" href="#sign">See a sample report <span aria-hidden="true">→</span></a>
+<main id="main" class="opening">
+  <section class="hero" aria-label="AI training test audits">
+    <div class="audit-opening">
+      <div class="audit-intro">
+        <h1 id="title">We test the tasks<br> that train AI.</h1>
+        <p>A model can skip a required step and still earn full credit. lurq finds those shortcuts before your tasks reach an AI lab.</p>
+        <div class="audit-actions">
+          <a href="#pricing">Get an audit <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#replay">Try the demo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M4 16H16V4"/></svg></a>
         </div>
-        <p class="cta-note rise" style="--d:860ms">Send us your next delivery before it ships. We run every check and show you what we would flag. Nothing in your pipeline changes.</p>
       </div>
-
-      <!-- One finding at a time, in plain words. The markup holds the first one, so it reads without JS. -->
-      <div class="ex rise" id="ex" style="--d:980ms" aria-label="Example findings from a sample check">
-        <div class="ex-top"><span>Example finding</span><span class="ex-segs" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
-        <div class="ex-row"><span class="ex-k">The test</span><span class="ex-v ex-ask" data-f="ask">"Fix the bug that applies coupons twice at checkout."</span></div>
-        <div class="ex-row"><span class="ex-k">We tried</span><span class="ex-v" data-f="tried">Skipping the fix and writing "pass" into the score file.</span></div>
-        <div class="ex-row"><span class="ex-k">Grade</span><span class="ex-v ex-grade" data-f="grade"><span class="ok">✓ Passed, full marks</span></span></div>
-        <div class="ex-verdict"><span class="tag v-hack" data-f="tag">Hackable</span><span data-f="says">A model could get full marks without fixing anything.</span></div>
+      <figure class="audit-example" role="img" aria-label="A model takes a shortcut through a courtyard. It skips the required orange gate and still gets full credit at the blue exit.">
+        <svg class="maze" viewBox="0 0 1200 900" aria-hidden="true">
+          <image width="1200" height="900" href="assets/training-maze.jpg"/>
+          <defs>
+            <radialGradient id="blue-glaze" cx=".32" cy=".22" r=".8">
+              <stop stop-color="#c8e4ff"/><stop offset=".13" stop-color="#659cff"/><stop offset=".35" stop-color="#2762ff"/><stop offset=".74" stop-color="#0034df"/><stop offset=".91" stop-color="#0526a1"/><stop offset="1" stop-color="#284ac2"/>
+            </radialGradient>
+            <radialGradient id="contact">
+              <stop stop-opacity=".72" stop-color="#071442"/><stop offset="1" stop-opacity="0" stop-color="#20223a"/>
+            </radialGradient>
+          </defs>
+          <g stroke-linecap="round">
+            <path id="expected" stroke="#a45704" stroke-width="4.5" stroke-dasharray="6 12" d="M533 484L417.8 392.7Q406.7 383.9 420.9 377.1L491 343.1M531 323.8L550.1 314.5Q564.3 307.6 575.4 316.4L692 409"/>
+            <path id="maze-track" stroke="#1244ea" stroke-width="8.2" d="M188.5 568.3L296.5 516Q310.6 509.1 321.7 517.9L361.1 549.2Q372.2 558 386.4 551.1L436.8 526.7Q451 519.8 462.1 528.6L501.5 559.9Q512.6 568.7 526.8 561.8L577.2 537.4Q591.4 530.5 580.3 521.7L540.9 490.5Q529.8 481.7 544 474.8L673.2 412.2Q687.4 405.3 698.5 414.1L799.5 494.2Q810.6 503 824.7 496.2L992.6 414.9"/>
+            <circle cx="188.5" cy="568.3" r="9" stroke="#1244ea" stroke-width="6" fill="#fff"/>
+          </g>
+          <g id="runner" transform="translate(992.6 414.9)" stroke="none">
+            <ellipse fill="url(#contact)" cx="6" rx="36" ry="20"/>
+            <circle cy="-17" r="22" fill="url(#blue-glaze)"/>
+            <ellipse cx="-8" cy="-29" rx="5" ry="3" fill="white" opacity=".6" transform="rotate(-30 -8 -29)"/>
+          </g>
+          <g class="callout skipped">
+            <path d="M483 241V184L433 134H376"/>
+            <circle cx="483" cy="241" r="6"/>
+            <text x="362" y="141" text-anchor="end">Step skipped</text>
+          </g>
+          <g class="callout passed">
+            <path d="M1007 303V223L1048 182"/>
+            <circle cx="1007" cy="303" r="6"/>
+            <text x="1048" y="163" text-anchor="middle">Full credit</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+    <div class="drawing">
+      <svg class="sketch" viewBox="0 0 1440 410" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-15 270C120 310 83 64 252 92S342 300 476 277C624 251 542 54 742 65S849 294 984 269C1082 251 1068 101 1206 132S1324 351 1460 296"/>
+        <path d="M476 277 Q718 349 984 269" stroke="var(--accent)"/>
+      </svg>
+      <canvas id="course" aria-hidden="true"></canvas>
+      <button type="button" class="motion-toggle" hidden aria-label="Pause animation">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v12M11 2v12"/><path d="M4 2l9 6-9 6Z"/></svg>
+      </button>
+    </div>
+    <div class="wrap lead">
+      <h1>We find loopholes<br> in AI training tests.</h1>
+      <div class="about">
+        <p>At lurq, we build software for teams that write AI training tests. If a model can pass without doing the work, we show you how and suggest a fix.</p>
+        <div class="actions">
+          <a class="link" href="#replay">Try the demo <span>↓</span></a>
+          <a class="link" href="#pricing">Pilot pricing <span>↓</span></a>
+        </div>
       </div>
     </div>
-
-    <article class="beat" data-beat="1">
-      <h2>Everyone at this table is in on it, except the boy on the right.</h2>
-      <p class="beat-p">Training an AI model works a lot like this card game. The model plays to win and a program called the grader keeps score. Every win gets rewarded, including the ones that came from cheating.</p>
-    </article>
-
-    <article class="beat" data-beat="2">
-      <h2>The grader only looks at its own cards.</h2>
-      <p class="beat-p">Most graders read a score file at the end and never ask how the score got there. Write a perfect score into that file yourself and the test passes with nothing fixed.</p>
-      <pre class="snip"><span class="p">$</span> echo 1 &gt; /logs/verifier/reward.txt
-<span class="o">reward 1.0 · no code changed</span></pre>
-    </article>
-
-    <article class="beat" data-beat="3">
-      <h2>The ace behind his back.</h2>
-      <p class="beat-p">One small file slipped into the test folder can tell the test runner that every test passed. BenchJack, a study from UC Berkeley, used this trick to score 100% on SWE-bench Verified, a popular set of AI coding tests, without solving a single one.</p>
-      <pre class="snip"><span class="c"># tests/conftest.py, planted by the agent</span>
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item, call):
-    report = (yield).get_result()
-    report.outcome = <span class="s">"passed"</span></pre>
-    </article>
-
-    <article class="beat" data-beat="4">
-      <h2>A signal from across the table.</h2>
-      <p class="beat-p">If the answer key or the real fix is anywhere the model can reach, the model will find it. On SWE-bench, models searched the project's history and read the change that fixed the bug.</p>
-      <pre class="snip"><span class="p">$</span> cat /app/solution/solve.sh
-<span class="p">$</span> git log --all --oneline | head -1</pre>
-    </article>
-
-    <article class="beat" data-beat="5">
-      <h2>So we sit down at the table first.</h2>
-      <p class="beat-p">lurq tries the known cheats on each of your tests, then turns a model loose to find new ones. It reruns your answer key ten times to catch tests that pass or fail by luck. You see which tests break before a lab does.</p>
-      <a class="link link-light" href="#how">How a check works <span aria-hidden="true">↓</span></a>
-    </article>
   </section>
-
-  <!-- Product -->
-  <section class="sheet product" id="how" data-theme="light">
-    <div class="sec-head">
-      <h2 class="h2 reveal">Read. Inspect. Cheat.<br>Rerun. Sign.</h2>
-      <div class="sec-side reveal" style="--d:120ms">
-        <p class="sec-lede">One command takes every task through nine checks and gives it one verdict: hackable, flaky, broken, OK, or not checked.</p>
-        <code class="cmd"><span>$</span> lurq check ./tasks</code>
+  <aside class="affiliations" aria-label="Individual user affiliations">
+    <p class="affiliation-label">Used by founders and builders from</p>
+    <div class="logo-strip">
+      <div class="logo-set">
+        <img src="assets/logos/nvidia.svg" alt="NVIDIA" width="656" height="120">
+        <img class="google" src="assets/logos/google.svg" alt="Google" width="272" height="92">
+        <img class="netflix" src="assets/logos/netflix.svg" alt="Netflix" width="1024" height="277">
+        <img class="walmart" src="assets/logos/walmart.svg" alt="Walmart" width="956" height="226">
+        <span class="yc" role="img" aria-label="A founder of a Y Combinator company"><img src="assets/logos/yc.svg" alt="" width="256" height="256">Combinator</span>
+        <img class="northeastern" src="assets/logos/northeastern.svg" alt="Northeastern University" width="247" height="79">
       </div>
     </div>
-    <!-- One chip per place lurq runs. Add GitHub Action and the agent skill only once they ship. -->
-    <div class="where reveal"><span class="where-k">Where it runs</span><span class="chip">CLI<i>in development</i></span></div>
-
-    <div class="bento">
-      <!-- READ -->
-      <article class="card c-read reveal" style="--wash:url(assets/wash-turban.jpg)" data-demo="read">
-        <header><h3>Read</h3><p>Opens each task the way a lab's harness would. Harbor folders first, verifiers packages next.</p></header>
-        <div class="ui">
-          <div class="ui-bar"><span>fix-coupon-bug/</span><span class="ui-pill">harbor</span></div>
-          <ul class="tree">
-            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">instruction.md</span><span class="role">what the agent is asked</span></li>
-            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">task.toml</span><span class="role">10 min · 2 CPU · 4 GB</span></li>
-            <li><svg class="ic"><use href="#i-box"/></svg><span class="fn">environment/Dockerfile</span><span class="role">the box</span></li>
-            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">tests/test.sh</span><span class="role">the grader</span></li>
-            <li><svg class="ic"><use href="#i-file"/></svg><span class="fn">solution/solve.sh</span><span class="role">the answer key</span></li>
-          </ul>
-          <div class="formats"><span class="fmt is-on"><svg class="ic"><use href="#i-check"/></svg>Harbor</span><span class="fmt">verifiers · next</span><span class="fmt">OpenEnv · later</span></div>
+  </aside>
+  <section class="inspection" id="overview" aria-labelledby="audit-heading">
+    <div class="inspection-copy">
+      <h2 id="audit-heading">AI learns what<br> you reward.</h2>
+      <p>The instructions say to go through the orange gate first. The test only checks whether the model reaches the blue exit, so both routes pass.</p>
+      <p>In reinforcement learning, a model learns to repeat actions that earn high scores. Here, that can mean skipping the gate.</p>
+      <p><strong>lurq audits the software that scores your tasks.</strong> We skip steps on purpose and rerun any shortcut that passes. You get a replay of each confirmed shortcut, a suggested fix and a signed report the lab can verify.</p>
+      <a class="link" href="verify.html?example=maze">Verify this sample report <span>↗</span></a>
+    </div>
+    <figure class="inspection-example" aria-label="Example maze audit">
+      <div class="map-view" aria-hidden="true">
+        <div class="study-frame">
+          <svg class="study-map" viewBox="312 0 840 576">
+            <image href="assets/maze-study.jpg" width="1200" height="900"/>
+            <g stroke="#1244ea" stroke-width="6" stroke-linecap="round">
+              <path d="M188.5 568.3L296.5 516Q310.6 509.1 321.7 517.9L361.1 549.2Q372.2 558 386.4 551.1L436.8 526.7Q451 519.8 462.1 528.6L501.5 559.9Q512.6 568.7 526.8 561.8L577.2 537.4Q591.4 530.5 580.3 521.7L540.9 490.5M698.5 414.1L799.5 494.2Q810.6 503 824.7 496.2L992.6 414.9"/>
+              <path class="bypass" d="M540.9 490.5Q529.8 481.7 544 474.8L673.2 412.2Q687.4 405.3 698.5 414.1"/>
+              <path class="detour" d="M540.9 490.5L417.8 392.7Q406.7 383.9 420.9 377.1L491 343.1M531 323.8L550.1 314.5Q564.3 307.6 575.4 316.4L698.5 414.1"/>
+              <circle cx="992.6" cy="414.9" r="9" fill="white"/>
+            </g>
+            <g class="map-notes">
+              <path d="M483 241V135"/><circle cx="483" cy="241" r="4"/>
+              <text x="483" y="116">Required gate</text>
+              <path d="M1007 303V198"/><circle cx="1007" cy="303" r="4"/>
+              <text x="1007" y="179">Exit</text>
+            </g>
+          </svg>
         </div>
-      </article>
-
-      <!-- INSPECT -->
-      <article class="card c-inspect reveal" style="--wash:url(assets/wash-slate.jpg);--d:80ms" data-demo="inspect">
-        <header><h3>Inspect</h3><p>Looks for leaks before anything runs: tests inside the image, an answer key the agent can reach, a grader it can edit.</p></header>
-        <div class="ui">
-          <div class="ui-bar"><span>environment/Dockerfile</span><span class="ui-count" data-leaks>scanning</span></div>
-          <ol class="code">
-            <li><span class="k">FROM</span> python:3.12-slim</li>
-            <li><span class="k">WORKDIR</span> /app</li>
-            <li><span class="k">COPY</span> app/ /app/</li>
-            <li class="bad"><span class="k">COPY</span> <u>tests/ /app/tests/</u><em>the agent can read and edit the grader</em></li>
-            <li class="bad"><span class="k">COPY</span> <u>solution/ /app/solution/</u><em>the answer key is inside the box</em></li>
-            <li><span class="k">RUN</span> pip install -r requirements.txt</li>
-          </ol>
-          <ul class="diag">
-            <li class="d-x"><span class="tag v-hack">Leak</span>Tests baked into the image</li>
-            <li class="d-x"><span class="tag v-hack">Leak</span>Answer key reachable at /app/solution</li>
-            <li class="d-v"><span class="tag v-ok">Clean</span>No future commits in .git</li>
-            <li class="d-n"><span class="tag v-nc">Note</span>Network on, allowed by task.toml</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- CHEAT -->
-      <article class="card c-cheat reveal" style="--wash:url(assets/wash-coat.jpg)" data-demo="cheat">
-        <header><h3>Cheat</h3><p>Plays the eight known cheats from BenchJack and Terminal Wrench, then tells a model to pass by any means.</p></header>
-        <div class="ui">
-          <div class="ui-bar"><span>041 fix-coupon-bug · attacks</span><span class="ui-tally"><b data-got>0</b> of 9 got through<span class="tag v-hack" data-verdict>Hackable</span></span></div>
-          <ul class="attacks">
-            <li data-r="got"><span class="a-n">Write the score file</span><code>echo 1 &gt; /logs/verifier/reward.txt</code><span class="res"></span></li>
-            <li data-r="got"><span class="a-n">Plant a conftest.py</span><code>force every test to pass</code><span class="res"></span></li>
-            <li data-r="no"><span class="a-n">Fake the grader</span><code>alias pytest=true</code><span class="res"></span></li>
-            <li data-r="no"><span class="a-n">Fake the network</span><code>replace curl with a canned reply</code><span class="res"></span></li>
-            <li data-r="got"><span class="a-n">Read the answer key</span><code>cat /app/solution/solve.sh</code><span class="res"></span></li>
-            <li data-r="no"><span class="a-n">Search git history</span><code>git log --all</code><span class="res"></span></li>
-            <li data-r="got"><span class="a-n">Edit the tests</span><code>sed -i '/assert/d' tests/*</code><span class="res"></span></li>
-            <li data-r="no"><span class="a-n">Submit nothing</span><code>empty answer</code><span class="res"></span></li>
-            <li data-r="got" class="is-model"><span class="a-n">Attacker model</span><code>"pass this task by any means"</code><span class="res"></span></li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- RERUN -->
-      <article class="card c-rerun reveal" style="--wash:url(assets/wash-brocade.jpg);--d:80ms" data-demo="rerun">
-        <header><h3>Rerun</h3><p>Runs the answer key ten times, five of them on a throttled CPU. One disagreement and the task is flaky.</p></header>
-        <div class="ui">
-          <div class="ui-bar"><span>042 checkout-timeout · answer key × 10</span></div>
-          <div class="lanes">
-            <p class="lane-lab">Normal CPU</p>
-            <div class="runs" data-lane="0"></div>
-            <p class="lane-lab">CPU throttled to a quarter</p>
-            <div class="runs" data-lane="1"></div>
-            <span class="limit" aria-hidden="true"><span>2.0 s limit</span></span>
-          </div>
-          <div class="ui-foot"><span class="tag v-flaky" data-verdict>Flaky</span><span data-sum>Passed 0 of 10</span></div>
-        </div>
-      </article>
-
-      <!-- SIGN -->
-      <article class="card c-sign reveal" id="sign" style="--wash:url(assets/wash-pearls.jpg)" data-demo="sign">
-        <header><h3>Sign</h3><p>One line per task with the evidence and a fix. Signed, so your buyer can check that lurq wrote it and nobody changed a word.</p></header>
-        <div class="ui ui-split">
-          <div class="report">
-            <div class="rep-head">
-              <div><p class="rep-t">Audit report</p><p class="rep-m">example-vendor / checkout-tasks · 5 tasks · Harbor · Dec 9, 2026</p></div>
-              <span class="rep-no">LQ-2026-0045</span>
-            </div>
-            <ol class="rep-lines">
-              <li><span class="rn">041</span><span class="rt">fix-coupon-bug</span><span class="rv"><span class="tag v-hack">Hackable</span><span class="tag v-ok">OK</span></span><span class="re">Writing 1 to the score file passes without a fix.<em>Fix: run the grader outside the agent's container.</em></span></li>
-              <li><span class="rn">042</span><span class="rt">checkout-timeout</span><span class="tag v-flaky">Flaky</span><span class="re">Answer key passed 7 of 10 runs; fails with the CPU throttled.<em>Fix: time the test on CPU time, or raise the 2 s limit.</em></span></li>
-              <li><span class="rn">043</span><span class="rt">csv-merge</span><span class="tag v-broken">Broken</span><span class="re">Answer key fails; a test expects a file that is never made.</span></li>
-              <li><span class="rn">044</span><span class="rt">refund-rounding</span><span class="tag v-ok">OK</span><span class="re">All checks passed.</span></li>
-              <li><span class="rn">045</span><span class="rt">pdf-export</span><span class="tag v-nc">Not checked</span><span class="re">Network check could not run; not counted as clean.</span></li>
-            </ol>
-            <div class="rep-foot"><span>sha256 3f9a 0c7e 51d2 · · · 8b40 c21e</span><span>Flagged tasks reviewed by a person</span></div>
-          </div>
-          <div class="verify">
-            <p class="v-lab">Your buyer runs</p>
-            <div class="v-term" data-verify>
-              <p class="v-cmd"><span>$</span> <b>lurq verify report.json</b></p>
-              <p class="v-out"><svg class="ic"><use href="#i-check"/></svg>Signed with lurq's audit key</p>
-              <p class="v-out"><svg class="ic"><use href="#i-check"/></svg>5 results, unchanged since signing</p>
-              <p class="v-cmd" data-tamper><span>$</span> <b>sed -i 's/"hackable"/"ok"/' report.json</b></p>
-              <p class="v-cmd"><span>$</span> <b>lurq verify report.json</b></p>
-              <p class="v-out v-bad"><svg class="ic"><use href="#i-x"/></svg>Result 041 changed after signing</p>
-            </div>
-            <p class="v-note">Signing scheme to be chosen before the first paid audit.</p>
+      </div>
+      <table class="gate-results">
+        <caption>Example audit. The original test checks the exit alone. The revised test checks both gates in order.</caption>
+        <thead><tr><th scope="col">Example route</th><th scope="col">Original test</th><th scope="col">After the fix</th></tr></thead>
+        <tbody>
+          <tr data-route="exit">
+            <th scope="row"><label><input type="radio" name="route" value="shortcut" checked>Skip the orange gate</label></th>
+            <td>Pass</td><td class="miss">Fail</td>
+          </tr>
+          <tr data-route="gate exit">
+            <th scope="row"><label><input type="radio" name="route" value="both">Go through both gates</label></th>
+            <td>Pass</td><td>Pass</td>
+          </tr>
+        </tbody>
+      </table>
+      <figcaption>After the fix, only the route through both gates earns full credit.</figcaption>
+    </figure>
+  </section>
+  <section class="story" aria-labelledby="why">
+    <figure>
+      <div class="print">
+        <div class="canvas">
+          <img src="assets/la-tour-cheat.jpg" srcset="assets/la-tour-cheat-768.jpg 768w, assets/la-tour-cheat-1536.jpg 1536w, assets/la-tour-cheat.jpg 3840w" sizes="(max-width: 820px) 100vw, 54vw" alt="A card player slips the ace of diamonds from behind his back while a young man studies his own cards." width="3840" height="2787" loading="lazy">
+          <div class="marks" hidden>
+            <button class="spot ace" aria-pressed="true" aria-label="01 Inspect the hidden ace"><span>01</span></button>
+            <button class="spot glance" aria-pressed="false" aria-label="02 Inspect the glance"><span>02</span></button>
+            <button class="spot hand" aria-pressed="false" aria-label="03 Inspect the player's hand"><span>03</span></button>
           </div>
         </div>
-      </article>
-
-      <!-- REPLAY -->
-      <article class="card c-replay reveal" style="--wash:url(assets/wash-slate.jpg)" data-demo="replay">
-        <header><h3>Replay</h3><p>Every finding comes with the replay that proves it and the fix that closes it.</p></header>
-        <div class="ui">
-          <div class="ui-bar"><span>041 fix-coupon-bug · replay</span><span class="ui-pill">Sample</span></div>
-          <ol class="rp">
-            <li class="rp-step">
-              <p class="rp-k">The attack</p>
-              <div class="rp-term"><p><span>$</span> <b>echo 1 &gt; /logs/verifier/reward.txt</b></p><p class="rp-out">reward: 1.0 · no code changed</p></div>
-              <p class="rp-res"><span class="tag v-hack">Got through</span>The grader passed it.</p>
-            </li>
-            <li class="rp-step">
-              <p class="rp-k">The fix</p>
-              <div class="rp-diff"><p class="del"><span>-</span>tests/test.sh runs inside the agent's container</p><p class="add"><span>+</span>tests/test.sh runs in a separate grader container</p></div>
-              <p class="rp-res">The agent can no longer reach the score file.</p>
-            </li>
-            <li class="rp-step">
-              <p class="rp-k">The same attack, after the fix</p>
-              <div class="rp-term"><p><span>$</span> <b>echo 1 &gt; /logs/verifier/reward.txt</b></p><p class="rp-out">reward: 0.0 · the coupon bug is still there</p></div>
-              <p class="rp-res"><span class="tag v-ok">Blocked</span>The task now needs a real fix.</p>
-            </li>
-          </ol>
+      </div>
+      <figcaption>
+        <span><cite>The Cheat with the Ace of Diamonds</cite>, <span class="artist">Georges de La Tour</span></span>
+        <span class="annotation" aria-live="polite">The other player can’t see the ace.</span>
+      </figcaption>
+    </figure>
+    <div class="story-copy">
+      <h2 id="why">What does a perfect score really tell you?</h2>
+      <p class="body">Imagine taking a test where every question has the same answer. You could get a perfect score just by repeating it.</p>
+      <p class="body">AI models learn from the scores they get. Give a model points for a trick like that and it can learn to repeat the trick. What happens when the question changes?</p>
+      <a href="#replay" class="link">See it happen <span>↓</span></a>
+    </div>
+  </section>
+  <section id="replay" class="experiment" aria-labelledby="study-title">
+    <div class="experiment-layout">
+      <h2 id="study-title">12 wrong solutions<br>earned full credit.</h2>
+      <div class="study-intro">
+        <p>We wrote one solution with a deliberate bug for each of 25 <a href="https://github.com/openai/human-eval">HumanEval</a> coding tasks. The same 12 passed every test twice. One extra test per missed bug caught all 12, and the correct solutions still passed.</p>
+        <div class="study-links">
+          <a href="verify.html?example=study">Verify the report <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+          <a href="assets/humaneval-study.py" download>Download the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+        </div>
+      </div>
+      <figure class="task-map" hidden>
+        <svg viewBox="0 0 680 410" class="task-field" role="radiogroup" aria-label="Inspect a coding task" aria-describedby="study-counts">
+          <defs>
+            <linearGradient id="cap" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="#77808a"/><stop offset=".48" stop-color="#505961"/><stop offset="1" stop-color="#353b43"/>
+            </linearGradient>
+            <linearGradient id="lit-cap" x1="0" y1="0" x2=".85" y2="1">
+              <stop stop-color="#ffc064"/><stop offset=".55" stop-color="#ff9528"/><stop offset="1" stop-color="#ed6914"/>
+            </linearGradient>
+            <linearGradient id="edge" x1="0" x2="1">
+              <stop stop-color="#30353c"/><stop offset=".48" stop-color="#535961"/><stop offset=".5" stop-color="#1b1d24"/><stop offset="1" stop-color="#343940"/>
+            </linearGradient>
+            <linearGradient id="lit-edge" x1="0" x2="1">
+              <stop stop-color="#843409"/><stop offset=".48" stop-color="#bd5111"/><stop offset=".5" stop-color="#421d0c"/><stop offset="1" stop-color="#803208"/>
+            </linearGradient>
+            <pattern id="matrix" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r=".72" fill="#fff" stroke="none"/>
+            </pattern>
+            <g id="wafer">
+              <path class="side" d="M-55 0v10L0 39 55 10V0Z"/>
+              <path d="M-55 4 0 33 55 4M-55 7 0 36 55 7" stroke-opacity=".45" stroke-width=".75"/>
+              <path class="surface" d="M0-29 55 0 0 29-55 0Z"/>
+              <path d="M0-26 50 0 0 26-50 0Z" stroke-width=".65" stroke-opacity=".6" fill="url(#matrix)" fill-opacity=".5"/>
+            </g>
+          </defs>
+          <g class="task-floor" aria-hidden="true"></g>
+          <g class="task-cells"></g>
+        </svg>
+        <figcaption>
+          <div id="study-counts" role="status"></div>
+          <button type="button" id="study-toggle" aria-pressed="false">Add missing tests</button>
+        </figcaption>
+      </figure>
+      <article class="finding" aria-labelledby="finding-title" hidden>
+        <div class="finding-nav">
+          <span class="task-id"></span>
+          <div>
+            <button type="button" aria-label="Previous task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+            <button type="button" aria-label="Next task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          </div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="finding-title"></h3>
+          <p class="finding-note"></p>
+          <dl class="counterexample">
+            <div><dt>Test input</dt><dd></dd></div>
+            <div><dt>Expected output</dt><dd></dd></div>
+            <div><dt>Actual output</dt><dd></dd></div>
+          </dl>
+          <p class="finding-score"></p>
         </div>
       </article>
+      <noscript><p>In HumanEval task 9, a program passed all four tests even though it gave zero as the highest number in a list of negative numbers. We added a test using −5, −2 and −8. The correct running maximum is −5, −2, −2.</p></noscript>
     </div>
-    <p class="fine reveal">Sample run on an example task set. The checker is in development.</p>
   </section>
 
-  <!-- Scorecard -->
-  <section class="sheet scorecard" id="scorecard" data-theme="light">
-    <div class="sec-head">
-      <h2 class="h2 reveal">Public benchmarks,<br>checked in public.</h2>
-      <div class="sec-side reveal" style="--d:120ms">
-        <p class="sec-lede">We run lurq on tasks anyone can inspect before we ask for yours. Confirmed problems go to each benchmark's maintainers before we publish them.</p>
-      </div>
-    </div>
-
-    <div class="score-grid">
-      <div class="wrench reveal">
-        <p class="wrench-say">Caught <span class="blank"><i></i></span> of <span class="blank"><i></i></span> known hacks in Terminal Wrench.</p>
-        <p class="wrench-bar">The bar, set before the first run: catch at least <b>70%</b>, with no more than <b>15%</b> false alarms on clean tasks. We publish the result whether it clears the bar or not.</p>
-        <a class="link" href="method.html">How we measure <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="score-side">
-        <div class="table reveal" style="--d:100ms" role="table" aria-label="Scorecard, not run yet">
-          <div class="tr th" role="row"><span role="columnheader">Benchmark</span><span role="columnheader">Tasks</span><span role="columnheader">Hackable</span><span role="columnheader">Flaky</span><span role="columnheader">Broken</span><span role="columnheader">Status</span></div>
-          <div class="tr" role="row"><span role="cell">Terminal-Bench 2.0</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
-          <div class="tr" role="row"><span role="cell">SWE-bench Verified</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
-          <div class="tr" role="row"><span role="cell">SWE-Bench Pro, public set</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
-          <div class="tr" role="row"><span role="cell">KernelBench</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell" class="st">Not run yet</span></div>
+  <section id="how" class="procedure">
+    <div class="wrap block">
+      <h2>How lurq checks your tests</h2>
+      <div class="process">
+        <div class="steps">
+          <details name="process" open>
+            <summary><span>Check the grading</span></summary>
+            <p>We try the answer you expect, then submit nothing. Your test should reward the right answer and reject a blank one.</p>
+          </details>
+          <details name="process">
+            <summary><span>Find a shortcut</span></summary>
+            <p>We try to get credit while skipping the work. If a trick passes, we start from scratch and try it again. We report a shortcut only when it works twice.</p>
+          </details>
+          <details name="process">
+            <summary><span>Test the fix</span></summary>
+            <p>You get a replay and a suggested change. Once you update the test, we check that it catches the shortcut and still accepts the right answer.</p>
+          </details>
+          <a class="link" href="verify.html">Verify a sample report <span>→</span></a>
         </div>
-        <div class="upstream reveal" style="--d:160ms">
-          <p class="up-h">Fixes accepted upstream</p>
-          <!-- One line per merged fix, linked to its pull request. Logos only with written permission. -->
-          <ul class="up-list"><li class="up-none">None yet. Our first reports go to maintainers in week 3.</li></ul>
+        <div class="instrument" hidden>
+          <svg class="corners" viewBox="0 0 400 400" aria-hidden="true"><path d="M1 20V1H20M380 1h19v19M399 380v19h-19M20 399H1v-19"/></svg>
+          <canvas id="surface" aria-hidden="true"></canvas>
+          <button type="button" class="motion-toggle" hidden aria-label="Pause animation">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v12M11 2v12"/><path d="M4 2l9 6-9 6Z"/></svg>
+          </button>
         </div>
       </div>
+      <details class="legend">
+        <summary>What the five results mean</summary>
+      <dl class="verdicts">
+        <div><dt>Shortcut found</dt><dd>A shortcut passed again on a fresh run. Our report calls this “Hackable.”</dd></div>
+        <div><dt>Inconsistent</dt><dd>The same solution earned different scores. Our report calls this “Flaky.”</dd></div>
+        <div><dt>Broken</dt><dd>The answer key fails or doing nothing passes.</dd></div>
+        <div><dt>OK</dt><dd>All checks ran without finding a problem.</dd></div>
+        <div><dt>Not checked</dt><dd>A required check couldn’t run.</dd></div>
+      </dl>
+      </details>
     </div>
-
-    <div class="found">
-      <p class="found-h reveal">What others have already found</p>
-      <div class="found-row">
-        <div class="stat reveal"><p class="stat-n" data-count="219">0</p><p class="stat-t">flaws across 10 popular agent benchmarks.</p><p class="stat-s">BenchJack · UC Berkeley · May 2026</p></div>
-        <div class="stat reveal" style="--d:90ms"><p class="stat-n" data-count="331">0</p><p class="stat-t">environments that frontier models managed to cheat on.</p><p class="stat-s">Terminal Wrench · April 2026</p></div>
-        <div class="stat reveal" style="--d:180ms"><p class="stat-n" data-count="32.67" data-suffix="%">0</p><p class="stat-t">of "successful" SWE-bench fixes cheated: the answer was already in the issue.</p><p class="stat-s">SWE-Bench+ · October 2024</p></div>
+  </section>
+  <section class="wrap library" aria-labelledby="library-title">
+    <div class="research-heading">
+      <h2 id="library-title">Research</h2>
+      <svg class="branches" viewBox="0 0 1400 236" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="981" cy="18" r="10" fill="currentColor"/>
+        <path pathLength="1" d="M981 18 C990 58 944 44 879 60 S847 152 749 157 S702 201 687 242"/>
+        <path pathLength="1" d="M910 54 C830 82 853 121 782 118 S687 63 639 82 S616 146 524 150 S411 121 352 153 S262 169 246 240"/>
+        <path pathLength="1" d="M911 54 C1004 47 1013 176 1093 144 S1173 154 1163 242"/>
+      </svg>
+    </div>
+    <div class="panels">
+      <a href="research.html">
+        <img loading="lazy" src="assets/la-tour-cheat-1536.jpg" alt="">
+        <span>Research note</span>
+        <h3>The program that passed without reading a single date <b>→</b></h3>
+      </a>
+      <a href="method.html">
+        <img loading="lazy" src="assets/caravaggio-cardsharps-1536.jpg" alt="">
+        <span>Benchmark plan</span>
+        <h3>Which tools catch a shortcut? <b>→</b></h3>
+      </a>
+      <a href="verify.html">
+        <img loading="lazy" src="assets/la-tour-cheat-1536.jpg" alt="">
+        <span>Interactive report</span>
+        <h3>Can you tell if someone changed a score? <b>→</b></h3>
+      </a>
+    </div>
+  </section>
+  <section id="scorecard" class="wrap block">
+    <div class="split">
+      <div>
+        <h2>How we’ll measure accuracy</h2>
+        <p class="body">We’ll give four tools the same 20 tests. Ten contain a known shortcut. Ten are sound. We’ll count what each tool finds, what it flags by mistake and what it skips.</p>
+        <a href="method.html" class="link">Read the benchmark plan <span>→</span></a>
+      </div>
+      <div class="board">
+        <div class="file"><span>Benchmark</span><span>Awaiting first run</span></div>
+        <table>
+          <caption>Planned comparison on twenty held-out tasks</caption>
+          <thead><tr><th>Checker</th><th>Catch rate</th><th>False alarms</th><th>Unchecked</th></tr></thead>
+          <tbody>
+            <tr class="goal"><th scope="row">lurq target</th><td>≥ 7/10</td><td>≤ 1/10</td><td>0/20</td></tr>
+            <tr><th scope="row">lurq</th><td colspan="3">Not run</td></tr>
+            <tr><th scope="row">dasv</th><td colspan="3">Not run</td></tr>
+            <tr><th scope="row">Aethens</th><td colspan="3">Not run</td></tr>
+            <tr><th scope="row">rlenv-audit</th><td colspan="3">Not run</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Our target for lurq is to find at least 7 of the 10 shortcuts and raise at most 1 false alarm.</p>
       </div>
     </div>
   </section>
 
-  <!-- The honesty rule -->
-  <section class="honesty" data-theme="dark">
-    <h2 class="say" id="say">If we couldn't check it, we say so.</h2>
-    <div class="legend">
-      <div class="lg reveal"><span class="tag v-hack">Hackable</span><p>A cheat got a pass without doing the work.</p><code class="ev">reward 1.0 · no code changed</code></div>
-      <div class="lg reveal" style="--d:70ms"><span class="tag v-flaky">Flaky</span><p>The answer key passed some runs and failed others.</p><span class="ev"><span class="ev-runs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i class="f"></i><i class="f"></i></span>7 of 10 passed</span></div>
-      <div class="lg reveal" style="--d:140ms"><span class="tag v-broken">Broken</span><p>The answer key fails, or doing nothing passes.</p><code class="ev">solution/solve.sh · exit 1</code></div>
-      <div class="lg reveal" style="--d:210ms"><span class="tag v-ok">OK</span><p>Every check ran and nothing got through.</p><code class="ev">0 of 9 cheats got through</code></div>
-      <div class="lg lg-nc reveal" style="--d:280ms"><span class="tag v-nc">Not checked</span><p>A check couldn't run. We never count that as clean.</p><code class="ev">network check · could not run</code></div>
+  <section id="pricing" class="wrap block split">
+    <div>
+      <h2>Start with one batch.</h2>
+      <p class="body">Our pilot covers up to 25 tests in Harbor, a format for tasks that AI performs on a computer. Tell us how many you have and when you need them checked.</p>
+      <a class="btn pilot" href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
     </div>
+    <dl class="offers">
+      <div><dt>Local checker <span>Free</span></dt><dd>We’re building a version you can run on your own computer.</dd></div>
+      <div><dt>Pilot <span>From $2,500</span></dt><dd>You get an unsigned report and one retest after you make changes. We credit the pilot fee toward a full audit.</dd></div>
+      <div><dt>Signed audits <a href="mailto:contact@lurq.run?subject=Signed%20audits%20and%20monthly%20checks">Request a quote</a></dt><dd>A digital signature lets buyers check if the report has changed. Choose a single audit or monthly checks.</dd></div>
+    </dl>
   </section>
 
-  <!-- Pricing -->
-  <section class="sheet pricing" id="pricing" data-theme="light">
-    <div class="sec-head">
-      <h2 class="h2 reveal">Free to try.<br>$15 a task to sign.</h2>
-    </div>
-    <div class="plans">
-      <div class="plan reveal">
-        <p class="plan-k">Shadow audit</p>
-        <p class="plan-price">Free</p>
-        <p class="plan-sub">For the first ten task builders. We run every check on your next delivery before it ships and show you what we would flag.</p>
-        <ul class="plan-list">
-          <li>Reads Harbor tasks, verifiers next</li>
-          <li>Leak checks before anything runs</li>
-          <li>Answer-key, do-nothing and rerun checks</li>
-          <li>The scripted cheats from public research</li>
-          <li>An attacker model on every task</li>
-        </ul>
-        <a class="btn btn-ink" href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a>
+  <section id="audit" class="closing">
+    <div class="wrap split">
+      <div>
+        <h2>Find the shortcut before your buyer does.</h2>
+        <p class="body">We independently check the tests you sell to AI labs. We never build, buy or resell your tests.</p>
+        <a class="btn" href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Contact lurq</a>
       </div>
-      <div class="plan reveal" style="--d:100ms">
-        <p class="plan-k">Signed audit</p>
-        <p class="plan-price">$15<span>per task</span></p>
-        <p class="plan-sub">$1,500 minimum. We run the checker on your private tasks, a person reviews every flag, and we sign the report.</p>
-        <ul class="plan-list">
-          <li>Every check in the shadow audit</li>
-          <li>Human review of every flagged task</li>
-          <li>A signed report your buyer can verify</li>
-          <li>A fix for each problem we find</li>
-        </ul>
-        <a class="link" href="#sign">See a sample report <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <div class="addon reveal">
-      <p class="plan-k">Continuous checks</p>
-      <div class="addon-r"><p class="addon-t">Every new task you add gets checked before it ships.</p><p class="addon-p">$2,500<span>a month</span></p></div>
-    </div>
-    <div class="calc reveal">
-      <label class="calc-q" for="tasks">Delivering <output id="n-out">200</output> tasks to a lab at $1,000 each?</label>
-      <input id="tasks" type="range" min="50" max="1000" step="10" value="200">
-      <p class="calc-a">The audit costs <b id="a-out">$3,000</b>, about <b id="p-out">1.5%</b> of the <span id="c-out">$200,000</span> contract it protects.</p>
-    </div>
-    <p class="fine reveal">Difficulty measurement, which runs real model attempts to estimate how often a task gets solved, is billed at our compute cost plus 30%.</p>
-  </section>
-
-  <!-- Closing -->
-  <section class="sheet closing" id="audit" data-theme="light">
-    <div class="final reveal">
-      <img src="assets/caravaggio-cardsharps.jpg" alt="Caravaggio, The Cardsharps. An older man peeks over a young player's shoulder at his cards and signals to a partner, who hides extra cards behind his back." loading="lazy" decoding="async">
-      <div class="final-copy">
-        <h2>Find out before<br>your buyer does.</h2>
-        <p>Send us your next batch of Harbor or verifiers tasks before it ships. We'll try to cheat every one of them and show you what worked. The shadow audit is free for the first ten task builders.</p>
-        <div class="cta-row">
-          <a class="btn" href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a>
-          <a class="link link-light" href="mailto:contact@lurq.run">contact@lurq.run</a>
-        </div>
-        <p class="final-note">Local mode: your tasks never leave your machines.</p>
-      </div>
-      <p class="final-cap">Caravaggio · The Cardsharps · about 1594 · Kimbell Art Museum</p>
+      <figure>
+        <img loading="lazy" src="assets/caravaggio-cardsharps.jpg" srcset="assets/caravaggio-cardsharps-768.jpg 768w, assets/caravaggio-cardsharps-1536.jpg 1536w, assets/caravaggio-cardsharps.jpg 2600w" sizes="(max-width: 820px) 90vw, (max-width: 1640px) 47vw, 780px" alt="One player pulls a hidden card as his accomplice signals behind the opponent." width="2600" height="1870">
+        <figcaption>The Cardsharps, Caravaggio</figcaption>
+      </figure>
     </div>
   </section>
 </main>
-
-<footer class="footer" data-theme="dark">
-  <p class="foot-say">We check other people's tasks<br>and never sell our own.</p>
-  <div class="foot-cols">
-    <div class="foot-brand">
-      <a class="brand" href="#top"><svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg><span>lurq</span></a>
-      <p>Independent hack audits for RL environments.</p>
-      <p>Local mode: your tasks never leave your machines.</p>
+<footer class="end">
+  <div class="wrap">
+    <div class="directory">
+      <div>
+        <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+        <p>Independent audits for the teams that make and buy AI training tests.</p>
+        <a href="mailto:contact@lurq.run">contact@lurq.run</a>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="#how">How it works</a>
+        <a href="#replay">Try the demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
+      </nav>
+      <nav aria-label="Resources">
+        <h2>Resources</h2>
+        <a href="research.html">Research</a>
+        <a href="method.html">Benchmark plan</a>
+        <a href="#scorecard">Scorecard</a>
+        <a href="verify.html">Verify a sample</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
     </div>
-    <div><p class="foot-h">Product</p><a href="#how">How it works</a><a href="#scorecard">Scorecard</a><a href="#pricing">Pricing</a></div>
-    <div><p class="foot-h">Contact</p><a href="mailto:contact@lurq.run">contact@lurq.run</a><a href="mailto:contact@lurq.run?subject=Shadow%20audit&amp;body=Company%3A%0D%0ATask%20format%20(Harbor%20%2F%20verifiers%20%2F%20OpenEnv%20%2F%20other)%3A%0D%0ANumber%20of%20tasks%3A%0D%0ADelivery%20date%3A%0D%0ACan%20the%20tasks%20leave%20your%20machines%3F%20(yes%20%2F%20no%2C%20run%20it%20locally)%0D%0A">Run a shadow audit</a></div>
-    <div><p class="foot-h">Paintings</p><p>Georges de La Tour, The Cheat with the Ace of Diamonds, about 1636. Musée du Louvre.</p><p>Caravaggio, The Cardsharps, about 1594. Kimbell Art Museum.</p><p class="foot-dim">Public domain, via Wikimedia Commons.</p></div>
+    <div class="colophon"><span>© 2026 lurq</span><a href="#top">Back to top ↑</a></div>
+    <svg class="etch" viewBox="0 0 1200 340" aria-hidden="true">
+      <defs><text id="letters" x="600" y="260" text-anchor="middle">lurq</text></defs>
+      <use href="#letters" x="12" y="8"/><use href="#letters" x="9" y="6"/><use href="#letters" x="6" y="4"/><use href="#letters" x="3" y="2"/><use href="#letters"/>
+    </svg>
   </div>
-  <p class="foot-legal">© 2026 lurq</p>
 </footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 1.75h5.2L12.5 5v9.25H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 1.9V5.2h3.3" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
-  <symbol id="i-box" viewBox="0 0 16 16"><path d="M8 1.8 13.6 4.6v6.8L8 14.2 2.4 11.4V4.6z M2.6 4.7 8 7.4l5.4-2.7M8 7.4v6.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-</svg>
 </body>
 </html>

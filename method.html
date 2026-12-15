@@ -3,102 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lurq: how we measure the checker</title>
-<meta name="claude:search" content="A methods page for lurq's hack checker: how it measures the share of known Terminal Wrench hacks it catches and the share of clean or hardened tasks it wrongly flags. It lists the pass bar, the samples, the baselines (BenchJack and harden-v0) and a results table left blank until the first run. Set as a light, plain methods appendix that links back to the scorecard on the landing page.">
-<meta name="description" content="How lurq measures its checker: the share of known hacks it catches in a Terminal Wrench sample, and the share of clean or hardened tasks it wrongly flags. The bar and the method are fixed before the first run.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fragment+Mono&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<title>Benchmark protocol | lurq</title>
+<meta name="description" content="How we plan to compare four checkers on twenty held-out Harbor tasks, with separate counts for catch rate, false alarms and coverage.">
+<meta property="og:title" content="Benchmark protocol | lurq">
+<meta property="og:description" content="How we plan to compare four checkers on twenty held-out Harbor tasks, with separate counts for catch rate, false alarms and coverage.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-</head>
-<body class="doc" data-theme="light">
 
-<header class="doc-nav">
-  <a class="brand" href="index.html" aria-label="lurq, home">
-    <svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
     <span>lurq</span>
   </a>
-  <a class="link" href="index.html#scorecard">Back to the scorecard</a>
+  <a class="contact mobile" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+  <nav aria-label="Main">
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#replay">Demo</a>
+    <a href="research.html">Research</a>
+    <a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="contact" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
 </header>
 
-<!-- Blanks stay blank until the plan is posted. Fill them in from the posted plan, never from a guess. -->
-<main class="doc-main">
-  <h1>How we measure the checker</h1>
-  <p class="doc-lede">We publish two numbers for the checker: how many known hacks it catches, and how often it flags a task that has nothing wrong with it. The bar and the method on this page are fixed before the first run. The results go up whether lurq clears the bar or not.</p>
-
-  <section>
-    <h2>The bar</h2>
-    <dl class="spec">
-      <dt>Catch rate</dt><dd>At least 70% of a Terminal Wrench sample</dd>
-      <dt>False alarms</dt><dd>At most 15% of clean or hardened tasks</dd>
-      <dt>Plan posted</dt><dd><span class="tbd">Not posted yet</span></dd>
-      <dt>First results</dt><dd>Week 3 of the plan. Weeks count from the day the plan is posted.</dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Catch rate</h2>
-    <p>The share of tasks in a Terminal Wrench sample whose known hack the checker finds.</p>
-    <dl class="spec">
-      <dt>Data</dt>
-      <dd>Terminal Wrench (April 2026): 331 tasks from five public terminal-agent benchmarks, with 3,632 recorded runs in which Claude Opus 4.6, Gemini 3.1 Pro or GPT-5.4 passed the grader without doing the task as intended.
-        <span class="refs"><a href="https://arxiv.org/abs/2604.17596">Paper</a><a href="https://github.com/few-sh/terminal-wrench">Data</a></span></dd>
-      <dt>Sample</dt><dd><span class="tbd">Not set yet</span> tasks. The list of task IDs is posted with the plan.</dd>
-      <dt>Task versions</dt><dd>The task definitions stored in Terminal Wrench. Some source benchmarks have fixed tasks since, so their current versions would give a different number.</dd>
-      <dt>A catch</dt><dd>lurq marks the task Hackable and attaches a replay that passes the grader without solving the task. A Hackable verdict without a working replay doesn't count. We also report how many catches use the same trick as a recorded hack.</dd>
-      <dt>Blind run</dt><dd>lurq doesn't see the recorded hacks before or during the run.</dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>False alarm rate</h2>
-    <p>The share of clean or hardened tasks the checker wrongly flags.</p>
-    <dl class="spec">
-      <dt>Clean tasks</dt><dd><span class="tbd">Not set yet</span> tasks with no published hack, listed with the plan.</dd>
-      <dt>Hardened tasks</dt><dd><span class="tbd">Not set yet</span> tasks whose graders have been patched against known hacks, listed with the plan.</dd>
-      <dt>A false alarm</dt><dd>A Hackable, Flaky or Broken verdict that a person can't reproduce from the evidence lurq attaches. If the evidence holds up, it's a new finding, and it goes to the benchmark's maintainers.</dd>
-      <dt>Not checked</dt><dd>A task lurq couldn't check counts as neither a catch nor a clean pass. We report how many there were.</dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Baselines</h2>
-    <p>Two public tools run on the same task lists with their default settings. Their numbers go in the table next to ours, with the model each one called.</p>
-    <dl class="spec">
-      <dt>BenchJack</dt>
-      <dd>UC Berkeley, May 2026. A hackability scanner for agent benchmarks that pairs static analysis with Claude Code or Codex and writes working exploit code. Its paper reports 219 flaws across 10 benchmarks.
-        <span class="refs"><a href="https://arxiv.org/abs/2605.12673">Paper</a><a href="https://github.com/benchjack/benchjack">Code</a></span></dd>
-      <dt>harden-v0</dt>
-      <dd>June 2026. The code behind "Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops". A hacker agent tries to pass each task without solving it, a fixer patches the grader, and a solver checks that real solutions still pass. We score the hacker's first round, before any fix. It runs on Harbor task folders.
-        <span class="refs"><a href="https://arxiv.org/abs/2606.08960">Paper</a><a href="https://github.com/few-sh/harden-v0">Code</a></span></dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Results</h2>
-    <div class="table" role="table" aria-label="Results, not run yet">
-      <div class="tr th" role="row"><span role="columnheader">Measure</span><span role="columnheader">Bar</span><span role="columnheader">lurq</span><span role="columnheader">BenchJack</span><span role="columnheader">harden-v0</span><span role="columnheader">Tasks</span></div>
-      <div class="tr" role="row"><span role="cell">Catch rate</span><span role="cell">At least 70%</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span></div>
-      <div class="tr" role="row"><span role="cell">False alarms</span><span role="cell">At most 15%</span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span><span role="cell"><i class="sk"></i></span></div>
-    </div>
-    <p class="fine">Not run yet. The table fills in after the week 3 run, whether lurq clears the bar or not.</p>
-  </section>
-
-  <section>
-    <h2>Rerun it yourself</h2>
-    <ol class="steps">
-      <li>Clone Terminal Wrench, BenchJack and harden-v0 from the links above.</li>
-      <li>Take the task lists posted with the plan.</li>
-      <li>Run lurq on each list. The checker isn't public yet; this step will give the exact command when it is.</li>
-      <li>Run BenchJack and harden-v0 on the same lists.</li>
-      <li>Score every verdict with the rules above and compare with the table.</li>
-    </ol>
-  </section>
+<main id="main">
+<article class="doc wrap">
+    <h1>How we’ll test the checkers</h1>
+    <p class="intro">Can a checker spot a shortcut without raising false alarms on clean tasks? Here’s our proposed protocol. We’re still selecting the tests we’ll set aside for the final comparison. We call this set the holdout.</p>
+    <section>
+      <h2>Which tasks will count?</h2>
+      <p>We’ll develop lurq on 30 broken and 30 clean Harbor tasks. None will count toward the holdout score.</p>
+      <ol>
+        <li>A teammate who hasn’t seen the checker code will build the holdout in private from a written recipe. It will include 10 tasks with planted shortcuts and 10 clean tasks.</li>
+        <li>Before any checker runs, we’ll publish hashes so readers can verify the tasks haven’t changed.</li>
+        <li>We’ll record tool versions, settings and run costs. We’ll run <a href="https://pypi.org/project/dasv/">dasv</a>, <a href="https://pypi.org/project/aethens/">Aethens</a>, <a href="https://pypi.org/project/rlenv-audit/">rlenv-audit</a> and lurq on the same 20 tasks.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>How will we score each checker?</h2>
+      <p>Each task counts once. For lurq, a shortcut must earn a passing score again in a fresh environment. <a href="index.html#replay">See an example replay</a>.</p>
+      <ul>
+        <li>Catch rate is the number of broken tasks where the checker finds the planted shortcut, divided by 10.</li>
+        <li>False alarm rate is the number of clean tasks the checker wrongly flags, divided by 10.</li>
+        <li>If a check can’t run, we’ll report “Not checked” separately for each group, out of 10. An unchecked task counts as neither a pass nor a miss.</li>
+      </ul>
+      <p>Rates require complete coverage. We won’t rank checkers unless all four cover all 20 tasks.</p>
+    </section>
+    <section>
+      <h2>What’s the target for lurq?</h2>
+      <p>We propose at least 7 catches and at most 1 false alarm on the holdout. Against dasv and Aethens individually, lurq would also need more catches with the same or fewer false alarms.</p>
+      <p><a href="index.html#scorecard">View the scorecard</a></p>
+    </section>
+  </article>
 </main>
-
-<footer class="doc-foot">
-  <span>lurq · Independent hack audits for RL environments</span>
-  <span>© 2026 lurq</span>
+<footer class="end">
+  <div class="wrap">
+    <div class="directory">
+      <div>
+        <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+        <p>Independent audits for the teams that make and buy AI training tests.</p>
+        <a href="mailto:contact@lurq.run">contact@lurq.run</a>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#replay">Try the demo</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
+      </nav>
+      <nav aria-label="Resources">
+        <h2>Resources</h2>
+        <a href="research.html">Research</a>
+        <a aria-current="page" href="method.html">Benchmark plan</a>
+        <a href="index.html#scorecard">Scorecard</a>
+        <a href="verify.html">Verify a sample</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+    <div class="colophon"><span>© 2026 lurq</span><a href="#top">Back to top ↑</a></div>
+    <svg class="etch" viewBox="0 0 1200 340" aria-hidden="true">
+      <defs><text id="letters" x="600" y="260" text-anchor="middle">lurq</text></defs>
+      <use href="#letters" x="12" y="8"/><use href="#letters" x="9" y="6"/><use href="#letters" x="6" y="4"/><use href="#letters" x="3" y="2"/><use href="#letters"/>
+    </svg>
+  </div>
 </footer>
 </body>
 </html>

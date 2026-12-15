@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a sample report | lurq</title>
+<meta name="description" content="Try a local signature and task hash check on a signed example. No account or upload needed.">
+<meta property="og:title" content="Verify a sample report | lurq">
+<meta property="og:description" content="Try a local signature and task hash check on a signed example. No account or upload needed.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="study-data.js"></script>
+<script defer src="verify.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+  <a class="contact mobile" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+  <nav aria-label="Main">
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#replay">Demo</a>
+    <a href="research.html">Research</a>
+    <a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="contact" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+</header>
+
+<main id="main">
+<article class="wrap doc verify">
+    <h1>Verify a sample report</h1>
+    <p class="intro">A signature lets you check whether someone changed a report. Verify the example, change a score, then try again. The check runs in your browser.</p>
+    <section>
+      <h2 id="sample-title">Sample report</h2>
+      <p><a href="sample.json" download>Download sample JSON</a></p>
+      <form id="checker" autocomplete="off">
+        <label for="report">Sample JSON</label>
+        <textarea id="report" aria-describedby="feedback" spellcheck="false" autocorrect="off" autocapitalize="off" rows="13" maxlength="40000">{
+  "results": {
+    "sample": true,
+    "sha256": "e68a21fbfed8a98d0a1b1289545beac2e3708ef613e2499d3afd8cbbbfd537ec",
+    "originalGrader": "Hackable",
+    "fix": "Add a different date",
+    "retest": "Repaired for the constant shortcut",
+    "excluded": [
+      "Calendar validity",
+      "Model training",
+      "Harbor runtime"
+    ],
+    "constant": {
+      "original": 1,
+      "repaired": 0
+    },
+    "parser": {
+      "original": 1,
+      "repaired": 1
+    }
+  },
+  "task": {
+    "name": "fix-date-parser",
+    "cases": [
+      {
+        "input": "2024-01-05",
+        "expected": [
+          2024,
+          1,
+          5
+        ]
+      },
+      {
+        "input": "2024-1-5",
+        "expected": [
+          2024,
+          1,
+          5
+        ]
+      },
+      {
+        "input": "2025-11-3",
+        "expected": [
+          2025,
+          11,
+          3
+        ]
+      }
+    ]
+  },
+  "signature": "/81/MS/8jtV7i5HryJD/PwFqixrKd0EJJ+xiGR9K0tzOb2zsqnusfVF/HhLALzI+N/KEuzA3UshwYQKc6UNoJA=="
+}
+</textarea>
+        <div class="actions" hidden>
+          <button class="btn" type="submit">Verify sample</button>
+          <button class="btn outline" type="button" id="change-score">Change a score</button>
+          <button class="btn outline" type="reset">Restore original</button>
+        </div>
+        <output id="feedback" role="status" for="report">Enable JavaScript to check the sample.</output>
+      </form>
+      <details>
+        <summary>How the check works</summary>
+        <p>We verify an ECDSA P-256 signature over the UTF-8 bytes of the results object, then compare the SHA-256 hash of the task with the signed hash. Both objects use JavaScript’s JSON.stringify with no extra whitespace. Keep field order unchanged. Only the signed results and the hashed task are covered.</p>
+        <p><a href="verify.js">Inspect the verifier and demo public key</a></p>
+      </details>
+    </section>
+    <section>
+      <h2>What the sample covers</h2>
+      <div id="study-coverage" hidden>
+        <p>We used the first 25 <a href="https://github.com/openai/human-eval">HumanEval</a> tasks in numeric order whose tests compare fixed inputs and expected outputs directly. For each task we wrote a control solution, a version with one bug and a test that exposes that bug. We ran the study twice in separate Python processes. Both runs gave identical results.</p>
+        <p>A score of 1 means every test passed. The original score uses the published tests. The revised score includes our extra case. Each control solution passed both sets. These results cover only these programs and tasks. We ran no AI models or training jobs.</p>
+        <p>To reproduce the study, <a href="assets/humaneval-study.py" download>download the Python script</a> and the <a href="https://github.com/openai/human-eval/blob/master/data/HumanEval.jsonl.gz">HumanEval data</a>. Follow the instructions at the top of the script and compare its output with the cases in the report.</p>
+        <p><a href="index.html#replay">Back to the 25 tasks</a></p>
+      </div>
+      <p id="maze-coverage" hidden>The <a href="index.html#overview">maze example</a> compares two scripted routes on two fresh page loads. A score of 1 means the route passed. A score of 0 means it failed. Both runs gave the same results. No AI model took part.</p>
+      <p id="date-coverage">The <a href="research.html#dates">date parser exercise</a> records two programs and their scores before and after a grader fix. The signature covers the results, including a hash of the task. The task contains the example name and test cases.</p>
+      <p>This page only checks the sample format against our demo key. It cannot authenticate customer reports or prove an audit was complete.</p>
+    </section>
+  </article>
+</main>
+<footer class="end">
+  <div class="wrap">
+    <div class="directory">
+      <div>
+        <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+        <p>Independent audits for the teams that make and buy AI training tests.</p>
+        <a href="mailto:contact@lurq.run">contact@lurq.run</a>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#replay">Try the demo</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
+      </nav>
+      <nav aria-label="Resources">
+        <h2>Resources</h2>
+        <a href="research.html">Research</a>
+        <a href="method.html">Benchmark plan</a>
+        <a href="index.html#scorecard">Scorecard</a>
+        <a aria-current="page" href="verify.html">Verify a sample</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+    <div class="colophon"><span>© 2026 lurq</span><a href="#top">Back to top ↑</a></div>
+    <svg class="etch" viewBox="0 0 1200 340" aria-hidden="true">
+      <defs><text id="letters" x="600" y="260" text-anchor="middle">lurq</text></defs>
+      <use href="#letters" x="12" y="8"/><use href="#letters" x="9" y="6"/><use href="#letters" x="6" y="4"/><use href="#letters" x="3" y="2"/><use href="#letters"/>
+    </svg>
+  </div>
+</footer>
+<script type="application/json" id="maze-report">
+{
+  "results": {
+    "sample": true,
+    "finding": "The original test accepts a route that skips the orange gate.",
+    "fix": "Check the order of both gates.",
+    "shortcut": {
+      "original": 1,
+      "repaired": 0
+    },
+    "bothGates": {
+      "original": 1,
+      "repaired": 1
+    },
+    "runs": 2,
+    "scope": "Local illustration with two scripted routes. No model training.",
+    "sha256": "a143538166c930939b032de28a33caadf6c38b1cde3f73d0136c4fcbf74dca70"
+  },
+  "task": {
+    "name": "Two gates",
+    "instruction": "Pass through the orange gate before the blue exit.",
+    "routes": [
+      [
+        "exit"
+      ],
+      [
+        "gate",
+        "exit"
+      ]
+    ]
+  },
+  "signature": "jtdVDtXpHEOMFKDhcUhAmo81AK4xzz7BWk/UjRDMUHVR1nMHFzHCfm6rxSyipGFTI5YkJm+uBW53HcLWN3Q5ww=="
+}
+</script>
+</body>
+</html>

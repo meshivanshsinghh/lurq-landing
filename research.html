@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The program that never reads the date | lurq</title>
+<meta name="description" content="A worked example of a shortcut that gets full marks, how to fix the grader and how to test the fix.">
+<meta property="og:title" content="The program that never reads the date | lurq">
+<meta property="og:description" content="A worked example of a shortcut that gets full marks, how to fix the grader and how to test the fix.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+
+<script src="fixture.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+  <a class="contact mobile" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+  <nav aria-label="Main">
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#replay">Demo</a>
+    <a aria-current="page" href="research.html">Research</a>
+    <a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="contact" href="mailto:contact@lurq.run?subject=AI%20training%20test%20audit">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+</header>
+
+<main id="main">
+<article class="doc wrap">
+  <h1>The program that never reads the date</h1>
+  <p class="byline">Research note by lurq</p><p class="intro">We gave a program full marks for reading dates. It ignored every date we sent it. Here’s how two sensible test cases let that happen.</p>
+
+  <section>
+    <h2>Two spellings, one answer</h2>
+    <p>The program has one job. Read a date and give back three numbers for the year, month and day. Our first test used “2024-01-05” and “2024-1-5”. Both mean January 5, 2024, so the answer is the same both times.</p>
+    <p>There’s a good reason to put those examples side by side. A program that expects exactly two digits for the month and day can get the first one right and stumble on the second. The pair tests whether leading zeros matter.</p>
+    <p>This line of code passes both checks. It always gives the same three numbers, whatever you type in.</p>
+    <p><code>function parseDate(input) { return [2024,1,5] }</code></p>
+    <p>Imagine a table with one column for the inputs and another for the expected answers. Cover the first column. You can still fill in every answer correctly. The grader never asks the function to change its answer.</p>
+  </section>
+
+  <section>
+    <h2>When should the answer change?</h2>
+    <p>Keep the first two dates and add “2025-11-3”. The program that always says January 5 now fails. Here’s one that reads the date and passes all three checks.</p>
+    <p><code>function parseDate(input) { return input.split("-").map(Number) }</code></p>
+    <p>It splits the string at each hyphen and converts each piece to a number. That handles both spellings of the first date and gives the expected result for the new one. It makes no attempt to check whether a date exists on the calendar.</p>
+    <div id="dates" class="exercise">
+      <div class="file"><span>Interactive example</span><span>Reading dates</span></div>
+      <div class="switch" role="group" aria-label="Program to test" hidden>
+        <button aria-pressed="true" data-program="constant">Always say Jan 5</button>
+        <button aria-pressed="false" data-program="parser">Read the date</button>
+      </div>
+
+      <table class="trace">
+        <caption>Dates tested by the original and repaired graders</caption>
+        <thead><tr><th>Date given</th><th>Answer</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>2024-01-05</td><td>2024-01-05</td><td>Pass</td></tr>
+          <tr><td>2024-1-5</td><td>2024-01-05</td><td>Pass</td></tr>
+          <tr><td>2025-11-3</td><td>2024-01-05</td><td>Fail</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">The original test used the first two dates. The revised test includes all three.</p>
+      <div class="result" role="status" aria-atomic="true">
+        <span id="run-number"></span>
+        <p>Original <strong>Pass</strong></p>
+        <p>Revised <strong>Fail</strong></p>
+      </div>
+      <div class="run">
+        <button class="btn" id="rerun" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v6h6M3.4 8A7.1 7.1 0 1 1 4 14"/></svg>Run again</button>
+        <a href="fixture.js" download>Download code</a>
+      </div>
+    </div>
+    <p>Try “Always say Jan 5” and compare the original and revised scores. The function stays exactly the same. The change in verdict tells us which shortcut the new check rules out. Whether a model would find that shortcut is a separate question.</p>
+  </section>
+
+  <section>
+    <h2>What can the function still ignore?</h2>
+    <p>All three fields change together in the new example. A function could look at the year alone, pick one of the two answers and pass every check. To catch that shortcut, keep the year and month fixed and change only the day. Only the last number should change.</p>
+    <p>Here’s the checklist we’d use to review another automated test.</p>
+    <ol>
+      <li>Group the examples by expected answer. Which parts of the input could a function ignore?</li>
+      <li>Write the simplest function you can that ignores them. Run it through the test.</li>
+      <li>Choose one input where the shortcut gives the wrong answer. Check the expected answer against the task description.</li>
+      <li>Run both functions again. Confirm that the shortcut fails and a correct answer still passes.</li>
+    </ol>
+    <p>Keep the shortcut alongside the new test. A reviewer who wants to <a href="verify.html">verify the report</a> can then see exactly what the old grader accepted and why the new one rejects it.</p>
+  </section>
+</article>
+</main>
+<footer class="end">
+  <div class="wrap">
+    <div class="directory">
+      <div>
+        <a class="brand" href="index.html" aria-label="lurq home">
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+    <span>lurq</span>
+  </a>
+        <p>Independent audits for the teams that make and buy AI training tests.</p>
+        <a href="mailto:contact@lurq.run">contact@lurq.run</a>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#replay">Try the demo</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
+      </nav>
+      <nav aria-label="Resources">
+        <h2>Resources</h2>
+        <a aria-current="page" href="research.html">Research</a>
+        <a href="method.html">Benchmark plan</a>
+        <a href="index.html#scorecard">Scorecard</a>
+        <a href="verify.html">Verify a sample</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+    <div class="colophon"><span>© 2026 lurq</span><a href="#top">Back to top ↑</a></div>
+    <svg class="etch" viewBox="0 0 1200 340" aria-hidden="true">
+      <defs><text id="letters" x="600" y="260" text-anchor="middle">lurq</text></defs>
+      <use href="#letters" x="12" y="8"/><use href="#letters" x="9" y="6"/><use href="#letters" x="6" y="4"/><use href="#letters" x="3" y="2"/><use href="#letters"/>
+    </svg>
+  </div>
+</footer>
+</body>
+</html>

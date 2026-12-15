@@ -8,10 +8,11 @@ How the reference sites move, and the check for this page.
 | `capture-log.txt` | One line per site from the last capture run |
 | `sites/<name>/` | `hero.jpg`, `sheet-load.jpg`, `sheet-reveal.jpg`, `sheet-sections.jpg`, `fingerprint.json`, and `raw/` (video and per-viewport stills) |
 | `notes/<name>.md` | The written read of each site: palette, type, layout, graphic language, motion inventory, what to steal |
-| `qa.mjs` | Screenshots this page at load, at each beat and in every section, then fails on errors or overflow |
-| `qa/` | Output of `qa.mjs` (regenerated on every run) |
+| `qa.mjs` | Checks all six pages, both graders, sample verification, responsive layouts and motion controls |
+| `../.work/qa/` | QA captures stored locally |
+| `shots.mjs` | Runs the same checks and saves full-page captures in `../.work/qa/` |
 
-`sites/` and `qa/` are gitignored. The captures are screenshots of other companies' sites, kept for reference only; don't publish them.
+`sites/` and `../.work/` are gitignored. The captures are screenshots of other companies' sites, kept for reference only; don't publish them.
 
 ## Reading the sheets
 

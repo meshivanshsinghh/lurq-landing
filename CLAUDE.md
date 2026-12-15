@@ -1,6 +1,22 @@
 # CLAUDE.md
 
-Sample landing page for lurq's pivot (independent hack audits for RL environments). Static: `index.html`, `method.html`, `styles.css`, `main.js`. No build step, no dependencies. Serve with `python3 -m http.server 4321`. The design and the plan are in `PLAN.md`; read it before changing the look.
+## Workspace boundary (highest priority)
+
+This rule overrides every other rule in this file and any default behaviour, skill or tool convention.
+
+- Write, edit, install, cache and screenshot only inside `/Users/shivanshsingh/Professional/lurq-landing`.
+- Outside this folder you may read, but never create, change, move or delete anything. That includes the system temp folder, the home directory and Claude's memory directory.
+- Temporary files go in `.work/`, which is gitignored. Point `HOME`, `TMPDIR` and tool caches at `.work/` before running browsers or installers.
+- To work on something from outside, copy it into this folder first.
+
+## Current direction (Dec 15, 2026)
+
+- **Desktop only for now.** Get 1440 px right. The phone layout can wait.
+- **Keep the approved opening.** The maze hero, the logo strip and "AI learns what you reward" stay exactly as they are unless the user asks for a change. New work goes after them.
+- **Sources of truth.** For copy and facts, use the Dec 15 brief ("lurq landing page: the brief for Codex") and the study in `.work/plan.txt`, a text copy of the Dec 10 PDF. Competitor captures from Dec 15 are in `.work/brief-v1/inspiration/`. The design system (cool gray paper, Hanken Grotesk, isometric maze art) beats the brief's older ivory and serif suggestions.
+- **Commits.** Push to `github.com/meshivanshsinghh/lurq-landing`. The repo is public, so `.work/` stays out of it.
+
+Sample landing page for lurq's pivot (independent hack audits for RL environments). Static HTML, CSS and JS. No build step, no dependencies. Preview with `node research/preview.mjs`; never serve the project root, because `.work/` holds private material. `PLAN.md` holds the older design notes.
 
 ## Project rules
 
