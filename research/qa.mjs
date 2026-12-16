@@ -258,8 +258,9 @@ async function inspectFlow() {
 }
 
 // The research route meets every step of a study beside its words, never across them, and ends on every card.
-async function inspectResearch() {
-  const page = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
+// Under reduced motion the hill shows its finished climb: the route drawn, the ball at the top, both callouts.
+async function inspectResearch(width, height) {
+  const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
   page.on('pageerror', error=>errors.push(error.message));
   await page.goto(url);
   await page.evaluate(()=>document.fonts.ready);
@@ -282,8 +283,12 @@ async function inspectResearch() {
       const r = card.getBoundingClientRect();
       return [r.left+r.width/2, r.top];
     });
-    return {crossings, ends, cards, drawn:[...svg.querySelectorAll('path:not(.next)')].every(path=>Number(path.style.strokeDashoffset)===0),
-      reached:document.querySelectorAll('.beats .reached').length, stops:svg.querySelectorAll('.stop.on').length};
+    const climb = document.querySelector('.summit .climb'), top = climb.getPointAtLength(climb.getTotalLength());
+    const ball = document.querySelector('.summit .ball').transform.baseVal.consolidate().matrix;
+    return {crossings, ends, cards, drawn:[...svg.querySelectorAll(':scope>path:not(.next), mask path')].every(path=>Number(path.style.strokeDashoffset)===0),
+      reached:document.querySelectorAll('.beats .reached').length, stops:svg.querySelectorAll('.stop.on').length,
+      climbed:Number(climb.style.strokeDashoffset) < .5 && Math.hypot(ball.e-top.x, ball.f-top.y) < 1,
+      callouts:[...document.querySelectorAll('.summit .callout')].map(el=>getComputedStyle(el).opacity)};
   });
   assert.deepEqual(route.crossings,[],'the research route crosses its words');
   assert.equal(route.ends.length,route.cards.length);
@@ -291,6 +296,8 @@ async function inspectResearch() {
   assert(route.drawn,'reduced motion should show the whole route');
   assert.equal(route.reached,3);
   assert.equal(route.stops,3);
+  assert(route.climbed,'reduced motion should show the ball at the top of the hill');
+  assert.deepEqual(route.callouts,['1','1']);
   await page.close();
 }
 
@@ -482,11 +489,12 @@ try {
     }
     await actions(desktop);
     await inspectFlow();
-    await inspectResearch();
+    await inspectResearch(1440,900);
+    await inspectResearch(1024,768);
     if (!desktop) await motion(390,844);
     await motion(1440,900);
     if(errors.length) {console.error(errors.join('\n')); process.exitCode=1}
-    else console.log('Passed layouts, links, the task figure and its light, the research route, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
+    else console.log('Passed layouts, links, the task figure and its light, the research route and hill, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
   }
 } finally {
   await browser.close();

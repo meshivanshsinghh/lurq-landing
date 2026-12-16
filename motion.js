@@ -271,7 +271,8 @@ function setupLogos() {
 setupLogos();
 setupMaze();
 
-// Project the same grid as a sheet, a pinched tube, an unbroken ring and a closed sphere.
+// The same grid becomes a sheet, a pinched tube, an unbroken ring and a closed sphere.
+// It is drawn like the stone of the maze, lit from the upper left, with the blue route and its ball.
 // Interpolate the geometry so a second click can redirect a change in progress.
 const steps = [...document.querySelectorAll('.steps details')];
 const surface = document.querySelector('#surface');
@@ -287,9 +288,9 @@ if (surface.getContext('2d')) {
   }
   positionInstrument();
   narrow.addEventListener('change',positionInstrument);
-  const segments = 32;
+  // The route runs along one line of the grid; the orange gate crosses it halfway, as in the maze.
+  const segments = 32, row = segments + 1, route = 16, gate = 16;
   const grid = [];
-  const paths = [];
   for (let i=0; i<=segments; i++) {
     const u = i/segments;
     for (let j=0; j<=segments; j++) {
@@ -302,14 +303,34 @@ if (surface.getContext('2d')) {
         [.68*sin(PI*v)*cos(a), .68*cos(PI*v), .68*sin(PI*v)*sin(a)]
       ]);
     }
-    if (i%2===0) {
-      const ids = Array.from({length:segments+1},(_,k) => k);
-      paths.push(ids.map(k=>i*(segments+1)+k), ids.map(k=>k*(segments+1)+i));
-    }
   }
+  const quads = [];
+  for (let i=0; i<segments; i++) for (let j=0; j<segments; j++) quads.push({i, j, a:i*row+j, depth:0, tone:0});
+  // Twenty-five greys from shaded to lit stone, so no colour is built during a frame.
+  const tones = Array.from({length:25}, (_,k) => 'rgb(' + [190,198,210].map(c => Math.round(mix(c,255,k/24))).join() + ')');
+  const blue = palette.getPropertyValue('--blue').trim();
+  const orange = palette.getPropertyValue('--orange').trim();
+  const glaze = [[0,'#c8e4ff'],[.13,'#659cff'],[.35,'#2762ff'],[.74,'#0034df'],[.91,'#0526a1'],[1,'#284ac2']];
+  const light = [-.42,-.72,.55].map(c => c / Math.hypot(.42,.72,.55));
   const weights = [1,0,0,0];
+  const view = grid.map(() => [0,0,0]);
   const points = grid.map(() => [0,0]);
   let active = 0, previous = 0;
+  function ball(ctx, x, y, r) {
+    const shade = ctx.createRadialGradient(x, y+r*.9, 0, x, y+r*.9, r*1.5);
+    shade.addColorStop(0, '#071442a0');
+    shade.addColorStop(1, '#20223a00');
+    ctx.fillStyle = shade;
+    ctx.beginPath();
+    ctx.ellipse(x, y+r*.9, r*1.6, r*.75, 0, 0, tau);
+    ctx.fill();
+    const body = ctx.createRadialGradient(x-r*.36, y-r*.56, 0, x-r*.36, y-r*.56, r*1.6);
+    for (const [offset, colour] of glaze) body.addColorStop(offset, colour);
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, tau);
+    ctx.fill();
+  }
   const figure = illustration(surface, (ctx,w,h,time,still) => {
     const factor = still ? 1 : 1 - Math.exp(-8 * (time-previous));
     previous = time;
@@ -323,26 +344,75 @@ if (surface.getContext('2d')) {
         y += shape[1]*weights[n];
         z += shape[2]*weights[n];
       });
-      const depth = z*ca - x*sa;
-      const scale = w*.435 / (1 - (depth*cb+y*sb)*.16);
+      const depth = z*ca - x*sa, Y = y*cb - depth*sb, D = depth*cb + y*sb;
+      const scale = w*.435 / (1 - D*.16);
       points[i][0] = w*.5 + (x*ca+z*sa)*scale;
-      points[i][1] = h*.5 + (y*cb-depth*sb)*scale;
+      points[i][1] = h*.5 + Y*scale;
+      view[i][0] = x*ca+z*sa;
+      view[i][1] = Y;
+      view[i][2] = D;
     }
-    ctx.lineWidth = Math.max(.85, w/420);
-    ctx.setLineDash([w/95,w/118]);
-    ctx.strokeStyle = ink;
-    ctx.beginPath();
-    for (const path of paths) {
-      ctx.moveTo(...points[path[0]]);
-      for (let p=1;p<path.length;p++) ctx.lineTo(...points[path[p]]);
+    // Each face is lit on either side by the angle between its normal and the light.
+    for (const q of quads) {
+      const A = view[q.a], B = view[q.a+1], C = view[q.a+row+1], E = view[q.a+row];
+      const p = [C[0]-A[0], C[1]-A[1], C[2]-A[2]], s = [E[0]-B[0], E[1]-B[1], E[2]-B[2]];
+      const n = [p[1]*s[2]-p[2]*s[1], p[2]*s[0]-p[0]*s[2], p[0]*s[1]-p[1]*s[0]];
+      q.depth = A[2]+B[2]+C[2]+E[2];
+      q.tone = Math.round(24 * Math.abs(n[0]*light[0] + n[1]*light[1] + n[2]*light[2]) / (Math.hypot(...n) || 1));
     }
-    ctx.stroke();
-    ctx.strokeStyle = accent;
-    ctx.lineWidth *= 2.2;
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    for (const index of paths[17]) ctx.lineTo(...points[index]);
-    ctx.stroke();
+    // Far faces first, so nearer ones cover them. The ball goes in at its own depth.
+    quads.sort((m,n) => m.depth - n.depth);
+    const travel = segments * (.5 - .5*cos(time*.45 + 1.2));
+    const k = Math.min(segments-1, Math.floor(travel)), f = travel - k;
+    const from = k*row + route, to = from + row;
+    // A small lead keeps the faces next to the ball from clipping it.
+    const ballDepth = 4 * mix(view[from][2], view[to][2], f) + .3;
+    const radius = w * .026 / (1 - mix(view[from][2], view[to][2], f) * .16);
+    let rolled = false;
+    const edge = Math.max(.6, w/640);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    for (const q of quads) {
+      if (!rolled && q.depth > ballDepth) {
+        ball(ctx, mix(points[from][0], points[to][0], f), mix(points[from][1], points[to][1], f) - radius*.85, radius);
+        rolled = true;
+      }
+      const a = points[q.a], b = points[q.a+1], c = points[q.a+row+1], d = points[q.a+row];
+      ctx.beginPath();
+      ctx.moveTo(...a);
+      ctx.lineTo(...b);
+      ctx.lineTo(...c);
+      ctx.lineTo(...d);
+      ctx.closePath();
+      ctx.fillStyle = tones[q.tone];
+      ctx.fill();
+      // Every second line of the grid, as in the drawing of the maze.
+      ctx.beginPath();
+      if (q.i % 2 === 0) { ctx.moveTo(...a); ctx.lineTo(...b); }
+      if (q.j % 2 === 0 && q.j !== route) { ctx.moveTo(...a); ctx.lineTo(...d); }
+      if (q.i === segments-1) { ctx.moveTo(...d); ctx.lineTo(...c); }
+      if (q.j === segments-1) { ctx.moveTo(...b); ctx.lineTo(...c); }
+      ctx.strokeStyle = '#8a93a1';
+      ctx.lineWidth = edge;
+      ctx.stroke();
+      // The route runs along the middle line. Both faces beside it repaint it, so neither covers half of it.
+      if (q.j === route || q.j === route-1) {
+        ctx.beginPath();
+        ctx.moveTo(...(q.j === route ? a : b));
+        ctx.lineTo(...(q.j === route ? d : c));
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = edge * 3.4;
+        ctx.stroke();
+      }
+      if ((q.i === gate || q.i === gate-1) && Math.abs(q.j - route + .5) < 3) {
+        ctx.beginPath();
+        ctx.moveTo(...(q.i === gate ? a : d));
+        ctx.lineTo(...(q.i === gate ? b : c));
+        ctx.strokeStyle = orange;
+        ctx.lineWidth = edge * 4;
+        ctx.stroke();
+      }
+    }
+    if (!rolled) ball(ctx, mix(points[from][0], points[to][0], f), mix(points[from][1], points[to][1], f) - radius*.85, radius);
   });
   steps.forEach((item,i) => {
     item.addEventListener('toggle', () => {
@@ -355,6 +425,41 @@ if (surface.getContext('2d')) {
     });
   });
 }
+
+// On desktop with motion, the stage holds still and the scroll opens each step in turn.
+// Choosing a step jumps to its stretch of the scroll; the stage is pinned, so nothing moves but the step.
+const how = document.getElementById('how');
+const track = how.querySelector('.track');
+const pinnable = matchMedia('(min-width:821px) and (prefers-reduced-motion: no-preference)');
+let pinned = false, stepFrame = 0;
+function stretch() {
+  const box = track.getBoundingClientRect();
+  return [box.top + scrollY, box.height - innerHeight];
+}
+function followSteps() {
+  stepFrame = 0;
+  if (!pinned) return;
+  const [top, length] = stretch();
+  const reach = Math.min(.9999, Math.max(0, (scrollY - top) / length)) * steps.length;
+  const i = Math.floor(reach);
+  how.style.setProperty('--local', (reach - i).toFixed(3));
+  if (!steps[i].open) steps[i].open = true;
+}
+function pinSteps() {
+  pinned = pinnable.matches;
+  how.classList.toggle('pinned', pinned);
+  followSteps();
+}
+steps.forEach((item, i) => item.firstElementChild.addEventListener('click', event => {
+  if (!pinned) return;
+  event.preventDefault();
+  const [top, length] = stretch();
+  scrollTo({top: top + (i + .5) / steps.length * length, behavior: 'instant'});
+  item.open = true;
+}));
+addEventListener('scroll', () => { stepFrame ||= requestAnimationFrame(followSteps); }, {passive: true});
+pinnable.addEventListener('change', pinSteps);
+pinSteps();
 
 // Section 3: once the lines are drawn, light runs along them, one task at a time.
 // A pulse is white until its check catches it, then it takes that verdict's colour.
@@ -459,9 +564,9 @@ if (CSS.supports('mask-position','0% 0%')) {
     study.style.maskPosition = (100 * (1-fraction)) + '% 0%';
   });
 }
-// Research: one line visits each step of a study, then branches into what we've published.
-// It is drawn down to the reader's eye line, 62% of the way down the screen.
-// Every bend is vertical where it meets a point, so the line meets each stop head on.
+// Research: one line visits each step of a study, then branches into the goals below.
+// It is drawn down to the reader's eye line, 62% of the way down the screen, and while it draws
+// its head burns orange and cools to blue. Every bend is vertical where it meets a point.
 function wave(points) {
   return points.slice(1).reduce((d, p, i) => {
     const q = points[i], t = (p[1]-q[1])/2;
@@ -471,13 +576,17 @@ function wave(points) {
 const library = document.querySelector('.library');
 const route = library.querySelector('.route');
 const beats = [...library.querySelectorAll('.beats li')];
+const summit = library.querySelector('.summit');
+const heads = [['halo', 150], ['glow', 76], ['tip', 24]]; // layer, px of line behind the head
 let strokes = [], stops = [];
 function plotRoute() {
   const box = route.getBoundingClientRect();
   if (!box.width) return;
   const local = (x, y) => [Math.round(x-box.left), Math.round(y-box.top)];
+  // The line keeps to the text column, clear of the hill.
+  const column = summit.getBoundingClientRect().left - box.left - 36;
   const heading = library.querySelector('h2').getBoundingClientRect();
-  const start = local(box.left+box.width*.72, heading.top+heading.height*.55);
+  const start = local(box.left + column - 24, heading.top + heading.height/2);
   // Each stop sits just past its sentence, level with the middle of it, so the line never crosses the words.
   stops = beats.map(li => {
     const lines = [...li.firstElementChild.getClientRects()];
@@ -486,41 +595,73 @@ function plotRoute() {
   });
   const last = stops.at(-1)[1];
   const fan = [Math.round(box.width/2), Math.round(last + (box.height-last)*.3)];
-  // Between stops the line swings out to the right, less each time, like a route being explored.
-  const points = [start];
+  // On a narrow window the first sweep would cut through the paragraph, so the line drops past it first.
+  const para = library.querySelector('.research-top .body').getBoundingClientRect();
+  const [clear, above] = local(para.right + 16, para.top - 8), below = Math.round(para.bottom - box.top + 8);
+  const crosses = (a, b) => {
+    const t = (b[1]-a[1])/2;
+    for (let s = 0; s <= 1; s += .02) {
+      const u = 1-s, x = u*u*(u+3*s)*a[0] + s*s*(3*u+s)*b[0];
+      const y = u*u*u*a[1] + 3*u*u*s*(a[1]+t) + 3*u*s*s*(b[1]-t) + s*s*s*b[1];
+      if (x < clear && y > above && y < below) return true;
+    }
+    return false;
+  };
+  // Between stops the line swings out toward the hill, less each time, like a route being explored.
+  const points = crosses(start, stops[0]) ? [start, [start[0], below]] : [start];
   stops.forEach((stop,i) => {
     points.push(stop);
-    if (stops[i+1]) points.push([stop[0]+box.width*(.22-.08*i), (stop[1]+stops[i+1][1])/2]);
+    if (stops[i+1]) points.push([Math.round(stop[0] + (column - stop[0])*(1 - .35*i)), (stop[1]+stops[i+1][1])/2]);
   });
   points.push(fan);
-  const ends = [...library.querySelectorAll('.panels > *')].map(card => {
+  const cards = [...library.querySelectorAll('.panels > *')].map(card => {
     const rect = card.getBoundingClientRect();
-    return [Math.round(rect.left-box.left+rect.width/2), Math.round(box.height)];
+    return {end: [Math.round(rect.left-box.left+rect.width/2), Math.round(box.height)], planned: card.classList.contains('planned')};
   });
-  const branch = end => wave([fan, end]);
-  // The study that hasn't run yet gets a dashed branch, revealed through a mask.
-  const planned = branch(ends.pop());
+  // Planned goals get dashed branches, each revealed through its own stroke in a mask.
+  const branch = ({end}) => wave([fan, end]);
+  const done = cards.filter(card => !card.planned).map(branch), planned = cards.filter(card => card.planned).map(branch);
+  const lines = [wave(points), ...done, ...planned];
   route.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
-  route.innerHTML = `<mask id="route-next" maskUnits="userSpaceOnUse"><path d="${planned}" fill="none" stroke="#fff" stroke-width="12"/></mask>`
-    + `<path d="${wave(points)}"/>` + ends.map(end => `<path d="${branch(end)}"/>`).join('')
-    + `<path class="next" d="${planned}" mask="url(#route-next)"/>`
-    + `<circle cx="${start[0]}" cy="${start[1]}" r="9"/>`
-    + stops.map(([x,y]) => `<circle class="stop" cx="${x}" cy="${y}" r="6"/>`).join('');
+  route.innerHTML = `<defs><radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ffe2b8"/><stop offset=".62" stop-color="#ee8a1c" stop-opacity=".6"/><stop offset="1" stop-color="#ee8a1c" stop-opacity="0"/></radialGradient>`
+    + `<mask id="route-next" maskUnits="userSpaceOnUse">${planned.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="12"/>`).join('')}</mask></defs>`
+    + [wave(points), ...done].map(d => `<path d="${d}"/>`).join('')
+    + planned.map(d => `<path class="next" d="${d}" mask="url(#route-next)"/>`).join('')
+    + `<circle class="start" cx="${start[0]}" cy="${start[1]}" r="7"/>`
+    + stops.map(([x,y]) => `<circle class="stop" cx="${x}" cy="${y}" r="6"/>`).join('')
+    + lines.map(d => `<g class="heads idle">${heads.map(([name]) => `<path class="${name}" d="${d}"/>`).join('')}<circle class="spark" r="9"/></g>`).join('');
   // Sample each stroke once, so the scroll handler only has to look up a length.
-  strokes = [...route.querySelectorAll('path:not(.next)')].map(path => {
+  const reveals = [...route.querySelectorAll(':scope>path:not(.next)'), ...route.querySelectorAll('mask path')];
+  const groups = [...route.querySelectorAll('.heads')];
+  strokes = reveals.map((path, i) => {
     const total = path.getTotalLength(), samples = [];
-    for (let s=0; s<=total; s+=6) samples.push([s, path.getPointAtLength(s).y]);
+    for (let s=0; s<=total; s+=6) {
+      const {x, y} = path.getPointAtLength(s);
+      samples.push([s, x, y]);
+    }
     path.style.strokeDasharray = total;
-    return {path, total, samples};
+    const group = groups[i];
+    return {path, total, samples, group, layers: [...group.querySelectorAll('path')], spark: group.querySelector('circle')};
   });
   library.classList.add('armed');
   drawRoute();
 }
 function drawRoute() {
   const eye = reduced.matches ? Infinity : innerHeight*.62 - route.getBoundingClientRect().top;
-  for (const {path, total, samples} of strokes) {
-    const next = samples.find(([,y]) => y > eye);
-    path.style.strokeDashoffset = next ? total - next[0] : 0;
+  for (const {path, total, samples, group, layers, spark} of strokes) {
+    const next = samples.find(sample => sample[2] > eye);
+    const drawn = next ? next[0] : total;
+    path.style.strokeDashoffset = total - drawn;
+    const live = drawn > 0 && drawn < total;
+    group.classList.toggle('idle', !live);
+    if (!live) continue;
+    layers.forEach((layer, k) => {
+      const length = Math.min(heads[k][1], drawn);
+      layer.style.strokeDasharray = `${length} ${total + length}`;
+      layer.style.strokeDashoffset = length - drawn;
+    });
+    spark.setAttribute('cx', next[1]);
+    spark.setAttribute('cy', next[2]);
   }
   route.querySelectorAll('.stop').forEach((stop,i) => {
     const reached = stops[i][1] <= eye;
@@ -528,11 +669,36 @@ function drawRoute() {
     beats[i].classList.toggle('reached', reached);
   });
 }
+// The ball climbs the hill as the drawing rises through the screen, and goes behind the orange
+// gate once it is through. Without motion it waits at the top, by the blue arch.
+const climb = summit.querySelector('.climb');
+const ball = summit.querySelector('.ball');
+const hillGate = summit.querySelector('.gate'), hillExit = summit.querySelector('.exit');
+const [checked, earned] = summit.querySelectorAll('.callout');
+const climbLength = climb.getTotalLength();
+let behindGate = null;
+climb.style.strokeDasharray = climbLength;
+function climbHill() {
+  const box = summit.getBoundingClientRect();
+  const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (innerHeight - box.top - box.height*.3) / (innerHeight*.5)));
+  const {x, y} = climb.getPointAtLength(climbLength * t);
+  ball.setAttribute('transform', `translate(${x} ${y})`);
+  climb.style.strokeDashoffset = climbLength * (1 - t);
+  const at = Number(hillGate.dataset.at);
+  if (behindGate !== t > at) {
+    behindGate = t > at;
+    if (behindGate) hillGate.before(ball);
+    else hillExit.after(ball);
+  }
+  checked.style.opacity = Math.min(1, Math.max(0, (t - at)/.05));
+  earned.style.opacity = Math.min(1, Math.max(0, (t - .97)/.03));
+}
 let routeFrame = 0;
-addEventListener('scroll', () => { routeFrame ||= requestAnimationFrame(() => { routeFrame = 0; drawRoute(); }); }, {passive:true});
-reduced.addEventListener('change', drawRoute);
-new ResizeObserver(plotRoute).observe(library);
+addEventListener('scroll', () => { routeFrame ||= requestAnimationFrame(() => { routeFrame = 0; drawRoute(); climbHill(); }); }, {passive:true});
+reduced.addEventListener('change', () => { drawRoute(); climbHill(); });
+new ResizeObserver(() => { plotRoute(); climbHill(); }).observe(library);
 document.fonts.ready.then(plotRoute);
+climbHill();
 
 // Touchscreens show the same color details as a pointer hover.
 if (matchMedia('(hover:none)').matches) {

@@ -211,8 +211,10 @@
   </section>
 
   <section id="how" class="procedure">
-    <div class="wrap block">
-      <h2>How we do it</h2>
+    <!-- On desktop with motion, motion.js pins the stage and the scroll opens each step in turn. -->
+    <div class="track">
+    <div class="wrap block stage">
+      <h2>How we check a task</h2>
       <div class="process">
         <div class="steps">
           <details name="process" open>
@@ -241,6 +243,9 @@
           </button>
         </div>
       </div>
+    </div>
+    </div>
+    <div class="wrap legend-wrap">
       <details class="legend">
         <summary>What the five results mean</summary>
         <dl class="verdicts">
@@ -255,63 +260,63 @@
   </section>
   <section class="wrap library" aria-labelledby="library-title">
     <div class="research-top">
-      <h2 id="library-title">Research</h2>
-      <p class="body">We study how training tasks get cheated and publish what we find, including the mistakes our own checker makes.</p>
+      <h2 id="library-title">Research for AI that earns its credit.</h2>
+      <p class="body">Models practice on tasks before they reach people. When a task can be cheated, the model learns the cheat. We study where that happens and publish what we find, including the mistakes our own checker makes.</p>
       <ol class="beats">
         <li><span>Each study starts with a task that looks finished.</span></li>
         <li><span>We write the laziest program that could still pass it.</span></li>
         <li><span>When one does, we work out why and write up the fix.</span></li>
       </ol>
+      <figure class="summit" role="img" aria-label="A terraced hill drawn like the courtyard above. A blue route climbs it step by step, passes through an orange gate and reaches a blue arch at the top.">
+        <!-- mountain:start -->
+        <svg viewBox="0 0 593 595" aria-hidden="true">
+          <image width="593" height="595" href="assets/mountain.svg"/>
+          <defs>
+            <radialGradient id="climb-glaze" cx=".32" cy=".22" r=".8">
+              <stop stop-color="#c8e4ff"/><stop offset=".13" stop-color="#659cff"/><stop offset=".35" stop-color="#2762ff"/><stop offset=".74" stop-color="#0034df"/><stop offset=".91" stop-color="#0526a1"/><stop offset="1" stop-color="#284ac2"/>
+            </radialGradient>
+            <radialGradient id="climb-contact">
+              <stop stop-opacity=".6" stop-color="#071442"/><stop offset="1" stop-opacity="0" stop-color="#20223a"/>
+            </radialGradient>
+          </defs>
+          <path class="expected" d="M280.7 539.6L466.3 438.8Q468.2 437.8 466.6 436.4L466.6 436.4Q465 434.9 464.2 432.9L446.2 390.5Q444.5 386.5 441.3 383.6L441.3 383.6Q438.1 380.8 434.3 382.8L275.1 469.2Q272.6 470.6 270.4 468.7L270.4 468.7Q268.3 466.8 267.2 464.1L249.5 422.3Q247.8 418.3 244.6 415.5L244.6 415.5Q241.3 412.6 245.1 410.5L390.5 331.6Q393 330.3 390.9 328.4L390.9 328.4Q388.7 326.4 387.6 323.8L369.9 282Q368.3 278 365 275.1L365 275.1Q361.8 272.3 358 274.3L256.8 329.3Q254.2 330.7 252.1 328.7L252.1 328.7Q249.9 326.8 248.8 324.2L231.1 282.4Q229.4 278.4 226.2 275.5L226.2 275.5Q223 272.7 226.8 270.6L305.9 227.6Q308.5 226.3 306.3 224.3L306.3 224.3Q304.2 222.4 303.1 219.8L285.4 178Q283.7 174 280.5 171.1L280.5 171.1Q277.2 168.3 273.4 170.3L238.4 189.3Q235.9 190.7 233.7 188.8L233.7 188.8Q231.6 186.9 230.4 184.2L212 140.7Q211.1 138.5 209.3 136.8L207.4 135.2"/>
+          <path class="climb" d="M280.7 539.6L466.3 438.8Q468.2 437.8 466.6 436.4L466.6 436.4Q465 434.9 464.2 432.9L446.2 390.5Q444.5 386.5 441.3 383.6L441.3 383.6Q438.1 380.8 434.3 382.8L275.1 469.2Q272.6 470.6 270.4 468.7L270.4 468.7Q268.3 466.8 267.2 464.1L249.5 422.3Q247.8 418.3 244.6 415.5L244.6 415.5Q241.3 412.6 245.1 410.5L390.5 331.6Q393 330.3 390.9 328.4L390.9 328.4Q388.7 326.4 387.6 323.8L369.9 282Q368.3 278 365 275.1L365 275.1Q361.8 272.3 358 274.3L256.8 329.3Q254.2 330.7 252.1 328.7L252.1 328.7Q249.9 326.8 248.8 324.2L231.1 282.4Q229.4 278.4 226.2 275.5L226.2 275.5Q223 272.7 226.8 270.6L305.9 227.6Q308.5 226.3 306.3 224.3L306.3 224.3Q304.2 222.4 303.1 219.8L285.4 178Q283.7 174 280.5 171.1L280.5 171.1Q277.2 168.3 273.4 170.3L238.4 189.3Q235.9 190.7 233.7 188.8L233.7 188.8Q231.6 186.9 230.4 184.2L212 140.7Q211.1 138.5 209.3 136.8L207.4 135.2"/>
+          <circle class="start" cx="280.7" cy="539.6" r="5"/>
+          <g class="gate" data-at="0.631"><path class="ai" d="M378.2 272.6L373.4 268.4L373.4 251.8L378.2 256Z"/><path class="af" d="M351 287.4L385.5 268.7L385.5 230.9L351 249.6ZM378.2 272.6L378.2 256L377.8 253.9L376.9 252.2L375.3 251.2L373.2 250.9L370.8 251.3L368.3 252.3L365.7 254L363.3 256.2L361.2 258.8L359.7 261.5L358.7 264.3L358.3 266.8L358.3 283.4Z"/><path class="al" d="M351 287.4L346.3 283.2L346.3 245.4L351 249.6Z"/><path class="at" d="M351 249.6L385.5 230.9L380.8 226.7L346.3 245.4Z"/></g>
+          <g class="exit"><path class="ai" d="M213.5 126.4L208.7 122.2L208.7 105.5L213.5 109.8Z"/><path class="af" d="M186.3 141.1L220.8 122.4L220.8 84.6L186.3 103.4ZM213.5 126.4L213.5 109.8L213.1 107.6L212.1 106L210.6 104.9L208.5 104.6L206.1 105L203.5 106.1L201 107.8L198.6 110L196.5 112.5L194.9 115.3L194 118L193.6 120.5L193.6 137.2Z"/><path class="al" d="M186.3 141.1L181.6 136.9L181.6 99.1L186.3 103.4Z"/><path class="at" d="M186.3 103.4L220.8 84.6L216 80.4L181.6 99.1Z"/></g>
+          <g class="ball"><ellipse fill="url(#climb-contact)" cx="3" rx="15" ry="8"/><circle cy="-8" r="9" fill="url(#climb-glaze)"/><ellipse cx="-3.5" cy="-13" rx="2.3" ry="1.4" fill="white" opacity=".6" transform="rotate(-30 -3.5 -13)"/></g>
+          <g class="callout checked"><path d="M368.3 240.3V214.3L398.3 184.3H418.3"/><circle cx="368.3" cy="240.3" r="4.5"/><text x="426.3" y="190.3">Every step checked</text></g>
+          <g class="callout earned"><path d="M203.5 94V64L233.5 34"/><circle cx="203.5" cy="94" r="4.5"/><text x="233.5" y="24" text-anchor="middle">Full credit, earned</text></g>
+        </svg>
+        <!-- mountain:end -->
+      </figure>
       <svg class="route" aria-hidden="true" focusable="false"></svg>
     </div>
     <div class="panels">
       <a href="research.html">
         <img loading="lazy" src="assets/la-tour-cheat-1536.jpg" alt="">
-        <p class="meta"><span>Research note</span><span>Published</span></p>
-        <h3>The program that passed without reading a single date <b>→</b></h3>
+        <p class="meta"><span>Now</span><span>Published</span></p>
+        <h3>The program that never reads the date <b>→</b></h3>
       </a>
       <a href="method.html">
         <img loading="lazy" src="assets/caravaggio-cardsharps-1536.jpg" alt="">
-        <p class="meta"><span>Benchmark plan</span><span>Not run yet</span></p>
-        <h3>Which tools catch a shortcut? <b>→</b></h3>
-      </a>
-      <a href="verify.html">
-        <img loading="lazy" src="assets/la-tour-cheat-1536.jpg" alt="">
-        <p class="meta"><span>Interactive report</span><span>Live</span></p>
-        <h3>Can you tell if someone changed a score? <b>→</b></h3>
+        <p class="meta"><span>Now</span><span>Not run yet</span></p>
+        <h3>Which checkers catch a shortcut? <b>→</b></h3>
       </a>
       <div class="planned">
-        <p class="meta"><span>Planned study</span><span>Not run yet</span></p>
-        <h3>What does a model learn to exploit while it trains?</h3>
+        <p class="aim">We train a model on your tasks to find the ways it can cheat.</p>
+        <p class="meta"><span>Next</span><span>Planned</span></p>
+        <h3>Did the model learn the work or the loophole?</h3>
+      </div>
+      <div class="planned">
+        <p class="aim">App replicas and AI judges, then video, audio and robotics data.</p>
+        <p class="meta"><span>Later</span><span>Planned</span></p>
+        <h3>Proof for every kind of training data</h3>
       </div>
     </div>
   </section>
-  <section id="scorecard" class="wrap block">
-    <div class="split">
-      <div>
-        <h2>How we’ll measure accuracy</h2>
-        <p class="body">We’ll give four tools the same 20 tests. Ten contain a known shortcut. Ten are sound. We’ll count what each tool finds, what it flags by mistake and what it skips.</p>
-        <a href="method.html" class="link">Read the benchmark plan <span>→</span></a>
-      </div>
-      <div class="board">
-        <div class="file"><span>Benchmark</span><span>Awaiting first run</span></div>
-        <table>
-          <caption>Planned comparison on twenty held-out tasks</caption>
-          <thead><tr><th>Checker</th><th>Catch rate</th><th>False alarms</th><th>Unchecked</th></tr></thead>
-          <tbody>
-            <tr class="goal"><th scope="row">lurq target</th><td>≥ 7/10</td><td>≤ 1/10</td><td>0/20</td></tr>
-            <tr><th scope="row">lurq</th><td colspan="3">Not run</td></tr>
-            <tr><th scope="row">dasv</th><td colspan="3">Not run</td></tr>
-            <tr><th scope="row">Aethens</th><td colspan="3">Not run</td></tr>
-            <tr><th scope="row">rlenv-audit</th><td colspan="3">Not run</td></tr>
-          </tbody>
-        </table>
-        <p class="fine">Our target for lurq is to find at least 7 of the 10 shortcuts and raise at most 1 false alarm.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" class="wrap block split">
+  <section id="pricing" class="band">
+    <div class="wrap block split">
     <div>
       <h2>Start with one batch.</h2>
       <p class="body">Our pilot covers up to 25 tests in Harbor, a format for tasks that AI performs on a computer. Tell us how many you have and when you need them checked.</p>
@@ -322,6 +327,7 @@
       <div><dt>Pilot <span>From $2,500</span></dt><dd>You get an unsigned report and one retest after you make changes. We credit the pilot fee toward a full audit.</dd></div>
       <div><dt>Signed audits <a href="mailto:contact@lurq.run?subject=Signed%20audits%20and%20monthly%20checks">Request a quote</a></dt><dd>A digital signature lets buyers check if the report has changed. Choose a single audit or monthly checks.</dd></div>
     </dl>
+    </div>
   </section>
 
   <section id="audit" class="closing">
@@ -337,44 +343,89 @@
       </figure>
     </div>
   </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="wrap block split">
+      <div>
+        <h2 id="faq-title">Questions</h2>
+        <p class="body">Something we haven’t covered? Email <a href="mailto:contact@lurq.run">contact@lurq.run</a>.</p>
+      </div>
+      <div class="answers">
+        <details>
+          <summary>Do you see our tasks?</summary>
+          <p>Only if you choose to share them. lurq runs on your machines, and you decide what evidence leaves.</p>
+        </details>
+        <details>
+          <summary>Our tasks already have unit tests. Isn’t that enough?</summary>
+          <p>Unit tests check whether an answer is right. They don’t check whether the model changed how the tests run, saw the answer, or found a fake fix the tests can’t tell apart. Our work starts where your tests stop.</p>
+        </details>
+        <details>
+          <summary>Why not use a free checker?</summary>
+          <p>Do. We run free checkers inside our audit where their licenses allow. You pay us for independence, shortcuts proven by replay, a fix for each one and a report your buyer can check.</p>
+        </details>
+        <details>
+          <summary>Can your AI flag a shortcut that isn’t real?</summary>
+          <p>Our attacker is an AI, and AIs make mistakes, so it doesn’t decide. A shortcut counts only if it earns full credit again in a fresh copy of the task and leaves evidence. A person signs off on every HACKABLE finding.</p>
+        </details>
+        <details>
+          <summary>What happens when a check can’t run?</summary>
+          <p>The report says NOT CHECKED for that check. Never OK.</p>
+        </details>
+        <details>
+          <summary>What does “signed” mean?</summary>
+          <p>A signature proves who wrote the report and that nobody has changed it since. It doesn’t prove your tasks are good, so every report lists what we checked, what we didn’t and what the report can’t prove.</p>
+        </details>
+        <details>
+          <summary>Do you build or sell tasks?</summary>
+          <p>No. We never build, buy or resell tasks. A referee can’t also be a player.</p>
+        </details>
+        <details>
+          <summary>Which task formats do you support?</summary>
+          <p>Harbor first, then verifiers and OpenEnv when a customer delivers in them.</p>
+        </details>
+        <details>
+          <summary>Can you guarantee a task can’t be cheated?</summary>
+          <p>No one can. We state the scope of every check and sell no guarantees.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="end">
   <div class="wrap">
     <div class="directory">
-      <div>
-        <a class="brand" href="index.html" aria-label="lurq home">
-    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
-    <span>lurq</span>
-  </a>
-        <p>Independent audits for the teams that make and buy AI training tests.</p>
-        <a href="mailto:contact@lurq.run">contact@lurq.run</a>
+      <div class="sign">
+        <a class="brand" href="index.html" aria-label="lurq home"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg><span>lurq</span></a>
+        <p>Independent audits for the tasks that train AI.</p>
+        <a class="btn" href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
       </div>
       <nav aria-label="Product">
         <h2>Product</h2>
         <a href="#how">How it works</a>
-        <a href="#replay">Try the demo</a>
+        <a href="#replay">Results</a>
         <a href="#pricing">Pricing</a>
-        <a href="mailto:contact@lurq.run?subject=Pilot%20for%20up%20to%2025%20tasks&amp;body=Company%3A%20%0D%0ATask%20format%3A%20%0D%0ATask%20count%3A%20%0D%0ADelivery%20date%3A%20%0D%0AWhere%20the%20audit%20can%20run%3A%20">Request a pilot</a>
+        <a href="#faq">Questions</a>
       </nav>
-      <nav aria-label="Resources">
-        <h2>Resources</h2>
-        <a href="research.html">Research</a>
+      <nav aria-label="Research">
+        <h2>Research</h2>
+        <a href="research.html">Research note</a>
         <a href="method.html">Benchmark plan</a>
-        <a href="#scorecard">Scorecard</a>
         <a href="verify.html">Verify a sample</a>
       </nav>
-      <nav aria-label="Legal">
-        <h2>Legal</h2>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <a href="mailto:contact@lurq.run">contact@lurq.run</a>
         <a href="terms.html">Terms and conditions</a>
         <a href="privacy.html">Privacy policy</a>
       </nav>
     </div>
-    <div class="colophon"><span>© 2026 lurq</span><a href="#top">Back to top ↑</a></div>
-    <svg class="etch" viewBox="0 0 1200 340" aria-hidden="true">
-      <defs><text id="letters" x="600" y="260" text-anchor="middle">lurq</text></defs>
-      <use href="#letters" x="12" y="8"/><use href="#letters" x="9" y="6"/><use href="#letters" x="6" y="4"/><use href="#letters" x="3" y="2"/><use href="#letters"/>
-    </svg>
+    <div class="colophon">
+      <span>© 2026 lurq. Based in Boston.</span>
+      <span>Paintings by Georges de La Tour and Caravaggio, in the public domain.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </div>
+  <div class="wrap signature" aria-hidden="true"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg><span>lurq</span></div>
 </footer>
 </body>
 </html>
