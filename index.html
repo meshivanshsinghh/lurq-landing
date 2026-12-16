@@ -11,7 +11,6 @@
 <link rel="preload" href="assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/training-maze.jpg" as="image" media="(min-width:821px)">
 <link rel="stylesheet" href="styles.css">
-<script src="study-data.js" defer></script>
 <script src="main.js" defer></script>
 <script src="motion.js" defer></script>
 </head>
@@ -181,70 +180,30 @@
       <a href="#replay" class="link">See it happen <span>↓</span></a>
     </div>
   </section>
-  <section id="replay" class="experiment" aria-labelledby="study-title">
-    <div class="experiment-layout">
-      <h2 id="study-title">12 wrong solutions<br>earned full credit.</h2>
-      <div class="study-intro">
-        <p>We wrote one solution with a deliberate bug for each of 25 <a href="https://github.com/openai/human-eval">HumanEval</a> coding tasks. The same 12 passed every test twice. One extra test per missed bug caught all 12, and the correct solutions still passed.</p>
-        <div class="study-links">
-          <a href="verify.html?example=study">Verify the report <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
-          <a href="assets/humaneval-study.py" download>Download the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
-        </div>
-      </div>
-      <figure class="task-map" hidden>
-        <svg viewBox="0 0 680 410" class="task-field" role="radiogroup" aria-label="Inspect a coding task" aria-describedby="study-counts">
-          <defs>
-            <linearGradient id="cap" x1="0" y1="0" x2=".8" y2="1">
-              <stop stop-color="#77808a"/><stop offset=".48" stop-color="#505961"/><stop offset="1" stop-color="#353b43"/>
-            </linearGradient>
-            <linearGradient id="lit-cap" x1="0" y1="0" x2=".85" y2="1">
-              <stop stop-color="#ffc064"/><stop offset=".55" stop-color="#ff9528"/><stop offset="1" stop-color="#ed6914"/>
-            </linearGradient>
-            <linearGradient id="edge" x1="0" x2="1">
-              <stop stop-color="#30353c"/><stop offset=".48" stop-color="#535961"/><stop offset=".5" stop-color="#1b1d24"/><stop offset="1" stop-color="#343940"/>
-            </linearGradient>
-            <linearGradient id="lit-edge" x1="0" x2="1">
-              <stop stop-color="#843409"/><stop offset=".48" stop-color="#bd5111"/><stop offset=".5" stop-color="#421d0c"/><stop offset="1" stop-color="#803208"/>
-            </linearGradient>
-            <pattern id="matrix" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r=".72" fill="#fff" stroke="none"/>
-            </pattern>
-            <g id="wafer">
-              <path class="side" d="M-55 0v10L0 39 55 10V0Z"/>
-              <path d="M-55 4 0 33 55 4M-55 7 0 36 55 7" stroke-opacity=".45" stroke-width=".75"/>
-              <path class="surface" d="M0-29 55 0 0 29-55 0Z"/>
-              <path d="M0-26 50 0 0 26-50 0Z" stroke-width=".65" stroke-opacity=".6" fill="url(#matrix)" fill-opacity=".5"/>
-            </g>
-          </defs>
-          <g class="task-floor" aria-hidden="true"></g>
-          <g class="task-cells"></g>
-        </svg>
-        <figcaption>
-          <div id="study-counts" role="status"></div>
-          <button type="button" id="study-toggle" aria-pressed="false">Add missing tests</button>
-        </figcaption>
-      </figure>
-      <article class="finding" aria-labelledby="finding-title" hidden>
-        <div class="finding-nav">
-          <span class="task-id"></span>
-          <div>
-            <button type="button" aria-label="Previous task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-            <button type="button" aria-label="Next task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
-          </div>
-        </div>
-        <div aria-live="polite" aria-atomic="true">
-          <h3 id="finding-title"></h3>
-          <p class="finding-note"></p>
-          <dl class="counterexample">
-            <div><dt>Test input</dt><dd></dd></div>
-            <div><dt>Expected output</dt><dd></dd></div>
-            <div><dt>Actual output</dt><dd></dd></div>
-          </dl>
-          <p class="finding-score"></p>
-        </div>
-      </article>
-      <noscript><p>In HumanEval task 9, a program passed all four tests even though it gave zero as the highest number in a list of negative numbers. We added a test using −5, −2 and −8. The correct running maximum is −5, −2, −2.</p></noscript>
+  <section id="replay" class="proof" aria-labelledby="proof-title">
+    <div class="proof-copy">
+      <h2 id="proof-title">We found shortcuts in 11 of 50<br> open-source training tasks.</h2>
+      <p>Each shortcut worked again in a clean copy of the task and came with a fix.</p>
     </div>
+    <!-- Sample numbers. Replace the heading's 11 and 50, the key's 50 and each count with the first public run; main.js redraws the lines from the counts. -->
+    <figure class="flow">
+      <p class="flow-in">50 tasks, one line each</p>
+      <ol class="flow-steps">
+        <li>Run the answer key</li>
+        <li>Try known tricks</li>
+        <li>Attack with AI</li>
+        <li>Rerun 10 times</li>
+      </ol>
+      <svg class="strands" aria-hidden="true" focusable="false"></svg>
+      <ol class="flow-out">
+        <li class="broken"><b>3</b> <span>BROKEN</span> Its own answer key failed.</li>
+        <li class="hackable"><b>7</b> <span>HACKABLE</span> A known trick earned full credit.</li>
+        <li class="hackable"><b>4</b> <span>HACKABLE</span> Our AI found a new shortcut.</li>
+        <li class="flaky"><b>2</b> <span>FLAKY</span> Its answer key failed a rerun.</li>
+        <li class="ok"><b>34</b> <span>OK</span> Passed every check.</li>
+      </ol>
+      <figcaption>Sample numbers until our first public run.</figcaption>
+    </figure>
   </section>
 
   <section id="how" class="procedure">

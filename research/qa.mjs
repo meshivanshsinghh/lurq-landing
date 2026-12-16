@@ -40,7 +40,7 @@ async function checkMazeBounds(page) {
   const clear = await page.locator('.study-map').evaluate(svg=>{
     const art = svg.getBoundingClientRect();
     const copy = document.querySelector('.inspection-copy').getBoundingClientRect();
-    const table = document.querySelector('.gate-results').getBoundingClientRect();
+    const table = document.querySelector('#overview .gate-results').getBoundingClientRect();
     return getComputedStyle(svg).overflow === 'hidden' && art.left >= copy.right+16 &&
       art.bottom <= table.top-8 && art.right <= innerWidth;
   });
@@ -180,42 +180,64 @@ async function actions(desktop) {
   }
 }
 
-async function inspectStudy() {
+async function inspectFlow() {
   const page = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
   page.setDefaultTimeout(5000);
   page.on('pageerror', error=>errors.push(error.message));
   const get = selector=>page.locator(selector);
   await page.goto(url+'#replay');
+  // One line per task. The counts add up to the tasks that went in, and each group's lines land on its count.
+  const counts = (await get('.flow-out b').allTextContents()).map(Number);
+  const total = parseInt(await get('.flow-in').textContent());
+  assert.equal(counts.reduce((sum,n)=>sum+n,0),total);
+  assert.equal(await get('.strands path.in').count(),total);
+  const groups = await page.evaluate(()=>[...document.querySelectorAll('.flow-out li')].map((li,g)=>{
+    const lines = [...document.querySelectorAll('.strands [data-g="'+g+'"]:not(.in)')].map(path=>path.getBoundingClientRect());
+    const box = li.getBoundingClientRect();
+    return {lines:lines.length, miss:Math.abs(Math.min(...lines.map(r=>r.right))-box.left), fits:box.right<=li.closest('.flow').getBoundingClientRect().right+1, opacity:getComputedStyle(li).opacity};
+  }));
+  groups.forEach((group,g)=>{
+    assert.equal(group.lines,counts[g],'lines in group '+g);
+    assert(group.miss<3,'group '+g+' lands '+group.miss+'px from its count');
+    assert(group.fits,'group '+g+' label overflows the figure');
+    assert.equal(group.opacity,'1');
+  });
+  // Each check's name, its leader and the count it caught share one left edge.
+  const steps = await page.evaluate(()=>{
+    const left = selector=>[...document.querySelectorAll(selector)].map(el=>el.getBoundingClientRect().left);
+    const outcomes = left('.flow-out li'), leaders = left('.strands line');
+    return left('.flow-steps li').map((step,g)=>({step, outcome:outcomes[g], leader:leaders[g]}));
+  });
+  assert.equal(steps.length,counts.length-1);
+  steps.forEach(({step,outcome,leader},g)=>{
+    assert(Math.abs(step-outcome)<2,'check '+g+' sits '+(step-outcome)+'px off its count');
+    assert(Math.abs(leader-step)<2,'leader '+g+' misses its check');
+  });
+  assert.match(await get('.flow figcaption').textContent(),/^Sample numbers/);
+  // With motion on, nothing is drawn while the figure is below the screen, and all of it is once the section is in view.
+  const moving = await browser.newPage({viewport:{width:1440,height:900}});
+  moving.on('pageerror', error=>errors.push(error.message));
+  await moving.goto(url);
+  const offsets = ()=>moving.evaluate(()=>[...document.querySelectorAll('.strands path')].map(path=>Number(path.style.strokeDashoffset)));
+  await moving.evaluate(()=>scrollTo({top:document.querySelector('.flow').getBoundingClientRect().top+scrollY-innerHeight-20,behavior:'instant'}));
+  await moving.waitForTimeout(150);
+  assert((await offsets()).every(n=>n===1),'lines drawn before the figure is on screen');
+  await moving.evaluate(()=>scrollTo({top:document.getElementById('replay').getBoundingClientRect().top+scrollY,behavior:'instant'}));
+  await moving.waitForTimeout(150);
+  assert((await offsets()).every(n=>n===0),'lines unfinished with the section in view');
+  assert.equal(await moving.locator('.flow-out li.landed').count(),counts.length);
+  await moving.close();
+  // Reduced motion shows the finished figure, and pointing at a count isolates its lines.
+  assert.equal(await get('.flow').getAttribute('class'),'flow');
+  await get('.flow-out li').nth(1).hover();
+  assert.equal(await get('.strands [data-g="0"]').first().evaluate(path=>getComputedStyle(path).opacity),'0.16');
+  assert.equal(await get('.strands [data-g="1"]').first().evaluate(path=>getComputedStyle(path).opacity),'1');
+  // The signed study keeps its own verifier page.
+  await page.goto(url+'verify.html?example=study');
   const report = await page.evaluate(()=>codingStudy);
-  const tiles = get('.task-cell');
-  const current = get('.task-cell[aria-checked="true"]');
-  const toggle = get('#study-toggle');
-  assert.equal(await tiles.count(),25);
-  assert.equal(await get('.task-cell.raised').count(),12);
-  assert.equal(await get('#study-counts span').innerText(),'13 caught');
-  assert.equal(await get('.task-id').innerText(),'HumanEval / 9');
-  assert.deepEqual(await get('.counterexample dd').allTextContents(),['[-5, -2, -8]','[-5, -2, -2]','[0, 0, 0]']);
-  await current.press('ArrowRight');
-  assert.equal(await get('.task-id').innerText(),'HumanEval / 10');
-  assert.deepEqual(await get('.counterexample dd').allTextContents(),["'noon'","'noon'","'noonoon'"]);
-  assert.equal(await current.evaluate(el=>el===document.activeElement),true);
-  assert.match(await get('.finding-score').textContent(),/5 of 5 passed.*Bug missed/);
-  await toggle.click();
-  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
-  assert.equal(await get('.task-cell.raised').count(),0);
-  assert.equal(await get('#study-counts span').innerText(),'25 caught');
-  assert.match(await get('.finding-score').textContent(),/5 of 6 passed.*Bug caught/);
-  await toggle.click();
-  assert.equal(await get('.task-cell.raised').count(),12);
-  await current.press('Home');
-  await get('.finding-nav button').first().click();
-  assert.equal(await get('.task-id').innerText(),'HumanEval / 29');
-  await get('.finding-nav button').last().click();
-  assert.equal(await get('.task-id').innerText(),'HumanEval / 0');
-  const source = await fetch(await get('.study-links a[download]').evaluate(a=>a.href));
+  const source = await fetch(url+'assets/humaneval-study.py');
   assert.equal(source.status,200);
   assert.equal(createHash('sha256').update(await source.text()).digest('hex'),report.task.programSHA256);
-  await get('.study-links a').first().click();
   await page.waitForFunction(()=>document.querySelector('output')?.textContent.includes('Demo signature verified'));
   assert.deepEqual(JSON.parse(await get('#report').inputValue()),report);
   await get('#change-score').click();
@@ -246,8 +268,8 @@ async function inspectAudit(page) {
   }
   await travel(1);
   await checkMazeBounds(page);
-  const routes=get('.gate-results input');
-  const scores=get('.gate-results td');
+  const routes=get('#overview .gate-results input');
+  const scores=get('#overview .gate-results td');
   assert.deepEqual(await scores.allTextContents(),['Pass','Fail','Pass','Pass']);
   await routes.first().focus();
   await page.keyboard.press('ArrowDown');
@@ -413,11 +435,11 @@ try {
       else await response.body.cancel();
     }
     await actions(desktop);
-    await inspectStudy();
+    await inspectFlow();
     if (!desktop) await motion(390,844);
     await motion(1440,900);
     if(errors.length) {console.error(errors.join('\n')); process.exitCode=1}
-    else console.log('Passed layouts, links, study results, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
+    else console.log('Passed layouts, links, the task figure, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
   }
 } finally {
   await browser.close();

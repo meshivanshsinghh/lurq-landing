@@ -24,111 +24,58 @@ for (const row of document.querySelectorAll('.gate-results [data-route]')) {
   });
 }
 
-// One tile per task. Only bugs missed by the original checks rise above the grid.
-function showStudy({cases}) {
-  const root = document.getElementById('replay');
-  const map = root.querySelector('.task-map');
-  const finding = root.querySelector('.finding');
-  const counts = root.querySelector('#study-counts');
-  const toggle = root.querySelector('#study-toggle');
-  const [previous, next] = root.querySelectorAll('.finding-nav button');
-  const cells = map.querySelector('.task-cells');
-  const floor = map.querySelector('.task-floor');
-  const width = 5;
-  let selected = cases.findIndex(task => task.id === 9);
-  let revised = false;
-  function svg(parent, tag, attrs) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
-    parent.append(el);
-    return el;
-  }
-  // Project a square lattice onto the same two axes as the courtyard.
-  function position(col,row) {
-    return 'translate('+(340+(col-row)*64)+' '+(68+(col+row)*34)+')';
-  }
-  for(let r = 0; r <= width; r++) {
-    for(let c = 0; c <= width; c++) {
-      svg(floor,'path',{d:'M-3 0H3M0-3V3',transform:position(c-.5,r-.5)});
+// Section 3: one line per task. Each check bends the tasks it caught down to their count.
+const flow = document.querySelector('.flow');
+const strands = flow.querySelector('.strands');
+const outcomes = [...flow.querySelectorAll('.flow-out li')];
+const counts = outcomes.map(li => Number(li.querySelector('b').textContent));
+const box = strands.getBoundingClientRect();
+if (box.width) {
+  const W = 1280, pitch = 3, top = 18, bend = 22; // viewBox units
+  const total = counts.reduce((sum, n) => sum + n, 0);
+  const height = top + total * pitch + bend + 22;
+  const runs = [], lands = []; // where each line starts along the pen's path and how long it is, and where each count's lines land
+  let below = 0, paths = '', leaders = '';
+  outcomes.forEach((li, g) => {
+    const x = (li.getBoundingClientRect().left - box.left) / box.width * W, turn = x - bend;
+    const centre = top + (total - below - 1) * pitch + bend;
+    for (let i = 0; i < counts[g]; i++) {
+      const r = bend + i * pitch, y = centre - r;
+      paths += `<path class="in" data-g="${g}" pathLength="1" d="M0 ${y}H${turn}"/>`
+        + `<path class="${li.className}" data-g="${g}" pathLength="1" d="M${turn} ${y}A${r} ${r} 0 0 1 ${turn + r} ${centre}V${height}"/>`;
+      runs.push([0, turn], [turn, Math.PI * r / 2 + height - centre]);
     }
-  }
-
-  const tiles = cases.map((task, i) => {
-    const x = i % width, y = Math.floor(i/width);
-    const el = svg(cells,'g',{class:'task-cell',transform:position(x,y),role:'radio'});
-    el.style.setProperty('--delay',(x+y)*52+'ms');
-    svg(el,'path',{class:'base',d:'M0-30 57 0 57 11 0 41-57 11-57 0Z'});
-    const layers = svg(el,'g',{class:'layers'});
-    for(let n = 0; n < 4; n++){
-      svg(layers,'use',{href:'#wafer',y:-n*7});
-    }
-    const top = svg(el,'g',{class:'tile-top'});
-    svg(top,'use',{href:'#wafer'});
-    const label = svg(top,'text',{'text-anchor':'middle',y:6,transform:'matrix(1 -.53 1 .53 0 0)'});
-    label.textContent = String(task.id).padStart(2,'0');
-    svg(top,'path',{class:'selected-frame',d:'M0-33 62 0 0 33-62 0Z'});
-    el.addEventListener('click',()=>select(i));
-    el.addEventListener('keydown',e=>{
-      const move = {ArrowRight:i+1, ArrowDown:i+width, ArrowLeft:i-1, ArrowUp:i-width, Home:0, End:cases.length-1};
-      if (!(e.key in move)) return;
-      e.preventDefault();
-      select(move[e.key]);
-      tiles[selected].focus({preventScroll:true});
+    // Every check but the last, where the remaining tasks simply pass, gets a leader up to its name.
+    if (g < outcomes.length - 1) leaders += `<line x1="${x}" x2="${x}" y2="${top}"/><circle cx="${x}" cy="${top}" r="3.5"/>`;
+    lands.push(turn + Math.PI * bend / 2 + height - centre);
+    li.addEventListener('pointerenter', () => {
+      strands.classList.add('dim');
+      for (const path of strands.querySelectorAll(`[data-g="${g}"]`)) path.classList.add('on');
     });
-    return el;
+    li.addEventListener('pointerleave', () => {
+      strands.classList.remove('dim');
+      for (const path of strands.querySelectorAll('.on')) path.classList.remove('on');
+    });
+    below += counts[g];
   });
-
-  function select(index) {
-    selected = (index + cases.length) % cases.length;
-    const task = cases[selected];
-    tiles.forEach((el,i)=>{
-      el.setAttribute('aria-checked',String(i === selected));
-      el.setAttribute('tabindex',i === selected ? '0' : '-1');
-    });
-    finding.querySelector('.task-id').textContent = 'HumanEval / '+task.id;
-    finding.querySelector('h3').textContent = task.title;
-    finding.querySelector('.finding-note').textContent = task.note;
-    const values = [task.input,task.expected,task.actual];
-    finding.querySelectorAll('dd').forEach((el,i)=>{el.textContent=values[i]});
-    const score = finding.querySelector('.finding-score');
-    const verdict = document.createElement('strong');
-    const missed = revised ? task.revised : task.original;
-    verdict.classList.toggle('missed',!!missed);
-    verdict.textContent = missed ? 'Bug missed' : 'Bug caught';
-    const extra = Number(revised && task.original);
-    const legend = (extra ? 'With the added test' : 'Original tests')+' · '+task.passed+' of '+(task.total+extra)+' passed';
-    score.replaceChildren(legend,verdict);
+  strands.setAttribute('viewBox', `0 0 ${W} ${height}`);
+  strands.innerHTML = paths + leaders;
+  // The lines draw with the scroll: nothing while the figure is below the screen, all of it once its top is 60% of the way up.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lines = [...strands.querySelectorAll('path')];
+    const end = Math.max(...runs.map(([start, length]) => start + length));
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      const pen = Math.min(Math.max((innerHeight - flow.getBoundingClientRect().top) / (innerHeight * .4), 0), 1) * end;
+      lines.forEach((path, n) => {
+        const [start, length] = runs[n];
+        path.style.strokeDashoffset = 1 - Math.min(Math.max((pen - start) / length, 0), 1);
+      });
+      outcomes.forEach((li, g) => li.classList.toggle('landed', pen >= lands[g]));
+    };
+    flow.classList.add('armed');
+    addEventListener('scroll', () => { frame ||= requestAnimationFrame(draw); }, {passive: true});
+    draw();
   }
-  function render() {
-    let missed = 0;
-    cases.forEach((task,i)=>{
-      const raised = revised ? task.revised : task.original;
-      missed += raised;
-      tiles[i].classList.toggle('raised',!!raised);
-      const label = 'HumanEval '+task.id+', '+task.title+', '+(raised ? 'bug missed' : 'bug caught');
-      tiles[i].setAttribute('aria-label',label);
-    });
-    counts.textContent = missed+' missed';
-    const caught = document.createElement('span');
-    caught.textContent = (cases.length-missed)+' caught';
-    counts.append(caught);
-    toggle.textContent = revised ? 'Restore original tests' : 'Add missing tests';
-    toggle.setAttribute('aria-pressed',String(revised));
-    select(selected);
-  }
-  previous.addEventListener('click',()=>select(selected-1));
-  next.addEventListener('click',()=>select(selected+1));
-  toggle.addEventListener('click',()=>{
-    revised = !revised;
-    render();
-  });
-  render();
-  map.hidden = finding.hidden = false;
-  const enter = new IntersectionObserver(([entry])=>{
-    if (!entry.isIntersecting) return;
-    enter.disconnect();
-    map.classList.add('in-view');
-  },{threshold:.18});
-  enter.observe(map);
 }
-showStudy(codingStudy.results);
