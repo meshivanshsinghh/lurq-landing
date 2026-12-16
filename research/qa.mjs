@@ -300,23 +300,29 @@ async function motion(width, height) {
     const logosX = ()=>get('.logo-set').first().evaluate(el=>el.getBoundingClientRect().left);
     assert.equal(await get('.logo-set:not([aria-hidden]) img').count(),6);
     assert.equal(await get('.logo-set[aria-hidden=true]').count(),1);
-    const begin = await position(), before = await logosX();
+    const before = await logosX();
     await page.waitForTimeout(250);
-    assert.notEqual(await position(),begin);
     assert.notEqual(await logosX(),before);
     await get('.logo-strip').hover();
     await page.waitForTimeout(100);
-    const paused = await position(), stopped = await logosX();
+    const stopped = await logosX();
     await page.waitForTimeout(180);
-    assert.notEqual(await position(),paused,'hover should only pause the logos');
-    assert.equal(await logosX(),stopped);
+    assert.equal(await logosX(),stopped,'hover should pause the logos');
     await page.mouse.move(20,20);
     await page.waitForTimeout(250);
-    assert.notEqual(await position(),paused);
     assert.notEqual(await logosX(),stopped);
-    await page.waitForFunction(()=>document.querySelector('.callout.passed').style.opacity==='1',null,{timeout:6500});
+    // The ball wakes and rolls a little way, then waits for the reader to scroll.
+    await page.waitForFunction(()=>document.querySelector('#runner').style.opacity==='1',null,{timeout:4000});
+    assert.notEqual(await position(),'translate(188.5 568.3)');
+    assert.equal(await get('.callout.passed').evaluate(el=>el.style.opacity),'0');
+    // Scrolling carries it past the skipped gate to full credit, and back again.
+    const top = await get('#overview').evaluate(el=>el.getBoundingClientRect().top + scrollY);
+    await page.evaluate(y=>window.scrollTo(0,y),top*.42);
+    await page.waitForFunction(()=>document.querySelector('.callout.passed').style.opacity==='1',null,{timeout:4000});
     assert.equal(await get('.callout.skipped').evaluate(el=>el.style.opacity),'1');
     assert.equal(await get('#maze-track').evaluate(el=>parseFloat(el.style.strokeDashoffset)),0);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.waitForFunction(()=>document.querySelector('.callout.skipped').style.opacity==='0',null,{timeout:4000});
     await inspectAudit(page);
     await page.emulateMedia({reducedMotion:'reduce'});
     await get('.mast .tour-link').click();

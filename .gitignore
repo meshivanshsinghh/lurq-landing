@@ -8,3 +8,6 @@ research/sites/
 
 # Private design references
 /inspiration/
+
+# Project-local agent skills (third-party, not part of the site)
+/.claude/

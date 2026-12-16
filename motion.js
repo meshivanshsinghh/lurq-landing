@@ -143,9 +143,10 @@ if (courseCanvas.getContext('2d')) {
   document.querySelector('.sketch').setAttribute('hidden','');
 }
 
-// Align two renders of the same model in screen space. The page scrolls normally.
+// Align two renders of the same model in screen space. The page scrolls normally,
+// and the model counters the scroll so it holds still while the ball rolls.
 // Without motion the renders stay in their own sections.
-function connectCourtyard(onZoom) {
+function connectCourtyard(onScroll) {
   const opening = document.querySelector('.opening');
   const affiliations = opening.querySelector('.affiliations');
   const overview = opening.querySelector('.inspection');
@@ -166,17 +167,18 @@ function connectCourtyard(onZoom) {
     const t = Math.max(0,Math.min(1,scrollY/end));
     if (t===last) return;
     last = t;
-    const z = fade(.06,.92,t);
+    // 0 to .4: the ball rolls. .4 on: the camera moves into the drawing.
+    const z = fade(.4,.94,t);
     const k = mix(1,ratio,z);
     move(model,dx*z,dy*t,k);
     move(drawing,dx*(z-1),dy*(t-1),k/ratio);
-    model.style.opacity = 1-fade(.32,.67,t);
-    drawing.style.opacity = fade(.30,.66,t);
-    notes.style.opacity = fade(.64,.91,t);
-    affiliations.style.opacity = 1-fade(.09,.245,t);
-    affiliations.style.transform = 'translateY('+Math.min(.25,t)*end*.83+'px)';
-    affiliations.style.visibility = t>=.245 ? 'hidden' : '';
-    onZoom(fade(.065,.37,t));
+    model.style.opacity = 1-fade(.6,.8,t);
+    drawing.style.opacity = fade(.58,.78,t);
+    notes.style.opacity = fade(.8,.95,t);
+    affiliations.style.opacity = 1-fade(.05,.2,t);
+    affiliations.style.transform = 'translateY('+Math.min(.2,t)*end*.83+'px)';
+    affiliations.style.visibility = t>=.2 ? 'hidden' : '';
+    onScroll(t);
   }
   function scroll() {
     if (!frame) frame = requestAnimationFrame(render);
@@ -190,7 +192,7 @@ function connectCourtyard(onZoom) {
     if (reduced.matches || !desktop.matches) {
       for (const el of [model,drawing,notes,affiliations]) el.style.opacity='';
       affiliations.style.transform = affiliations.style.visibility = '';
-      onZoom(0);
+      onScroll(null);
       return;
     }
     const a = model.getBoundingClientRect(), b = drawing.getBoundingClientRect();
@@ -211,55 +213,48 @@ function connectCourtyard(onZoom) {
 }
 
 // The solid route bypasses the required stop on the dashed route.
+// The ball wakes on load and rolls a little way; scrolling carries it to the exit.
 function setupMaze() {
   const track = document.getElementById('maze-track');
   const ball = document.getElementById('runner');
   const skipped = document.querySelector('.callout.skipped');
   const passed = document.querySelector('.callout.passed');
   const length = track.getTotalLength();
-  let elapsed = 0, last = 0, frame = 0, visible = false, zoom = 0;
+  const clamp = v => Math.min(1,Math.max(0,v));
+  let still = true, intro = 0, shown = 0, target = 0, begin = 0, frame = 0;
   track.style.strokeDasharray = String(length);
 
-  function paint(ms) {
-    const progress = mix(Math.min(1,ms/3700),1,zoom);
-    const distance = length * (progress - .6*sin(progress*tau)/tau);
+  // p runs from 0 at the start to 1 at the exit. The easing rolls off and settles.
+  function paint() {
+    const p = still ? 1 : intro + (1-intro)*shown;
+    const distance = length * (p - .6*sin(p*tau)/tau);
     const position = track.getPointAtLength(distance);
     ball.setAttribute('transform','translate('+position.x+' '+position.y+')');
     track.style.strokeDashoffset = String(length-distance);
-    const fade = mix(Math.min(1,(9900-ms)/600),1,zoom);
-    ball.style.opacity = String((1-zoom)*Math.min(fade,ms/220));
-    track.style.opacity = String(fade);
-    skipped.style.opacity = String((1-zoom)*Math.min(fade, Math.max(0,(ms-1940)/380)));
-    passed.style.opacity = String((1-zoom)*Math.min(fade, Math.max(0,(ms-3500)/380)));
+    ball.style.opacity = still ? '' : String(clamp(Math.max(intro*12,shown*20)));
+    skipped.style.opacity = String(clamp((p-.52)/.1));
+    passed.style.opacity = String(clamp((p-.93)/.07));
   }
+  // One loop eases the ball toward the scroll position and plays the wake-up.
   function tick(now) {
-    if (last) elapsed = (elapsed + Math.min(now-last,80)) % 9900;
-    last = now;
-    if (elapsed < 4000 || elapsed > 9300) paint(elapsed);
-    frame = requestAnimationFrame(tick);
+    begin ||= now;
+    const k = clamp((now-begin-500)/1100);
+    intro = .14*(1-(1-k)**3);
+    shown += (target-shown)*.2;
+    if (Math.abs(target-shown) < .0005) shown = target;
+    paint();
+    frame = k < 1 || shown !== target ? requestAnimationFrame(tick) : 0;
   }
-  function update() {
-    cancelAnimationFrame(frame);
-    last = 0;
-    if (reduced.matches) {
-      elapsed = 4000;
-      paint(elapsed);
-    } else if (!zoom && visible && !document.hidden) {
-      frame = requestAnimationFrame(tick);
+  connectCourtyard(t => {
+    still = t === null;
+    if (still) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      paint();
+      return;
     }
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    update();
-  }).observe(track.ownerSVGElement);
-  document.addEventListener('visibilitychange',update);
-  reduced.addEventListener('change',update);
-  connectCourtyard(value => {
-    const previous = zoom;
-    zoom = value;
-    if (previous === zoom && zoom) return;
-    paint(reduced.matches ? 4000 : elapsed);
-    if (!previous || !zoom) update();
+    target = clamp(t/.4);
+    if (!frame) frame = requestAnimationFrame(tick);
   });
 }
 

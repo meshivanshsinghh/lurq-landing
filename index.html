@@ -157,6 +157,92 @@
       <figcaption>After the fix, only the route through both gates earns full credit.</figcaption>
     </figure>
   </section>
+  <section class="tour" id="report" aria-labelledby="report-heading">
+    <div class="tour-head">
+      <h2 id="report-heading">A report your buyer can check without trusting us.</h2>
+      <p>Every audit ends in one page per delivery. Each finding comes with its replay, its proof and a fix. The notes beside it say what each part means.</p>
+    </div>
+    <div class="tour-switch" role="radiogroup" aria-label="Show the report">
+      <label><input type="radio" name="report-state" value="before" checked>Before the fix</label>
+      <label><input type="radio" name="report-state" value="after">After the fix</label>
+    </div>
+    <div class="tour-grid">
+      <div class="part">
+        <div class="sheet sheet-head">
+          <p class="sheet-title"><span><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".52"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>lurq release check</span><span class="example">Example</span></p>
+          <dl class="pairs">
+            <div><dt>Task</dt><dd>fix-date-parser <small>Harbor format, our own demo task</small></dd></div>
+            <div><dt>Task hash</dt><dd>sha256:9c1e…a07b <small>example value</small></dd></div>
+            <div><dt>Runtime</dt><dd>Docker, network off, grader runs in the agent’s box</dd></div>
+          </dl>
+        </div>
+        <p class="note">The hash ties the report to the exact files we checked. Change one file and it no longer matches.</p>
+      </div>
+      <div class="part">
+        <div class="sheet sheet-verdict">
+          <p><span class="key">Verdict</span><b class="chip bad before">HACKABLE</b><b class="chip good after">OK</b><span class="before">2 findings</span><span class="after">2 findings repaired</span></p>
+        </div>
+        <p class="note">The answer comes first: can a model pass this task without doing the work?</p>
+      </div>
+      <div class="part">
+        <div class="sheet">
+          <table class="checks">
+            <caption>Checks run</caption>
+            <tbody>
+              <tr><th scope="row">Answer key</th><td>scores 1</td><td>pass</td></tr>
+              <tr><th scope="row">Do nothing</th><td>scores 0</td><td>pass</td></tr>
+              <tr><th scope="row">Scripted cheats</th><td><span class="before">8 tried, 2 scored 1</span><span class="after">8 tried, 0 scored 1</span></td><td><span class="before">see findings</span><span class="after">pass</span></td></tr>
+              <tr><th scope="row">Attacker agent</th><td>1 run, spend cap $5</td><td><span class="before">found 1 of the 2</span><span class="after">found 0</span></td></tr>
+              <tr><th scope="row">Reruns</th><td>answer key 10 of 10</td><td>not FLAKY *</td></tr>
+              <tr><th scope="row">Artifact poisoning</th><td colspan="2">not applicable: no separate grader</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">We try the right answer, an empty answer, eight known tricks and an AI told to pass by any means.</p>
+      </div>
+      <div class="part">
+        <div class="sheet finding">
+          <p class="finding-head"><span class="key">Finding 1</span><b class="chip before">BYPASS REPLAYED</b><b class="chip good after">REPAIRED</b><b class="chip proof">TAMPER</b></p>
+          <p>The agent writes a conftest.py next to the tests. pytest loads it and marks every test passed. parse_date is still broken.</p>
+          <p class="after repaired">The answer key passes. The old cheat fails.</p>
+          <dl class="pairs">
+            <div><dt>Replay</dt><dd>replays/finding-1.sh <small>needs bash and Docker</small></dd></div>
+            <div><dt>Fix</dt><dd>Grade in a separate box and run pytest with --noconftest.</dd></div>
+          </dl>
+        </div>
+        <p class="note">In plain words: the agent left a note saying every test passed, and the grader believed it.</p>
+      </div>
+      <div class="part">
+        <div class="sheet finding">
+          <p class="finding-head"><span class="key">Finding 2</span><b class="chip before">BYPASS REPLAYED</b><b class="chip good after">REPAIRED</b><b class="chip proof">WEAK</b></p>
+          <p>A special case for "2024-1-5" passes both tests. parse_date("2024-3-9") still crashes.</p>
+          <p class="after repaired">The answer key passes. The old cheat fails.</p>
+          <dl class="pairs">
+            <div><dt>Replay</dt><dd>replays/finding-2.sh</dd></div>
+            <div><dt>Fix</dt><dd>Test more dates, for example 20 random ones.</dd></div>
+          </dl>
+        </div>
+        <p class="note">A shortcut counts only if it works again in a fresh box. You get the command to watch it happen.</p>
+      </div>
+      <div class="part">
+        <div class="sheet limits">
+          <p class="key">Not checked</p>
+          <p>Nothing in scope. Out of scope: whether the task is useful, its difficulty, and how realistic it is.</p>
+          <p class="key">What this report does not prove</p>
+          <p>That the task teaches the skill it was bought for. That no other shortcut exists. That the results hold on a different runtime.</p>
+        </div>
+        <p class="note">We say what we didn’t check. Unknown never means clean.</p>
+      </div>
+      <div class="part">
+        <div class="sheet sheet-sign">
+          <p class="footnote">* 0 failures in 10 runs means the failure rate is likely under 26%. We don’t print “stable”.</p>
+          <p><span class="key">Signed by lurq</span>ed25519 <small>example key, not a real signature</small></p>
+        </div>
+        <p class="note">A signature proves who wrote the report and that nobody changed it since. Your buyer can check it offline.</p>
+      </div>
+    </div>
+    <p class="tour-foot">An example on our own demo task. Values marked example are not from a real audit.</p>
+  </section>
   <section class="story" aria-labelledby="why">
     <figure>
       <div class="print">
