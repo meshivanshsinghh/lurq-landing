@@ -226,6 +226,15 @@ async function inspectFlow() {
   await moving.waitForTimeout(150);
   assert((await offsets()).every(n=>n===0),'lines unfinished with the section in view');
   assert.equal(await moving.locator('.flow-out li.landed').count(),counts.length);
+  // Once the lines are finished, light runs along them until the reader pauses it.
+  const light = ()=>moving.locator('.pulses').evaluate(canvas=>canvas.toDataURL());
+  let frame = await light();
+  await moving.waitForTimeout(200);
+  assert.notEqual(await light(),frame,'no light runs along the finished lines');
+  await moving.locator('.flow .motion-toggle').click();
+  frame = await light();
+  await moving.waitForTimeout(200);
+  assert.equal(await light(),frame,'pausing did not stop the light');
   await moving.close();
   // Reduced motion shows the finished figure, and pointing at a count isolates its lines.
   assert.equal(await get('.flow').getAttribute('class'),'flow');
@@ -245,6 +254,43 @@ async function inspectFlow() {
   await page.waitForFunction(()=>document.querySelector('output').textContent.includes('Signature mismatch'));
   await get('[type=reset]').click();
   assert.deepEqual(JSON.parse(await get('#report').inputValue()),report);
+  await page.close();
+}
+
+// The research route meets every step of a study beside its words, never across them, and ends on every card.
+async function inspectResearch() {
+  const page = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
+  page.on('pageerror', error=>errors.push(error.message));
+  await page.goto(url);
+  await page.evaluate(()=>document.fonts.ready);
+  await page.locator('.library').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  const route = await page.evaluate(()=>{
+    const svg = document.querySelector('.route'), box = svg.getBoundingClientRect();
+    const [trunk, ...branches] = svg.querySelectorAll(':scope>path');
+    const words = [...document.querySelectorAll('.library h2,.library .body,.beats span')].flatMap(el=>[...el.getClientRects()]);
+    const crossings = [];
+    for (let s=0; s<trunk.getTotalLength(); s+=4) {
+      const {x,y} = trunk.getPointAtLength(s);
+      if (words.some(r=>x+box.left>r.left-4 && x+box.left<r.right+4 && y+box.top>r.top && y+box.top<r.bottom)) crossings.push(Math.round(x)+','+Math.round(y));
+    }
+    const ends = branches.map(path=>{
+      const {x,y} = path.getPointAtLength(path.getTotalLength());
+      return [x+box.left, y+box.top];
+    });
+    const cards = [...document.querySelectorAll('.panels>*')].map(card=>{
+      const r = card.getBoundingClientRect();
+      return [r.left+r.width/2, r.top];
+    });
+    return {crossings, ends, cards, drawn:[...svg.querySelectorAll('path:not(.next)')].every(path=>Number(path.style.strokeDashoffset)===0),
+      reached:document.querySelectorAll('.beats .reached').length, stops:svg.querySelectorAll('.stop.on').length};
+  });
+  assert.deepEqual(route.crossings,[],'the research route crosses its words');
+  assert.equal(route.ends.length,route.cards.length);
+  route.ends.forEach(([x,y],i)=>assert(Math.hypot(x-route.cards[i][0],y-route.cards[i][1])<2,'branch '+i+' misses its card'));
+  assert(route.drawn,'reduced motion should show the whole route');
+  assert.equal(route.reached,3);
+  assert.equal(route.stops,3);
   await page.close();
 }
 
@@ -436,10 +482,11 @@ try {
     }
     await actions(desktop);
     await inspectFlow();
+    await inspectResearch();
     if (!desktop) await motion(390,844);
     await motion(1440,900);
     if(errors.length) {console.error(errors.join('\n')); process.exitCode=1}
-    else console.log('Passed layouts, links, the task figure, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
+    else console.log('Passed layouts, links, the task figure and its light, the research route, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
   }
 } finally {
   await browser.close();

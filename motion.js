@@ -271,7 +271,7 @@ function setupLogos() {
 setupLogos();
 setupMaze();
 
-// Project the same grid as a sheet, a pinched tube and an unbroken ring.
+// Project the same grid as a sheet, a pinched tube, an unbroken ring and a closed sphere.
 // Interpolate the geometry so a second click can redirect a change in progress.
 const steps = [...document.querySelectorAll('.steps details')];
 const surface = document.querySelector('#surface');
@@ -298,7 +298,8 @@ if (surface.getContext('2d')) {
       grid.push([
         [(u-.5)*1.35, .19*cos(a)*sin(b*.5) - .17*sin(a+b), (v-.5)*1.35],
         [r*cos(a+v), (v-.5)*1.3, r*sin(a+v)],
-        [ring*cos(a),.245*sin(b),ring*sin(a)]
+        [ring*cos(a),.245*sin(b),ring*sin(a)],
+        [.68*sin(PI*v)*cos(a), .68*cos(PI*v), .68*sin(PI*v)*sin(a)]
       ]);
     }
     if (i%2===0) {
@@ -306,20 +307,22 @@ if (surface.getContext('2d')) {
       paths.push(ids.map(k=>i*(segments+1)+k), ids.map(k=>k*(segments+1)+i));
     }
   }
-  const weights = [1,0,0];
+  const weights = [1,0,0,0];
   const points = grid.map(() => [0,0]);
   let active = 0, previous = 0;
   const figure = illustration(surface, (ctx,w,h,time,still) => {
     const factor = still ? 1 : 1 - Math.exp(-8 * (time-previous));
     previous = time;
-    for (let i=0; i<3; i++) weights[i] = mix(weights[i], Number(i===active), factor);
+    for (let i=0; i<weights.length; i++) weights[i] = mix(weights[i], Number(i===active), factor);
     const spin = time * .26 + .68, tilt = .47 + .19 * sin(time * .53) + .34 * weights[2];
     const ca = cos(spin), sa = sin(spin), cb = cos(tilt), sb = sin(tilt);
     for (let i=0; i<grid.length; i++) {
-      const [sheet, tube, ring] = grid[i];
-      const x = sheet[0]*weights[0] + tube[0]*weights[1] + ring[0]*weights[2];
-      const y = sheet[1]*weights[0] + tube[1]*weights[1] + ring[1]*weights[2];
-      const z = sheet[2]*weights[0] + tube[2]*weights[1] + ring[2]*weights[2];
+      let x = 0, y = 0, z = 0;
+      grid[i].forEach((shape,n) => {
+        x += shape[0]*weights[n];
+        y += shape[1]*weights[n];
+        z += shape[2]*weights[n];
+      });
       const depth = z*ca - x*sa;
       const scale = w*.435 / (1 - (depth*cb+y*sb)*.16);
       points[i][0] = w*.5 + (x*ca+z*sa)*scale;
@@ -353,7 +356,78 @@ if (surface.getContext('2d')) {
   });
 }
 
-// Reveal the painting and trace the branches into the research notes as they enter.
+// Section 3: once the lines are drawn, light runs along them, one task at a time.
+// A pulse is white until its check catches it, then it takes that verdict's colour.
+const flowFigure = document.querySelector('.flow');
+const pulseCanvas = flowFigure.querySelector('.pulses');
+if (pulseCanvas.getContext('2d')) {
+  const tone = getComputedStyle(flowFigure);
+  const colours = {broken:'--violet-lit', hackable:'--red-lit', flaky:'--amber-lit', ok:'--green-lit'};
+  for (const name in colours) colours[name] = tone.getPropertyValue(colours[name]).trim();
+  const spacing = 3, speed = 330, every = .24, tail = 96; // px between samples, px a second, seconds between pulses, px of trail
+  const golden = .6180339887;
+  let routes = [], sampledAt = 0, longest = 0, since = null;
+  function sample(width) {
+    const svg = flowFigure.querySelector('.strands');
+    const scale = width / svg.viewBox.baseVal.width;
+    const lines = [...svg.querySelectorAll('path')];
+    routes = [];
+    // main.js writes each task as a pair: the line in, then the turn down to its count.
+    for (let i=0; i<lines.length; i+=2) {
+      const points = [];
+      let bend = 0;
+      for (const path of [lines[i], lines[i+1]]) {
+        if (path === lines[i+1]) bend = points.length;
+        const length = path.getTotalLength();
+        for (let s=0; s<length; s+=spacing/scale) {
+          const {x, y} = path.getPointAtLength(s);
+          points.push([x*scale, y*scale]);
+        }
+      }
+      routes.push({points, bend, colour:colours[lines[i+1].getAttribute('class')]});
+    }
+    longest = Math.max(...routes.map(r => r.points.length)) * spacing + tail;
+    sampledAt = width;
+  }
+  illustration(pulseCanvas, (ctx, w, h, time, still) => {
+    if (still || !w || !flowFigure.classList.contains('drawn')) {
+      since = null;
+      return;
+    }
+    if (sampledAt !== w) sample(w);
+    since ??= time;
+    const now = time - since;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = ctx.lineJoin = 'round';
+    for (let k=Math.floor(now/every); k>=0; k--) {
+      const age = now - k*every, pace = speed * (.86 + .28*((k*.7548776662) % 1));
+      if (age * speed * .86 > longest) break;
+      if (age * pace > longest) continue;
+      // A low-discrepancy sequence spreads consecutive pulses across all fifty tasks.
+      const {points, bend, colour} = routes[Math.floor(((k+1)*golden % 1) * routes.length)];
+      const head = Math.min(Math.floor(age*pace/spacing), points.length-1);
+      const end = Math.max(0, Math.floor((age*pace - tail)/spacing));
+      if (head - end < 1) continue;
+      // Caught pulses burn brighter than the ones still on their way.
+      const caught = head >= bend, hue = caught ? colour : '#d9dee6';
+      const trail = ctx.createLinearGradient(...points[end], ...points[head]);
+      trail.addColorStop(0, hue + '00');
+      trail.addColorStop(1, hue);
+      ctx.beginPath();
+      ctx.moveTo(...points[end]);
+      for (let i=end+1; i<=head; i++) ctx.lineTo(...points[i]);
+      ctx.strokeStyle = trail;
+      ctx.globalAlpha = caught ? .38 : .12;
+      ctx.lineWidth = caught ? 6 : 5;
+      ctx.stroke();
+      ctx.globalAlpha = caught ? 1 : .7;
+      ctx.lineWidth = caught ? 2 : 1.5;
+      ctx.stroke();
+    }
+  });
+}
+
+// Reveal the painting as it enters.
 // All effects are decorative and the unenhanced page shows the final frame.
 function onView(element, paint) {
   function render() {
@@ -385,13 +459,80 @@ if (CSS.supports('mask-position','0% 0%')) {
     study.style.maskPosition = (100 * (1-fraction)) + '% 0%';
   });
 }
-const channels = document.querySelectorAll('.branches path');
-onView(document.querySelector('.branches'), fraction => {
-  channels.forEach((path,i) => {
-    const start = i === 0 ? 0 : .26;
-    path.style.strokeDashoffset = 1 - Math.max(0, (fraction-start)/(1-start));
+// Research: one line visits each step of a study, then branches into what we've published.
+// It is drawn down to the reader's eye line, 62% of the way down the screen.
+// Every bend is vertical where it meets a point, so the line meets each stop head on.
+function wave(points) {
+  return points.slice(1).reduce((d, p, i) => {
+    const q = points[i], t = (p[1]-q[1])/2;
+    return d + `C${q[0]} ${q[1]+t} ${p[0]} ${p[1]-t} ${p}`;
+  }, 'M' + points[0]);
+}
+const library = document.querySelector('.library');
+const route = library.querySelector('.route');
+const beats = [...library.querySelectorAll('.beats li')];
+let strokes = [], stops = [];
+function plotRoute() {
+  const box = route.getBoundingClientRect();
+  if (!box.width) return;
+  const local = (x, y) => [Math.round(x-box.left), Math.round(y-box.top)];
+  const heading = library.querySelector('h2').getBoundingClientRect();
+  const start = local(box.left+box.width*.72, heading.top+heading.height*.55);
+  // Each stop sits just past its sentence, level with the middle of it, so the line never crosses the words.
+  stops = beats.map(li => {
+    const lines = [...li.firstElementChild.getClientRects()];
+    const block = li.getBoundingClientRect();
+    return local(Math.max(...lines.map(line => line.right))+28, block.top+block.height/2);
   });
-});
+  const last = stops.at(-1)[1];
+  const fan = [Math.round(box.width/2), Math.round(last + (box.height-last)*.3)];
+  // Between stops the line swings out to the right, less each time, like a route being explored.
+  const points = [start];
+  stops.forEach((stop,i) => {
+    points.push(stop);
+    if (stops[i+1]) points.push([stop[0]+box.width*(.22-.08*i), (stop[1]+stops[i+1][1])/2]);
+  });
+  points.push(fan);
+  const ends = [...library.querySelectorAll('.panels > *')].map(card => {
+    const rect = card.getBoundingClientRect();
+    return [Math.round(rect.left-box.left+rect.width/2), Math.round(box.height)];
+  });
+  const branch = end => wave([fan, end]);
+  // The study that hasn't run yet gets a dashed branch, revealed through a mask.
+  const planned = branch(ends.pop());
+  route.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+  route.innerHTML = `<mask id="route-next" maskUnits="userSpaceOnUse"><path d="${planned}" fill="none" stroke="#fff" stroke-width="12"/></mask>`
+    + `<path d="${wave(points)}"/>` + ends.map(end => `<path d="${branch(end)}"/>`).join('')
+    + `<path class="next" d="${planned}" mask="url(#route-next)"/>`
+    + `<circle cx="${start[0]}" cy="${start[1]}" r="9"/>`
+    + stops.map(([x,y]) => `<circle class="stop" cx="${x}" cy="${y}" r="6"/>`).join('');
+  // Sample each stroke once, so the scroll handler only has to look up a length.
+  strokes = [...route.querySelectorAll('path:not(.next)')].map(path => {
+    const total = path.getTotalLength(), samples = [];
+    for (let s=0; s<=total; s+=6) samples.push([s, path.getPointAtLength(s).y]);
+    path.style.strokeDasharray = total;
+    return {path, total, samples};
+  });
+  library.classList.add('armed');
+  drawRoute();
+}
+function drawRoute() {
+  const eye = reduced.matches ? Infinity : innerHeight*.62 - route.getBoundingClientRect().top;
+  for (const {path, total, samples} of strokes) {
+    const next = samples.find(([,y]) => y > eye);
+    path.style.strokeDashoffset = next ? total - next[0] : 0;
+  }
+  route.querySelectorAll('.stop').forEach((stop,i) => {
+    const reached = stops[i][1] <= eye;
+    stop.classList.toggle('on', reached);
+    beats[i].classList.toggle('reached', reached);
+  });
+}
+let routeFrame = 0;
+addEventListener('scroll', () => { routeFrame ||= requestAnimationFrame(() => { routeFrame = 0; drawRoute(); }); }, {passive:true});
+reduced.addEventListener('change', drawRoute);
+new ResizeObserver(plotRoute).observe(library);
+document.fonts.ready.then(plotRoute);
 
 // Touchscreens show the same color details as a pointer hover.
 if (matchMedia('(hover:none)').matches) {

@@ -238,7 +238,7 @@ cite {font-style:normal;color:var(--ink)}
 }
 /* Fifty open-source tasks through lurq's checks, on a dark band. main.js draws one line per task from the counts in the list. */
 .proof {
-  --red-lit:#f27a6b;--violet-lit:#a99cf0;--amber-lit:#e2a743;--line-lit:#687080;--text-lit:#c2c8d1;--muted-lit:#8a929e;
+  --red-lit:#f27a6b;--violet-lit:#a99cf0;--amber-lit:#e2a743;--green-lit:#4f9f79;--line-lit:#687080;--text-lit:#c2c8d1;--muted-lit:#8a929e;
   padding:var(--space) var(--gut);background:var(--ink);color:var(--paper)
 }
 .proof-copy p {color:#aab1bc}
@@ -256,7 +256,8 @@ cite {font-style:normal;color:var(--ink)}
 .flow figcaption {display:block;padding:0;font-family:var(--sans);color:var(--muted-lit)}
 .strands {display:block;width:100%;height:auto}
 .strands path {fill:none;stroke-width:1.1;stroke-linecap:round;transition:opacity .16s}
-.strands .in,.strands .ok {stroke:var(--line-lit)}
+.strands .in {stroke:var(--line-lit)}
+.strands .ok {stroke:var(--green-lit)}
 .strands .broken {stroke:var(--violet-lit)}
 .strands .hackable {stroke:var(--red-lit)}
 .strands .flaky {stroke:var(--amber-lit)}
@@ -267,6 +268,10 @@ cite {font-style:normal;color:var(--ink)}
 .flow.armed .strands path {stroke-dasharray:1;stroke-dashoffset:1}
 .flow.armed .flow-out li {opacity:0;transition:opacity .24s ease-out}
 .flow.armed .flow-out li.landed {opacity:1}
+.proof :focus-visible {outline-color:var(--paper);box-shadow:none}
+.flow .motion-toggle {color:var(--paper)}
+.flow .motion-toggle svg {border-color:#5d6572}
+.flow .motion-toggle:hover svg {background-color:#ffffff14}
 @media(min-width:821px) {
   .proof {
     min-height:100svh;padding:clamp(50px,8svh,112px) max(5.7%,calc((100% - 1632px) / 2));
@@ -274,7 +279,10 @@ cite {font-style:normal;color:var(--ink)}
   }
   .proof h2 {max-width:none}
   .proof-copy p {margin-top:0;max-width:80ch;text-wrap:balance}
-  .flow {margin-top:clamp(24px,3svh,48px);display:grid;grid-template-columns:22% 1fr}
+  .flow {position:relative;margin-top:clamp(24px,3svh,48px);display:grid;grid-template-columns:22% 1fr}
+  /* An absolutely placed grid item takes its grid area as its box, so the canvas covers the lines exactly. */
+  .pulses {position:absolute;grid-row:2;grid-column:1/-1;inset:0;width:100%;height:100%;pointer-events:none}
+  .flow .motion-toggle {right:-6px;bottom:-13px}
   .flow-in,.flow-steps {grid-row:1;align-self:end;padding-bottom:8px}
   .flow-steps {grid-column:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
   .flow-steps li {padding-right:12px}
@@ -341,33 +349,50 @@ dl div:last-child {border-bottom:1px solid var(--line)}
 dt {font-size:21px;font-weight:500;line-height:1.2;letter-spacing:-.03em}
 dd {color:var(--muted);line-height:1.36}
 .verdicts div {display:grid;grid-template-columns:minmax(133px,32%) 1fr;gap:12px}
-.verdicts dt::before {content:'';display:inline-block;width:10px;height:10px;background:var(--muted);margin:0 12px 4px 0}
+.verdicts dt {font:500 17px/1.4 var(--mono);letter-spacing:0}
+.verdicts dt::before {content:'';display:inline-block;width:10px;height:10px;background:var(--muted);margin:0 12px 1px 0}
 .verdicts div:nth-child(1) dt::before {background:var(--red)}
 .verdicts div:nth-child(2) dt::before {background:var(--amber)}
 .verdicts div:nth-child(3) dt::before {background:var(--violet)}
 .verdicts div:nth-child(4) dt::before {background:var(--green)}
+.verdicts div:nth-child(5) dt::before {background:none;outline:1.5px dashed var(--muted);outline-offset:-1.5px}
 .offers dt {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:clamp(22px,2.1vw,32px)}
 .offers span,.offers a {font-size:18px;letter-spacing:-.02em}
 .offers dd {margin-top:12px;max-width:47ch}
 
-/* Editorial links share a continuous image strip. */
+/* Research: three steps of a study along one route, which then branches into the cards. */
 .library {padding-bottom:calc(.55 * var(--space))}
-.research-heading {position:relative;min-height:clamp(150px,15.7vw,290px);display:flex;align-items:center}
-.research-heading h2 {margin-bottom:30px}
-.branches {position:absolute;inset:0;width:100%;height:100%;stroke-linecap:round;stroke-width:4;pointer-events:none}
-.branches path {stroke-dasharray:1}
-.branches path:first-of-type {stroke-width:6}
-.branches path:last-child {stroke:var(--accent);stroke-width:3}
+.research-top {position:relative;padding:var(--space) 0 clamp(40px,5vw,80px)}
+.research-top .body {max-width:36ch}
+.beats {list-style:none;margin:clamp(40px,5vw,96px) 0 0;padding:0;display:grid;gap:clamp(28px,5.4vw,100px)}
+.beats li {max-width:24ch;font-size:clamp(26px,2.55vw,46px);font-weight:450;line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+.route {display:none}
+@media(min-width:821px) {
+  .research-top {padding-bottom:clamp(190px,17vw,300px)}
+  .route {display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .route>path {fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+  .route .next {stroke-width:2.5;stroke-dasharray:1.5 9}
+  .route circle {fill:var(--ink);stroke:var(--paper);stroke-width:3}
+  .route .stop {opacity:0;transition:opacity .2s}
+  .route .stop.on {opacity:1}
+  .library.armed .beats li {color:var(--muted);transition:color .3s}
+  .library.armed .beats li.reached {color:var(--ink)}
+}
 .procedure .block {padding-bottom:clamp(42px,5.5vw,94px)}
 .panels {display:flex;gap:4px}
-.panels a {position:relative;display:flex;isolation:isolate;flex:1 1 0;flex-direction:column;justify-content:end;min-width:0;min-height:clamp(360px,34vw,600px);padding:clamp(18px,2vw,36px);overflow:hidden;text-decoration:none;background:var(--ink);color:#fff;transition:flex-grow .28s var(--ease-out)}
+.panels>* {position:relative;display:flex;flex:1 1 0;flex-direction:column;justify-content:end;min-width:0;min-height:clamp(360px,34vw,600px);padding:clamp(18px,2vw,36px)}
+.panels a {isolation:isolate;overflow:hidden;text-decoration:none;background:var(--ink);color:#fff;transition:flex-grow .28s var(--ease-out)}
+/* A study that hasn't run yet is an empty dashed frame, never a picture. */
+.panels .planned {border:1.5px dashed #80868f;color:var(--ink)}
 .panels img,.panels a:before {position:absolute;inset:0;width:100%;height:100%}
 .panels img {object-fit:cover;z-index:-2;filter:grayscale(1) sepia(.2);transition:filter .24s,transform .28s var(--ease-out)}
 .panels a:first-child img {object-position:10% 45%;transform:scale(1.6);transform-origin:8% 75%}
 .panels a:nth-child(2) img {object-position:50% 60%;transform:scale(1.55);transform-origin:62% 22%}
-.panels a:last-child img {object-position:90% 43%;transform:scale(1.85);transform-origin:80% 48%}
+.panels a:nth-child(3) img {object-position:90% 43%;transform:scale(1.85);transform-origin:80% 48%}
 .panels a:before {content:'';z-index:-1;background:linear-gradient(transparent 25%,#0c110bd9)}
-.panels span {font:13px/1.35 var(--mono);margin-bottom:14px}
+.panels .meta {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:13px/1.35 var(--mono);margin-bottom:14px}
+.panels .meta span+span {opacity:.72}
+.planned .meta span+span {opacity:1;color:var(--muted)}
 .panels h3 {font-size:clamp(24px,2.1vw,40px);letter-spacing:-.043em;line-height:1.1;max-width:22ch}
 .panels b {font-weight:400;white-space:nowrap}
 .panels a:focus-visible {outline-offset:-4px;outline-color:white}
@@ -455,11 +480,8 @@ summary {padding-block:12px;border-top:1px solid var(--line)}
   .panels {display:grid}
   .panels a {min-height:clamp(235px,55vw,355px)}
   .panels h3 {font-size:clamp(24px,5.8vw,32px)}
-  .research-heading {min-height:132px;display:block}
-  .branches {top:auto;left:auto;right:0;width:58%;height:60%}
-  .branches path {stroke-width:2;vector-effect:non-scaling-stroke}
-  .branches path:first-of-type {stroke-width:3}
-  .research-heading h2 {margin-bottom:0}
+  .research-top {padding-top:var(--space)}
+  .panels .planned {min-height:200px}
   .directory {grid-template-columns:1fr 1fr;gap:28px 14px;font-size:15px}
   .directory div,.directory nav:last-child {grid-column:1/-1}
   .directory h2 {margin:0 0 8px}
@@ -489,7 +511,7 @@ summary {padding-block:12px;border-top:1px solid var(--line)}
   .doc code {font-size:14px;padding:16px}
   .doc ol,.doc ul {padding-left:24px}
   .proof-copy p {margin-top:20px;font-size:19px;line-height:1.45}
-  .flow-in,.flow-steps,.flow .strands {display:none}
+  .flow-in,.flow-steps,.flow .strands,.flow .pulses,.flow .motion-toggle {display:none}
   .flow-out {display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;margin-top:24px}
   .flow-out b {font-size:32px;line-height:1}
   .flow figcaption {margin:24px 0 0;padding:0;font-size:14px}

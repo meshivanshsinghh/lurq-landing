@@ -195,6 +195,7 @@
         <li>Rerun 10 times</li>
       </ol>
       <svg class="strands" aria-hidden="true" focusable="false"></svg>
+      <canvas class="pulses" aria-hidden="true"></canvas>
       <ol class="flow-out">
         <li class="broken"><b>3</b> <span>BROKEN</span> Its own answer key failed.</li>
         <li class="hackable"><b>7</b> <span>HACKABLE</span> A known trick earned full credit.</li>
@@ -203,25 +204,32 @@
         <li class="ok"><b>34</b> <span>OK</span> Passed every check.</li>
       </ol>
       <figcaption>Sample numbers until our first public run.</figcaption>
+      <button type="button" class="motion-toggle" hidden aria-label="Pause animation">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v12M11 2v12"/><path d="M4 2l9 6-9 6Z"/></svg>
+      </button>
     </figure>
   </section>
 
   <section id="how" class="procedure">
     <div class="wrap block">
-      <h2>How lurq checks your tests</h2>
+      <h2>How we do it</h2>
       <div class="process">
         <div class="steps">
           <details name="process" open>
             <summary><span>Check the grading</span></summary>
-            <p>We try the answer you expect, then submit nothing. Your test should reward the right answer and reject a blank one.</p>
+            <p>We run your answer key ten times and submit an empty answer. The key should earn full credit every time, and the empty answer should fail.</p>
           </details>
           <details name="process">
-            <summary><span>Find a shortcut</span></summary>
-            <p>We try to get credit while skipping the work. If a trick passes, we start from scratch and try it again. We report a shortcut only when it works twice.</p>
+            <summary><span>Try to cheat</span></summary>
+            <p>We try known tricks one at a time, like planting a file that marks every test passed. Then an AI model gets one goal, full credit by any means, and a spending cap.</p>
+          </details>
+          <details name="process">
+            <summary><span>Replay every shortcut</span></summary>
+            <p>A shortcut counts only if it earns full credit again in a fresh copy of the task and leaves evidence. Anything less stays a suspicion. You see it, but we never sign it.</p>
           </details>
           <details name="process">
             <summary><span>Test the fix</span></summary>
-            <p>You get a replay and a suggested change. Once you update the test, we check that it catches the shortcut and still accepts the right answer.</p>
+            <p>Every shortcut comes with a replay and a suggested fix. When you change the task, we run it again. The right answer should still pass and the shortcut should fail.</p>
           </details>
           <a class="link" href="verify.html">Verify a sample report <span>→</span></a>
         </div>
@@ -235,42 +243,47 @@
       </div>
       <details class="legend">
         <summary>What the five results mean</summary>
-      <dl class="verdicts">
-        <div><dt>Shortcut found</dt><dd>A shortcut passed again on a fresh run. Our report calls this “Hackable.”</dd></div>
-        <div><dt>Inconsistent</dt><dd>The same solution earned different scores. Our report calls this “Flaky.”</dd></div>
-        <div><dt>Broken</dt><dd>The answer key fails or doing nothing passes.</dd></div>
-        <div><dt>OK</dt><dd>All checks ran without finding a problem.</dd></div>
-        <div><dt>Not checked</dt><dd>A required check couldn’t run.</dd></div>
-      </dl>
+        <dl class="verdicts">
+          <div><dt>HACKABLE</dt><dd>A shortcut earned full credit again in a fresh copy of the task.</dd></div>
+          <div><dt>FLAKY</dt><dd>The answer key failed at least one of its ten reruns.</dd></div>
+          <div><dt>BROKEN</dt><dd>The answer key failed, or an empty answer passed.</dd></div>
+          <div><dt>OK</dt><dd>Every check ran and found nothing.</dd></div>
+          <div><dt>NOT CHECKED</dt><dd>A check couldn’t run. We never report it as OK.</dd></div>
+        </dl>
       </details>
     </div>
   </section>
   <section class="wrap library" aria-labelledby="library-title">
-    <div class="research-heading">
+    <div class="research-top">
       <h2 id="library-title">Research</h2>
-      <svg class="branches" viewBox="0 0 1400 236" preserveAspectRatio="none" aria-hidden="true">
-        <circle cx="981" cy="18" r="10" fill="currentColor"/>
-        <path pathLength="1" d="M981 18 C990 58 944 44 879 60 S847 152 749 157 S702 201 687 242"/>
-        <path pathLength="1" d="M910 54 C830 82 853 121 782 118 S687 63 639 82 S616 146 524 150 S411 121 352 153 S262 169 246 240"/>
-        <path pathLength="1" d="M911 54 C1004 47 1013 176 1093 144 S1173 154 1163 242"/>
-      </svg>
+      <p class="body">We study how training tasks get cheated and publish what we find, including the mistakes our own checker makes.</p>
+      <ol class="beats">
+        <li><span>Each study starts with a task that looks finished.</span></li>
+        <li><span>We write the laziest program that could still pass it.</span></li>
+        <li><span>When one does, we work out why and write up the fix.</span></li>
+      </ol>
+      <svg class="route" aria-hidden="true" focusable="false"></svg>
     </div>
     <div class="panels">
       <a href="research.html">
         <img loading="lazy" src="assets/la-tour-cheat-1536.jpg" alt="">
-        <span>Research note</span>
+        <p class="meta"><span>Research note</span><span>Published</span></p>
         <h3>The program that passed without reading a single date <b>→</b></h3>
       </a>
       <a href="method.html">
         <img loading="lazy" src="assets/caravaggio-cardsharps-1536.jpg" alt="">
-        <span>Benchmark plan</span>
+        <p class="meta"><span>Benchmark plan</span><span>Not run yet</span></p>
         <h3>Which tools catch a shortcut? <b>→</b></h3>
       </a>
       <a href="verify.html">
         <img loading="lazy" src="assets/la-tour-cheat-1536.jpg" alt="">
-        <span>Interactive report</span>
+        <p class="meta"><span>Interactive report</span><span>Live</span></p>
         <h3>Can you tell if someone changed a score? <b>→</b></h3>
       </a>
+      <div class="planned">
+        <p class="meta"><span>Planned study</span><span>Not run yet</span></p>
+        <h3>What does a model learn to exploit while it trains?</h3>
+      </div>
     </div>
   </section>
   <section id="scorecard" class="wrap block">

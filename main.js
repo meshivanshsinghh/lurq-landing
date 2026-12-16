@@ -73,6 +73,7 @@ if (box.width) {
         path.style.strokeDashoffset = 1 - Math.min(Math.max((pen - start) / length, 0), 1);
       });
       outcomes.forEach((li, g) => li.classList.toggle('landed', pen >= lands[g]));
+      flow.classList.toggle('drawn', pen >= end); // motion.js runs light along finished lines
     };
     flow.classList.add('armed');
     addEventListener('scroll', () => { frame ||= requestAnimationFrame(draw); }, {passive: true});
