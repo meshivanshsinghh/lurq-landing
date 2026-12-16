@@ -8,7 +8,7 @@ export const pages = ['index', 'method', 'research', 'verify', 'terms', 'privacy
 const assets = [
   ...['nvidia','google','walmart','netflix','yc','northeastern'].map(name => 'assets/logos/'+name+'.svg'),
   'assets/training-maze.jpg', 'assets/maze-study.jpg', 'assets/mountain.svg', 'main.js', 'motion.js', 'study-data.js', 'assets/humaneval-study.py', 'styles.css', 'mark.svg', 'fixture.js', 'sample.json', 'verify.js',
-  ...['caravaggio-cardsharps','la-tour-cheat'].flatMap(name =>
+  ...['la-tour-cheat'].flatMap(name =>
     ['', '-768', '-1536'].map(size => 'assets/'+name+size+'.jpg')),
   'assets/fonts/commit-mono-lurq.woff', 'assets/fonts/commit-OFL.txt',
   ...['hankengrotesk', 'ebgaramond', 'fragmentmono'].flatMap(name =>

@@ -257,47 +257,34 @@ async function inspectFlow() {
   await page.close();
 }
 
-// The research route meets every step of a study beside its words, never across them, and ends on every card.
-// Under reduced motion the hill shows its finished climb: the route drawn, the ball at the top, both callouts.
+// Under reduced motion the hill shows its finished climb: the ball at the top and every note,
+// each beside the drawing, clear of the others and on the screen.
 async function inspectResearch(width, height) {
   const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'});
   page.on('pageerror', error=>errors.push(error.message));
   await page.goto(url);
   await page.evaluate(()=>document.fonts.ready);
-  await page.locator('.library').scrollIntoViewIfNeeded();
+  await page.locator('.summit').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
-  const route = await page.evaluate(()=>{
-    const svg = document.querySelector('.route'), box = svg.getBoundingClientRect();
-    const [trunk, ...branches] = svg.querySelectorAll(':scope>path');
-    const words = [...document.querySelectorAll('.library h2,.library .body,.beats span')].flatMap(el=>[...el.getClientRects()]);
-    const crossings = [];
-    for (let s=0; s<trunk.getTotalLength(); s+=4) {
-      const {x,y} = trunk.getPointAtLength(s);
-      if (words.some(r=>x+box.left>r.left-4 && x+box.left<r.right+4 && y+box.top>r.top && y+box.top<r.bottom)) crossings.push(Math.round(x)+','+Math.round(y));
-    }
-    const ends = branches.map(path=>{
-      const {x,y} = path.getPointAtLength(path.getTotalLength());
-      return [x+box.left, y+box.top];
-    });
-    const cards = [...document.querySelectorAll('.panels>*')].map(card=>{
-      const r = card.getBoundingClientRect();
-      return [r.left+r.width/2, r.top];
-    });
-    const climb = document.querySelector('.summit .climb'), top = climb.getPointAtLength(climb.getTotalLength());
-    const ball = document.querySelector('.summit .ball').transform.baseVal.consolidate().matrix;
-    return {crossings, ends, cards, drawn:[...svg.querySelectorAll(':scope>path:not(.next), mask path')].every(path=>Number(path.style.strokeDashoffset)===0),
-      reached:document.querySelectorAll('.beats .reached').length, stops:svg.querySelectorAll('.stop.on').length,
+  const hill = await page.evaluate(()=>{
+    const summit = document.querySelector('.summit');
+    const climb = summit.querySelector('.climb'), top = climb.getPointAtLength(climb.getTotalLength());
+    const ball = summit.querySelector('.ball').transform.baseVal.consolidate().matrix;
+    const art = summit.querySelector('image').getBoundingClientRect();
+    const notes = [...summit.querySelectorAll('.note')].map(el=>el.getBoundingClientRect());
+    const hit = (a,b)=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom;
+    return {
       climbed:Number(climb.style.strokeDashoffset) < .5 && Math.hypot(ball.e-top.x, ball.f-top.y) < 1,
-      callouts:[...document.querySelectorAll('.summit .callout')].map(el=>getComputedStyle(el).opacity)};
+      shown:[...summit.querySelectorAll('.callout,.note')].map(el=>getComputedStyle(el).opacity),
+      onArt:notes.filter(r=>hit(r,art)).length,
+      overlaps:notes.filter((r,i)=>notes.some((o,j)=>j>i && hit(r,o))).length,
+      outside:notes.filter(r=>r.left<0 || r.right>innerWidth).length};
   });
-  assert.deepEqual(route.crossings,[],'the research route crosses its words');
-  assert.equal(route.ends.length,route.cards.length);
-  route.ends.forEach(([x,y],i)=>assert(Math.hypot(x-route.cards[i][0],y-route.cards[i][1])<2,'branch '+i+' misses its card'));
-  assert(route.drawn,'reduced motion should show the whole route');
-  assert.equal(route.reached,3);
-  assert.equal(route.stops,3);
-  assert(route.climbed,'reduced motion should show the ball at the top of the hill');
-  assert.deepEqual(route.callouts,['1','1']);
+  assert(hill.climbed,'reduced motion should show the ball at the top of the hill');
+  assert.deepEqual(hill.shown,Array(8).fill('1'),'reduced motion should show every hill note');
+  assert.equal(hill.onArt,0,'a hill note lies on the drawing');
+  assert.equal(hill.overlaps,0,'two hill notes overlap');
+  assert.equal(hill.outside,0,'a hill note leaves the screen');
   await page.close();
 }
 
@@ -367,7 +354,7 @@ async function motion(width, height) {
     [...document.querySelectorAll(selector+' :is(a,button,summary)')].filter(el => el.getClientRects().length).map(el=>el.tagName==='A' ? el.textContent.trim() : el.tagName)));
   assert.equal(order[0][width<=820 ? 1 : order[0].length-1], 'Contact');
   assert.equal(order[1][width<=820 ? 0 : order[1].length-1], 'BUTTON');
-  assert.equal(await get('.pilot').getAttribute('href'), await get('footer a').filter({hasText:'Request a pilot'}).getAttribute('href'));
+  assert.equal(await get('.pilot').getAttribute('href'), await get('.closing .btn').getAttribute('href'));
   if (width>820) {
     assert.equal(await get('.hero h1:visible').count(),1);
     assert.equal(await get('.affiliations button').count(),0);
@@ -494,7 +481,7 @@ try {
     if (!desktop) await motion(390,844);
     await motion(1440,900);
     if(errors.length) {console.error(errors.join('\n')); process.exitCode=1}
-    else console.log('Passed layouts, links, the task figure and its light, the research route and hill, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
+    else console.log('Passed layouts, links, the task figure and its light, the research hill and its notes, report verification, keyboard, canvas movement, pause and reduced motion checks. Captures in .work/qa/');
   }
 } finally {
   await browser.close();
