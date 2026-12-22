@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>lurq | Navbar study B</title>
+  <link rel="preload" as="font" crossorigin href="/assets/fonts/hankengrotesk.woff2">
+  <link rel="preload" as="font" crossorigin href="/assets/fonts/commit-mono-lurq.woff">
+  <link rel="stylesheet" href="/design3/styles.css">
+  <script defer src="/design3/nav.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/design3/">
+      <svg viewBox="0 0 22 30" aria-hidden="true">
+        <path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke="var(--back)" stroke-width="4"/>
+        <path d="M14.24 2.56 5.12 11.72 14.24 20.88" stroke="currentColor" stroke-width="4"/>
+      </svg>lurq</a>
+    <span class="rule" aria-hidden="true"></span>
+    <div class="product">
+      <button type="button" aria-expanded="false" aria-controls="product-menu">Product<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <nav class="panel" id="product-menu" aria-label="Product" data-menu hidden>
+        <ul>
+          <li><a href="/design2/#compare"><b>Compare versions</b><span>See where your app behaves differently after an edit.</span></a></li>
+          <li><a href="/design2/#case-test"><b>Check the tests</b><span>See whether the tests would catch the original bug.</span></a></li>
+          <li><a href="/design2/#agent"><b>Review AI edits</b><span>Spot changes you didn’t ask for.</span></a></li>
+          <li><a href="/design2/#case-upgrade"><b>Check upgrades</b><span>Find out what a software update changes for users.</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <nav class="links" aria-label="Main">
+      <a href="/design2/#how">How it works</a>
+      <a href="/design2/#teams">For teams</a>
+      <a href="/design2/#pricing">Pricing</a>
+      <a class="action" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access</a>
+    </nav>
+  </header>
+  <main id="main"></main>
+</body>
+</html>

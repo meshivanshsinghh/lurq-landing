@@ -25,6 +25,17 @@ const SITES = {
   lark: ['https://uselark.ai/', 'https://trylark.ai/', 'https://getlark.ai/', 'https://lark.inc/'],
   ageospatial: ['https://ageospatial.com/', 'https://ageospatial.ai/'],
   graypass: ['https://graypass.ai/', 'https://www.graypass.com/', 'https://graypass.io/'],
+  // Product competitors for the receipt pivot (Dec 19)
+  coderabbit: ['https://www.coderabbit.ai/'],
+  greptile: ['https://www.greptile.com/'],
+  meticulous: ['https://www.meticulous.ai/'],
+  chromatic: ['https://www.chromatic.com/'],
+  keploy: ['https://keploy.io/'],
+  speedscale: ['https://speedscale.com/'],
+  signadot: ['https://www.signadot.com/'],
+  graphite: ['https://graphite.com/', 'https://graphite.dev/'],
+  qodo: ['https://www.qodo.ai/'],
+  tusk: ['https://www.usetusk.ai/'],
 };
 
 const OUT = path.resolve('research/sites');
@@ -158,7 +169,7 @@ async function captureOne(browser, name) {
   return { name, url, ok: true };
 }
 
-const browser = await chromium.launch({ executablePath: process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const queue = [...names];
 const results = [];
 await Promise.all([0, 1, 2].map(async () => {

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>lurq | Navbar C</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" crossorigin href="/assets/fonts/hankengrotesk.woff2">
+  <link rel="preload" as="font" crossorigin href="/assets/fonts/commit-mono-lurq.woff">
+  <link rel="stylesheet" href="/design4/styles.css">
+  <script defer src="/design4/nav.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="brand" viewBox="0 0 22 30">
+      <path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke="var(--back, #fa5829)" stroke-width="4"/>
+      <path d="M14.24 2.56 5.12 11.72 14.24 20.88" stroke="currentColor" stroke-width="4"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="bar">
+      <a class="brand" href="/design4/" aria-label="lurq home"><svg aria-hidden="true"><use href="#brand"/></svg>lurq</a>
+      <nav aria-label="Main">
+        <button type="button" class="product" aria-expanded="false" aria-controls="product-band">Product <svg class="i" aria-hidden="true"><use href="#down"/></svg></button>
+        <div class="band" id="product-band" data-menu hidden>
+          <ul>
+            <li><a href="/design2/#compare"><strong>Compare versions</strong> <span>See where your app behaves differently after an edit.</span></a></li>
+            <li><a href="/design2/#case-test"><strong>Check the tests</strong> <span>See whether the tests would catch the original bug.</span></a></li>
+            <li><a href="/design2/#agent"><strong>Review AI edits</strong> <span>Spot changes you didn’t ask for.</span></a></li>
+            <li><a href="/design2/#case-upgrade"><strong>Check upgrades</strong> <span>Find out what a software update changes for users.</span></a></li>
+          </ul>
+        </div>
+        <a href="/design2/#how">How it works</a>
+        <a class="far" href="/design2/#teams">For teams</a>
+        <a href="/design2/#pricing">Pricing</a>
+      </nav>
+      <a class="action" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access</a>
+    </div>
+  </header>
+  <main id="main"></main>
+</body>
+</html>

@@ -11,3 +11,6 @@ research/sites/
 
 # Project-local agent skills (third-party, not part of the site)
 /.claude/
+
+# Private product plan and briefs (the repo is public)
+/docs/

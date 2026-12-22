@@ -9,12 +9,16 @@ This rule overrides every other rule in this file and any default behaviour, ski
 - Temporary files go in `.work/`, which is gitignored. Point `HOME`, `TMPDIR` and tool caches at `.work/` before running browsers or installers.
 - To work on something from outside, copy it into this folder first.
 
-## Current direction (Dec 15, 2026)
+## Desktop concepts and section reviews
+
+Read `.work/landing-direction/RULES.md` when present. Continue a single desktop preview at `/design2/` with the existing navbar. Use one implementation at 1440 × 900. Build only the requested section and stop for layout approval. Preserve the homepage and other previews. The older product, palette, full-site QA and publishing instructions below apply only to the original site. Use local Git commits on `design-v2` at approved milestones. Check the branch and working tree first, preserve pending edits and stage only the agreed preview files. Skip backup copies. Leave drafts uncommitted during review. Push or publish only on explicit request.
+
+## Original homepage direction (Dec 15, 2026)
 
 - **Desktop only for now.** Get 1440 px right. The phone layout can wait.
 - **Keep the approved opening.** The maze hero, the logo strip and "AI learns what you reward" stay exactly as they are unless the user asks for a change. New work goes after them.
 - **Sources of truth.** For copy and facts, use the Dec 15 brief ("lurq landing page: the brief for Codex") and the study in `.work/plan.txt`, a text copy of the Dec 10 PDF. Competitor captures from Dec 15 are in `.work/brief-v1/inspiration/`. The design system (cool gray paper, Hanken Grotesk, isometric maze art) beats the brief's older ivory and serif suggestions.
-- **Commits.** Push to `github.com/meshivanshsinghh/lurq-landing`. The repo is public, so `.work/` stays out of it.
+- **Commits.** The repository is public. Keep `.work/` and private materials out of Git. Push only on explicit request.
 
 Sample landing page for lurq's pivot (independent hack audits for RL environments). Static HTML, CSS and JS. No build step, no dependencies. Preview with `node research/preview.mjs`; never serve the project root, because `.work/` holds private material. `PLAN.md` holds the older design notes.
 

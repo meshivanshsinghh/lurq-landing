@@ -1,0 +1,83 @@
+@font-face { font-family: Hanken; src: url("/assets/fonts/hankengrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Garamond; src: url("/assets/fonts/ebgaramond.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Fragment; src: url("/assets/fonts/fragmentmono.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Commit; src: url("/assets/fonts/commit-mono-lurq.woff") format("woff"); font-display: block; }
+
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(3rem, 3.4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.25rem, 0.4vw + 1rem, 1.4375rem);
+  --text-machine: 0.84375rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 64px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Cool gray paper from CLAUDE.md (#e7eaeb), ink and neutrals tinted toward the same blue-gray. */
+  --color-paper: oklch(93.5% 0.0035 220);
+  --color-paper-2: oklch(90.5% 0.005 225);
+  --color-paper-3: oklch(87% 0.007 230);
+  --color-surface: oklch(98.7% 0.0025 220);
+  --color-ink: oklch(20% 0.016 262);
+  --color-ink-2: oklch(33% 0.018 262);
+  --color-muted: oklch(46% 0.02 260);
+  --color-rule: oklch(85.5% 0.009 240);
+  --color-accent: var(--color-ink);
+  --color-accent-ink: var(--color-surface);
+  --color-accent-hover: oklch(32% 0.02 262);
+  --color-focus: oklch(48% 0.19 258);
+
+  /* Ultramarine: lurq's one strong colour. Full blue only for the key demonstration; tints and small details elsewhere. */
+  --color-blue: #2547eb;
+  --color-blue-wash: color-mix(in oklab, #2547eb 10%, var(--color-paper));
+  --color-blue-ink: color-mix(in oklab, #fff 82%, #2547eb);
+  /* Claude's own orange, for its small mark only. */
+  --color-claude: #d97757;
+
+  /* The five verdict hues: one set, none of them the theme. Ink for text on the slip, wash for row grounds. */
+  --color-asked: oklch(50% 0.095 164);
+  --color-asked-wash: oklch(95% 0.025 164);
+  --color-flag: oklch(50% 0.165 29);
+  --color-flag-wash: oklch(95.5% 0.022 29);
+  --color-unproven: oklch(51% 0.11 72);
+  --color-unproven-wash: oklch(95.5% 0.03 85);
+  --color-new: oklch(49% 0.13 293);
+  --color-new-wash: oklch(95.5% 0.02 293);
+  --color-unchanged: var(--color-muted);
+
+  /* Night: the hero's ground only. The canvas reads the --dot-* tokens, lifted so each hue holds on the dark. */
+  --color-night: oklch(17% 0.012 258);
+  --color-night-2: oklch(23% 0.014 258);
+  --color-night-ink: oklch(95.5% 0.006 240);
+  --color-night-muted: oklch(73% 0.016 250);
+  --color-night-rule: oklch(100% 0 0 / 0.16);
+  --color-night-panel: oklch(19.5% 0.013 258);
+  --color-night-3: oklch(26% 0.015 258);
+  --color-night-line: oklch(100% 0 0 / 0.09);
+  --color-night-grid: oklch(100% 0 0 / 0.045);
+  --color-flag-soft: oklch(84% 0.08 29);
+  --color-flag-glass: oklch(70% 0.18 29 / 0.14);
+  --color-flag-line: oklch(70% 0.18 29 / 0.42);
+  --color-asked-soft: oklch(86% 0.09 164);
+  --color-asked-glass: oklch(80% 0.13 164 / 0.12);
+  --color-asked-line: oklch(80% 0.13 164 / 0.4);
+  --dot-ink: oklch(91% 0.01 240);
+  --dot-asked: oklch(80% 0.13 164);
+  --dot-flag: oklch(70% 0.18 29);
+  --dot-new: oklch(74% 0.14 293);
+  --dot-unproven: oklch(82% 0.13 80);
+
+  --font-display: Hanken, ui-sans-serif, system-ui, sans-serif;
+  --font-body: Hanken, ui-sans-serif, system-ui, sans-serif;
+  --font-prose: Garamond, Georgia, serif;
+  --font-machine: Fragment, ui-monospace, monospace;
+  --font-outlier: Commit, ui-monospace, monospace;
+
+  --radius-card: 14px; --radius-stage: 22px; --radius-control: 9px; --radius-row: 5px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 0 0 1px oklch(30% 0.012 250 / 0.07), 0 22px 44px -22px oklch(25% 0.02 255 / 0.24);
+  --color-glass: oklch(98.7% 0.0025 220 / 0.9);
+  --shadow-float: 0 1px 2px oklch(20% 0.03 260 / 0.12), 0 28px 56px -24px oklch(18% 0.04 260 / 0.5);
+  --tracking-display: -0.045em;
+}
