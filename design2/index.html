@@ -33,15 +33,15 @@
   </svg>
   <header class="mast">
     <div class="wrap nav-bar">
-      <a class="brand" href="/design2/" aria-label="lurq home"><svg aria-hidden="true"><use href="#brand"/></svg>lurq</a>
+      <a class="brand" href="/design2/" aria-label="lurq home"><svg aria-hidden="true"><use href="#brand"/></svg><span class="brand-word">lurq</span></a>
       <nav aria-label="Main">
         <details class="products">
           <summary>Product <svg class="i" aria-hidden="true"><use href="#down"/></svg></summary>
           <div class="menu">
-            <a href="#compare"><strong>Compare versions</strong> <span>See where your app behaves differently after an edit.</span></a>
-            <a href="#case-test"><strong>Check the tests</strong> <span>See whether the tests would catch the original bug.</span></a>
-            <a href="#agent"><strong>Review AI edits</strong> <span>Spot changes you didn’t ask for.</span></a>
-            <a href="#case-upgrade"><strong>Check upgrades</strong> <span>Find out what a software update changes for users.</span></a>
+            <a href="#product-check"><svg class="i" aria-hidden="true"><use href="#agent-icon"/></svg><strong>Check every AI edit</strong> <span>See what a change really does when it runs.</span></a>
+            <a href="#product-prove"><svg class="i" aria-hidden="true"><use href="#test-icon"/></svg><strong>Prove the tests work</strong> <span>See whether the tests would catch the bug.</span></a>
+            <a href="#product-review"><svg class="i" aria-hidden="true"><use href="#compare-icon"/></svg><strong>Review every change</strong> <span>Find what a change breaks before it ships.</span></a>
+            <a href="#product-prioritize"><svg class="i" aria-hidden="true"><use href="#task"/></svg><strong>Prioritize what needs a human</strong> <span>See which changes need a person first.</span></a>
           </div>
         </details>
         <a href="#how">How it works</a><a href="#teams">For teams</a><a href="#pricing">Pricing</a>
@@ -53,348 +53,750 @@
     <section class="intro" aria-labelledby="hero-title">
       <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
         <symbol id="echo" viewBox="4 6 17 25"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke="currentColor" stroke-width="4"/></symbol>
-        <symbol id="pause" viewBox="0 0 16 16"><path d="M5.5 3.5v9m5-9v9"/></symbol>
-        <symbol id="resume" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.6 8Z"/></symbol>
-        <symbol id="replay" viewBox="0 0 16 16"><path d="M2.8 8a5.2 5.2 0 1 0 1.7-3.8M2.6 2.2v3h3"/></symbol>
+        <symbol id="tick" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></symbol>
+        <symbol id="pr" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="1.75"/><circle cx="4" cy="12.5" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="M4 5.25v5.5M12 10.75V6.5a2 2 0 0 0-2-2H7.5M9 3 7.5 4.5 9 6"/></symbol>
+        <symbol id="commit" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M1 8h4m6 0h4"/></symbol>
+        <symbol id="checks" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="m5.25 8.25 2 2 3.5-4"/></symbol>
+        <symbol id="spark" viewBox="0 0 16 16"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M3.4 12.6l2.1-2.1M10.5 5.5l2.1-2.1"/></symbol>
+        <symbol id="logo-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+        <symbol id="logo-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+        <symbol id="logo-copilot" viewBox="0 0 24 24"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></symbol>
+        <symbol id="logo-cursor" viewBox="0 0 24 24"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></symbol>
+        <symbol id="package" viewBox="0 0 16 16"><path d="m8 1.5 5.75 3.25v6.5L8 14.5l-5.75-3.25v-6.5zM2.5 4.9 8 8l5.5-3.1M8 8v6.3"/></symbol>
+        <symbol id="diff" viewBox="0 0 16 16"><path d="M4 1.75h5.25L12.5 5v9.25H4z"/><path d="M8.25 6.75v4m-2-2h4"/></symbol>
       </svg>
       <div class="wrap hero">
         <div class="opening">
-          <h1 id="hero-title">Know what AI changed. <span class="swap"><span class="is-current">Before your users do.</span><span aria-hidden="true">Before you call it fixed.</span><span aria-hidden="true">Before you upgrade.</span><span aria-hidden="true">Before you merge.</span></span></h1>
-          <p>lurq runs your app and flags changes you didn’t ask for, even when the tests pass.</p>
-          <div class="hero-links">
-            <a class="btn action" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
-            <a class="text-link" href="#how">See how it works <svg class="i south" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h1 id="hero-title">Know what AI changed.<br>Before your users do.</h1>
+          <div class="opening-side">
+            <p>lurq runs AI-written code and flags changes you didn’t ask for, even when the tests pass.</p>
+            <div class="hero-links">
+              <a class="btn action" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+              <!-- The command must work (lurq published on npm with a check command) before this page goes public. -->
+              <button class="cmd" type="button" data-copy="npx lurq check" aria-label="Copy npx lurq check"><span>$</span>npx lurq check<em aria-live="polite">Copy</em><svg class="i" aria-hidden="true"><use href="#s-copy"/></svg></button>
+            </div>
           </div>
         </div>
-        <figure class="review" aria-label="Sample review">
-          <div class="review-bar">
-            <p class="review-name">Sample review</p>
-            <div class="review-tabs" role="tablist" aria-label="What lurq checks">
-              <button type="button" role="tab" id="tab-edits" aria-controls="panel-edits" aria-selected="true">AI edits</button>
-              <button type="button" role="tab" id="tab-tests" aria-controls="panel-tests" aria-selected="false" tabindex="-1">Tests</button>
-              <button type="button" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false" tabindex="-1">Upgrades</button>
-              <button type="button" role="tab" id="tab-pulls" aria-controls="panel-pulls" aria-selected="false" tabindex="-1">Pull requests</button>
-              <span class="indicator" aria-hidden="true"></span>
-            </div>
-            <button type="button" class="autoplay" hidden><svg class="i" aria-hidden="true"><use href="#pause"/></svg><span>Pause</span><span class="sr"> sample review</span></button>
-          </div>
-          <div class="stage">
-            <div class="panel is-active" role="tabpanel" id="panel-edits" aria-labelledby="tab-edits">
-              <div class="app">
-                <p class="app-bar"><b>Calendar</b><span>Thursday, December 10</span></p>
-                <div class="app-body calendar">
-                  <div class="day" aria-hidden="true">
-                    <span>1 PM</span><span>2 PM</span><span>3 PM</span><span>4 PM</span>
-                    <i class="slot other"><b>Design sync</b></i>
-                    <i class="slot was">Moved from 2:00</i>
-                    <i class="slot now"><b>Salary review with Sam</b>3:00 – 3:30 PM</i>
-                  </div>
-                  <dl class="fields">
-                    <div><dt>Event</dt><dd>Salary review with Sam</dd></div>
-                    <div><dt>Time</dt><dd>3:00 – 3:30 PM</dd></div>
-                    <div><dt>Visibility</dt><dd><svg class="echo" aria-hidden="true"><use href="#echo"/></svg><span class="changed">Private <span class="to">→</span> Entire team</span></dd></div>
-                    <div><dt>Calendar</dt><dd>Personal</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="verdict">
-                <p class="chip">Not requested</p>
-                <p class="consequence">The whole team can now see your private meeting.</p>
-                <table class="facts">
-                  <tr><th>Request</th><td colspan="2">“Move my meeting to 3 PM.”</td></tr>
-                  <tr><th>Time</th><td>2:00 → 3:00 PM</td><td>Asked</td></tr>
-                  <tr class="flag"><th>Visibility</th><td>Private → Entire team</td><td>Not asked</td></tr>
-                </table>
-              </div>
-            </div>
-            <div class="panel" role="tabpanel" id="panel-tests" aria-labelledby="tab-tests">
-              <div class="app">
-                <p class="app-bar"><b>Invite link</b><span>Sent Monday at 9:00 AM</span></p>
-                <div class="app-body timeline" role="img" aria-label="The test opened the link when it was one minute old. The link should stop opening at 24 hours, but it still opens at 26 hours.">
-                  <ul class="lanes"><li>Test tried</li><li>Should open</li><li>Actually opens</li></ul>
-                  <div class="chart">
-                    <i class="limit"><span>24-hour limit</span></i>
-                    <div class="row"><i class="probe"></i><span class="tag">Fresh link, 1 minute old</span></div>
-                    <div class="row"><i class="bar expected"></i><i class="bar expired"></i><span class="tag past">Expired</span></div>
-                    <div class="row"><i class="bar actual"></i><i class="bar over changed"></i><span class="tag late"><svg class="echo" aria-hidden="true"><use href="#echo"/></svg>Still opens at 26 h</span></div>
-                    <div class="axis"><span>0 h</span><span>12 h</span><span>24 h</span><span>36 h</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="verdict">
-                <p class="chip">Test misses the bug</p>
-                <p class="consequence">The test passed with the bug present. It only tried a fresh link.</p>
-                <table class="facts">
-                  <tr><th>Request</th><td colspan="2">“Make invite links expire after 24 hours.”</td></tr>
-                  <tr><th>On the fix</th><td>Test passed</td><td>Expected</td></tr>
-                  <tr class="flag"><th>On the bug</th><td>Test passed</td><td>Should fail</td></tr>
-                </table>
-              </div>
-            </div>
-            <div class="panel" role="tabpanel" id="panel-upgrades" aria-labelledby="tab-upgrades">
-              <div class="app">
-                <p class="app-bar"><b>Import customers</b><span>customers.csv</span></p>
-                <div class="app-body import">
-                  <table class="sheet">
-                    <thead><tr><th>Name</th><th>ID in file</th><th>Old reader</th><th>New reader</th></tr></thead>
-                    <tbody>
-                      <tr><td>Alder Clinic</td><td>0040</td><td>0040</td><td>40</td></tr>
-                      <tr><td>Birch Dental</td><td>0042</td><td>0042</td><td class="pair"><i class="changed"></i><svg class="echo" aria-hidden="true"><use href="#echo"/></svg><span>42</span></td></tr>
-                      <tr><td>Cedar Logistics</td><td>42</td><td>42</td><td class="pair"><span>42</span></td></tr>
-                      <tr><td>Dune Studio</td><td>0057</td><td>0057</td><td>57</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="verdict">
-                <p class="chip">Behavior changed</p>
-                <p class="consequence">The new reader turns customer IDs 0042 and 42 into the same ID.</p>
-                <table class="facts">
-                  <tr><th>Request</th><td colspan="2">“Upgrade the CSV reader.”</td></tr>
-                  <tr><th>Old reader</th><td>0042 and 42</td><td>Two customers</td></tr>
-                  <tr class="flag"><th>New reader</th><td>42 and 42</td><td>One ID</td></tr>
-                </table>
-              </div>
-            </div>
-            <div class="panel" role="tabpanel" id="panel-pulls" aria-labelledby="tab-pulls">
-              <div class="app">
-                <p class="app-bar"><b>Pull requests</b><span>4 open</span></p>
-                <div class="app-body queue">
-                  <ol class="queue-list">
-                    <li class="open"><span>#318</span><b>Retry failed reminders</b><em>Needs review</em></li>
-                    <li><span>#317</span><b>Update billing email copy</b><em>Checked</em></li>
-                    <li><span>#315</span><b>Add CSV export</b><em>Checked</em></li>
-                    <li><span>#314</span><b>Rename team settings</b><em>Checked</em></li>
-                  </ol>
-                  <div class="change">
-                    <p class="change-title">Retry failed reminders</p>
-                    <p class="change-file">reminders/send.ts</p>
-                    <p class="change-label">Send attempts for reminder 7741</p>
-                    <div class="log">
-                      <svg class="echo" aria-hidden="true"><use href="#echo"/></svg>
-                      <div class="changed"><code>10:00:00.214  POST /send  reminder 7741  200</code><code>10:00:00.219  POST /send  reminder 7741  200</code></div>
+        <div class="showcase">
+          <div class="deck">
+            <section class="col col-check is-open" aria-labelledby="head-check">
+              <h2 class="col-head"><button type="button" id="head-check" aria-expanded="true" aria-controls="work-check"><span class="n">01</span><b>Check</b><span class="rest"> every AI edit</span></button></h2>
+              <div class="work" id="work-check">
+                <p class="story"><span class="story-set">All 42 tests passed.</span><span class="story-found"><svg class="i" aria-hidden="true"><use href="#echo"/></svg>lurq caught customers being charged twice.</span></p>
+                <div class="win agent">
+                  <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="agents"><span class="agent-tab on"><svg class="logo claude" aria-hidden="true"><use href="#logo-claude"/></svg>Claude Code</span><span class="agent-tab"><svg class="logo openai" aria-hidden="true"><use href="#logo-openai"/></svg>Codex</span><span class="agent-tab"><svg class="logo cursor" aria-hidden="true"><use href="#logo-cursor"/></svg>Cursor</span><span class="agent-tab"><svg class="logo copilot" aria-hidden="true"><use href="#logo-copilot"/></svg>Copilot</span></span><span class="link-pill"><i></i>lurq connected</span></p>
+                  <div class="chat">
+                    <p class="you">Retry the payment if it fails.</p>
+                    <div class="said"><svg class="logo claude said-logo" aria-hidden="true"><use href="#logo-claude"/></svg><div><p>Done. I added a retry to <code>checkout.ts</code>.</p><p class="chips"><span class="chip-file"><code>checkout.ts</code><span class="plus">+4</span><span class="minus">-1</span></span><span class="chip-ok"><svg class="i" aria-hidden="true"><use href="#tick"/></svg>42 tests passed</span></p></div></div>
+                    <div class="lurq-slot">
+                      <p class="checking"><span class="avatar"><svg aria-hidden="true"><use href="#brand"/></svg></span><span><b>lurq</b> is running your app to see what it really does</span><span class="spin" aria-hidden="true"></span></p>
+                      <div class="lurq-card b-rise" style="--d:1.1s">
+                        <p class="card-head"><span class="avatar"><svg aria-hidden="true"><use href="#brand"/></svg></span><b>lurq</b><span class="when">checked the change before you accept it</span><span class="chip">Needs a human</span></p>
+                        <div class="card-body">
+                          <h3 class="claim">Some customers will be charged twice.</h3>
+                          <table class="evidence"><thead><tr><th>Ana’s card</th><th>Order</th><th>Status</th></tr></thead><tbody><tr><td>$49.00</td><td>#1042</td><td class="ok">✓ Paid</td></tr><tr class="caught"><td><svg class="echo" aria-hidden="true"><use href="#echo"/></svg>$49.00</td><td>#1042, the same order</td><td>Charged again</td></tr></tbody></table>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="verdict">
-                <p class="chip">Needs review</p>
-                <p class="consequence">One reminder triggers two identical send attempts.</p>
-                <table class="facts">
-                  <tr><th>Request</th><td colspan="2">“Retry reminders that fail to send.”</td></tr>
-                  <tr><th>Change</th><td>#318 Retry failed reminders</td><td>Open</td></tr>
-                  <tr class="flag"><th>Reminder 7741</th><td>2 send attempts</td><td>Expected 1</td></tr>
-                </table>
+            </section>
+            <section class="col col-prove" aria-labelledby="head-prove">
+              <h2 class="col-head"><button type="button" id="head-prove" aria-expanded="false" aria-controls="work-prove"><span class="n">02</span><b>Prove</b><span class="rest"> the tests really work</span></button></h2>
+              <div class="work" id="work-prove" inert>
+                <p class="story"><span class="story-set">All 18 tests passed.</span><span class="story-found"><svg class="i" aria-hidden="true"><use href="#echo"/></svg>lurq showed they’d pass even with the lock broken.</span></p>
+                <div class="win term">
+                  <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-name">shop · zsh</span></p>
+                  <div class="term-body">
+                    <p><span class="cwd">~/shop</span> <span class="prompt">$</span> lurq check</p>
+                    <p class="b-line" style="--d:.4s"><span class="tag-lurq">lurq</span><span class="dim">You asked:</span>Lock an account after 5 wrong passwords</p>
+                    <p class="b-line" style="--d:.8s"><span class="g">✓</span>All 18 tests still pass</p>
+                    <p class="b-line" style="--d:1s"><span class="g">✓</span>No old tests were turned off</p>
+                    <p class="b-line caught" style="--d:1.35s"><svg class="echo" aria-hidden="true"><use href="#echo"/></svg><span class="y">!</span>The new test never checks the lock</p>
+                    <p class="b-line gap strong" style="--d:1.85s">The test tries 1 wrong password. The lock starts at 5.</p>
+                    <p class="b-line gap" style="--d:2.15s"><span class="dim">Result</span><span class="badge">Needs a human</span></p>
+                    <p class="b-line" style="--d:2.25s"><span class="cwd">~/shop</span> <span class="prompt">$</span><span class="caret"></span></p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
+            <section class="col col-review" aria-labelledby="head-review">
+              <h2 class="col-head"><button type="button" id="head-review" aria-expanded="false" aria-controls="work-review"><span class="n">03</span><b>Review</b><span class="rest"> every change before it ships</span></button></h2>
+              <div class="work" id="work-review" inert>
+                <p class="story"><span class="story-set">Every check passed.</span><span class="story-found"><svg class="i" aria-hidden="true"><use href="#echo"/></svg>lurq found anyone can now open anyone’s invoices.</span></p>
+                <div class="win gh">
+                  <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr"><svg class="i" aria-hidden="true"><use href="#pr"/></svg>acme / billing / pull / 482</span></p>
+                  <div class="gh-body">
+                    <h3 class="pr-title">Speed up invoice downloads <span>#482</span></h3>
+                    <p class="pr-meta"><span class="state"><svg class="i" aria-hidden="true"><use href="#pr"/></svg>Open</span><span><svg class="logo claude meta-logo" aria-hidden="true"><use href="#logo-claude"/></svg><b>Claude Code</b> wants to merge 1 commit into <code class="branch">main</code> from <code class="branch">fast-invoices</code></span></p>
+                  </div>
+                  <div class="pr-tabs" role="tablist" aria-label="Pull request #482">
+                    <button type="button" role="tab" id="conv-tab-review" aria-selected="true" aria-controls="conv-review"><svg class="i" aria-hidden="true"><use href="#task"/></svg>Conversation <span class="count">1</span></button>
+                    <span class="tab-static" aria-hidden="true"><svg class="i"><use href="#commit"/></svg>Commits <span class="count">1</span></span>
+                    <span class="tab-static" aria-hidden="true"><svg class="i"><use href="#checks"/></svg>Checks <span class="count">2</span></span>
+                    <button type="button" role="tab" id="files-tab-review" aria-selected="false" aria-controls="files-review" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#diff"/></svg>Files changed <span class="count">1</span></button>
+                  </div>
+                  <div class="gh-body pane conv" role="tabpanel" id="conv-review" aria-labelledby="conv-tab-review">
+                    <article class="remark b-rise">
+                      <span class="avatar big"><svg aria-hidden="true"><use href="#brand"/></svg></span>
+                      <div class="remark-box">
+                        <p class="remark-head"><b>lurq</b><span class="bot">bot</span><span class="when">reviewed just now</span><span class="chip">Needs a human</span></p>
+                        <div class="remark-body">
+                          <h4 class="claim">Any customer can now open anyone’s invoices.</h4>
+                          <table class="evidence"><thead><tr><th>Who opens it</th><th>Invoice</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Ana</td><td>Her own</td><td>Allowed</td><td class="ok">✓ Allowed</td></tr><tr class="caught"><td><svg class="echo" aria-hidden="true"><use href="#echo"/></svg>Ben, another customer</td><td>Ana’s</td><td>Blocked</td><td>Allowed</td></tr></tbody></table>
+                        </div>
+                      </div>
+                    </article>
+                    <div class="merge">
+                      <span class="merge-icon"><svg class="i" aria-hidden="true"><use href="#pr"/></svg></span>
+                      <div class="merge-box">
+                        <p class="merge-row"><svg class="i" aria-hidden="true"><use href="#tick"/></svg><span><b>All checks have passed</b>1 neutral and 1 successful check</span></p>
+                        <p class="merge-row"><svg class="i" aria-hidden="true"><use href="#tick"/></svg><span><b>test / unit</b>Successful in 41s</span></p>
+                        <p class="merge-row neutral"><span class="square" aria-hidden="true"></span><span><b>lurq</b>Needs a human: 1 change you didn’t ask for</span></p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="gh-body pane files" role="tabpanel" id="files-review" aria-labelledby="files-tab-review" hidden>
+                    <div class="file">
+                      <p class="file-head"><code>src/billing/invoices.ts</code><span class="stat"><span class="plus">+1</span><span class="minus">-1</span></span></p>
+                      <table class="diff"><tr><td class="ln">8</td><td class="ln">8</td><td class="sign"></td><td class="code-line"><span class="k">export async function</span> getInvoice(user: User, id: string) {</td></tr><tr class="del"><td class="ln">9</td><td class="ln"></td><td class="sign">-</td><td class="code-line">  <span class="k">return</span> db.invoices.find({ id, ownerId: user.id });</td></tr><tr class="add"><td class="ln"></td><td class="ln">9</td><td class="sign">+</td><td class="code-line">  <span class="k">return</span> cache.get(id) ?? db.invoices.find({ id });</td></tr><tr class="note-row"><td colspan="4"><div class="inline-note"><p class="remark-head"><span class="avatar"><svg aria-hidden="true"><use href="#brand"/></svg></span><b>lurq</b><span class="bot">bot</span></p><p>The owner check is gone. Any signed-in customer can open an invoice if they know its number.</p></div></td></tr><tr><td class="ln">10</td><td class="ln">10</td><td class="sign"></td><td class="code-line">}</td></tr></table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="col col-route" aria-labelledby="head-route">
+              <h2 class="col-head"><button type="button" id="head-route" aria-expanded="false" aria-controls="work-route"><span class="n">04</span><b>Prioritize</b><span class="rest"> what needs a human</span></button></h2>
+              <div class="work" id="work-route" inert>
+                <p class="story"><span class="story-set">Your AI tools opened 6 changes.</span><span class="story-found"><svg class="i" aria-hidden="true"><use href="#echo"/></svg>lurq flagged the 3 that need a person.</span></p>
+                <div class="win queue">
+                  <p class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-name"><span class="avatar"><svg aria-hidden="true"><use href="#brand"/></svg></span>lurq · acme / app</span></p>
+                  <div class="q-top">
+                    <p class="q-title">Changes from your AI tools</p>
+                    <p class="q-sub"><span class="q-pending">lurq is checking each one…</span><span class="q-done"><b>3 are ready to ship.</b> 3 need a person to look first.</span></p>
+                  </div>
+                  <div class="q-list"><p class="q-group need-h">Needs a human <span>3</span></p><div class="q-row need" style="--i:0;--from:-32px"><svg class="logo claude" aria-hidden="true"><use href="#logo-claude"/></svg><span class="q-main"><b>Speed up invoice downloads</b><span class="q-why"><span class="pending"><span class="spin" aria-hidden="true"></span>Checking</span><span class="result">Anyone can open any invoice</span></span></span><span class="q-num">#482 · Claude Code</span></div><div class="q-row need" style="--i:1;--from:-32px"><svg class="logo package" aria-hidden="true"><use href="#package"/></svg><span class="q-main"><b>Update the spreadsheet importer to 3.0</b><span class="q-why"><span class="pending"><span class="spin" aria-hidden="true"></span>Checking</span><span class="result">Two customers now share one ID</span></span></span><span class="q-num">#481 · Dependabot</span></div><div class="q-row need caught" style="--i:5;--from:124px"><svg class="echo" aria-hidden="true"><use href="#echo"/></svg><svg class="logo openai" aria-hidden="true"><use href="#logo-openai"/></svg><span class="q-main"><b>Fix unreliable checkout tests</b><span class="q-why"><span class="pending"><span class="spin" aria-hidden="true"></span>Checking</span><span class="result">Turned off 3 tests instead of fixing them</span></span></span><span class="q-num">#476 · Codex</span></div><p class="q-group">Ready to ship <span>3</span></p><div class="q-row" style="--i:2;--from:-116px"><svg class="logo cursor" aria-hidden="true"><use href="#logo-cursor"/></svg><span class="q-main"><b>Fix a typo in the footer</b><span class="q-why"><span class="pending"><span class="spin" aria-hidden="true"></span>Checking</span><span class="result ok">✓ Tests prove the change</span></span></span><span class="q-num">#480 · Cursor</span></div><div class="q-row" style="--i:3;--from:-116px"><svg class="logo copilot" aria-hidden="true"><use href="#logo-copilot"/></svg><span class="q-main"><b>Add a dark mode toggle</b><span class="q-why"><span class="pending"><span class="spin" aria-hidden="true"></span>Checking</span><span class="result ok">✓ Tests prove the change</span></span></span><span class="q-num">#479 · Copilot</span></div><div class="q-row" style="--i:4;--from:-116px"><svg class="logo claude" aria-hidden="true"><use href="#logo-claude"/></svg><span class="q-main"><b>Remove unused styles</b><span class="q-why"><span class="pending"><span class="spin" aria-hidden="true"></span>Checking</span><span class="result ok">✓ Tests prove the change</span></span></span><span class="q-num">#477 · Claude Code</span></div></div>
+                </div>
+              </div>
+            </section>
           </div>
+        </div>
+      </div>
+      <aside class="wrap users" aria-label="Individual user affiliations">
+        <p class="users-label">Used by founders and builders from</p>
+        <div class="users-track">
+          <ul class="users-set">
+            <li><img class="nvidia" src="/assets/logos/nvidia.svg" alt="NVIDIA" width="656" height="120"></li>
+            <li><img class="google" src="/assets/logos/google.svg" alt="Google" width="272" height="92"></li>
+            <li><img class="netflix" src="/assets/logos/netflix.svg" alt="Netflix" width="1024" height="277"></li>
+            <li><img class="walmart" src="/assets/logos/walmart.svg" alt="Walmart" width="956" height="226"></li>
+            <li><span class="yc" role="img" aria-label="A founder of a Y Combinator company"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256"/><path fill="#000" d="M119.37 144.75 75.43 62.43h20.08l25.85 52.09c.4.93.86 1.89 1.39 2.88.53 1 1 2.02 1.4 3.08.26.4.46.76.6 1.1.13.33.26.63.4.9.66 1.32 1.25 2.62 1.79 3.87.53 1.26.99 2.42 1.39 3.48 1.06-2.25 2.22-4.67 3.48-7.25 1.26-2.59 2.55-5.27 3.88-8.06l26.24-52.09h18.69l-44.34 83.31v53.08h-16.9v-54.08Z"/></svg>Combinator</span></li>
+            <li><img class="northeastern" src="/assets/logos/northeastern.svg" alt="Northeastern University" width="247" height="79"></li>
+          </ul>
+        </div>
+        <button class="users-pause" type="button" aria-label="Pause the moving logos" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.2v9H2.5zM7.3 1.5h2.2v9H7.3z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.4v9.2L10.4 6z"/></svg></button>
+      </aside>
+      <section class="wrap voices" aria-label="What builders say">
+        <figure class="voice">
+          <blockquote><p>“The tests pass and the diff looks fine. Tell me what the agent did that I didn’t ask for.”</p></blockquote>
+          <figcaption class="who"><img src="people/abhishek.jpg" alt="" width="160" height="160"><span><b>Abhishek Singh</b>Senior Software Engineer, Agentic AI</span><img class="who-org nvidia" src="/assets/logos/nvidia.svg" alt="NVIDIA" width="656" height="120"></figcaption>
         </figure>
+        <figure class="voice">
+          <blockquote><p>“Most AI edits are harmless. I need the one that changes what our services return.”</p></blockquote>
+          <figcaption class="who"><img src="people/himanshu.jpg" alt="" width="160" height="160"><span><b>Himanshu Singh</b>Engineering Leader</span><img class="who-org netflix" src="/assets/logos/netflix.svg" alt="Netflix" width="1024" height="277"></figcaption>
+        </figure>
+      </section>
+    </section>
+
+    <!-- Flow section: the industry problem in one line, then lurq as the inspection gantry in a factory where coding agents are the machines and pull requests the crates.
+         Figures: Anthropic Engineering (Oct 13, 2026) and arXiv 2606.18168. Pull request titles in the scene are illustrative.
+         Review draft. Its styles and script sit here while other edits to styles.css and hero.js are in progress; move them there once approved. -->
+    <section class="flow" aria-labelledby="flow-title">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flow-cursor" viewBox="0 0 466.73 533.32"><path fill="#72716d" d="M233.37,266.66l231.16,133.46c-1.42,2.46-3.48,4.56-6.03,6.03l-216.06,124.74c-5.61,3.24-12.53,3.24-18.14,0L8.24,406.15c-2.55-1.47-4.61-3.57-6.03-6.03l231.16-133.46h0Z"/><path fill="#55544f" d="M233.37,0v266.66L2.21,400.12c-1.42-2.46-2.21-5.3-2.21-8.24v-250.44c0-5.89,3.14-11.32,8.24-14.27L224.29,2.43c2.81-1.62,5.94-2.43,9.07-2.43h.01Z"/><path fill="#43413c" d="M464.52,133.2c-1.42-2.46-3.48-4.56-6.03-6.03L242.43,2.43c-2.8-1.62-5.93-2.43-9.06-2.43v266.66l231.16,133.46c1.42-2.46,2.21-5.3,2.21-8.24v-250.44c0-2.95-.78-5.77-2.21-8.24h-.01Z"/><path fill="#d6d5d2" d="M448.35,142.54c1.31,2.26,1.49,5.16,0,7.74l-209.83,363.42c-1.41,2.46-5.16,1.45-5.16-1.38v-239.48c0-1.91-.51-3.75-1.44-5.36l216.42-124.95h.01Z"/><path fill="#fff" d="M448.35,142.54l-216.42,124.95c-.92-1.6-2.26-2.96-3.92-3.92L20.62,143.83c-2.46-1.41-1.45-5.16,1.38-5.16h419.65c2.98,0,5.4,1.61,6.7,3.87Z"/></symbol></svg>
+      <style>
+        .flow { --pad:clamp(84px,8.6vw,150px); --back:#80838a; --ink:#f4f4f1; --quiet:#a2a4a8; --faint:#717479; --line:#ffffff1c; --acc:var(--lurq-accent);
+          padding:128px 0 88px; background:#000; color:var(--ink); overflow:clip }
+        .flow :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px }
+        .flow-top { max-width:1120px }
+        .flow h2 { font-size:52px; letter-spacing:-.045em }
+        .flow h2 > span:first-child { color:#6d7075 }
+        .flow-lit.is-armed .w { display:inline-block; color:#26282c; translate:0 .12em; filter:blur(3px); transition:color .7s ease-out, translate .7s var(--ease), filter .7s ease-out; transition-delay:var(--d) }
+        .flow-lit.is-armed.is-on .w { color:var(--ink); translate:0 0; filter:none }
+                /* The line monitor: the two published figures, read like a factory display. */
+        .flow-board { position:absolute; left:var(--inset); top:var(--row); z-index:2; width:318px; padding:14px 16px 12px; border:1px solid var(--line); border-radius:12px; background:#0a0b0ce6 }
+        .flow-board > div + div { margin-top:11px; padding-top:11px; border-top:1px solid #ffffff10 }
+        .flow-board small { display:block; font:400 10.5px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--faint) }
+        .flow-read { display:flex; align-items:flex-end; gap:12px; margin-top:7px }
+        .flow-read b { margin-left:auto; font-size:22px; font-weight:560; line-height:1; letter-spacing:-.03em }
+        .flow-read span { font-size:12.5px; color:var(--quiet) }
+        .flow-bars { display:flex; align-items:flex-end; gap:6px; height:30px }
+        .flow-bars i { width:16px; border-radius:2px 2px 0 0; background:#ffffff30 }
+        .flow-bars i.hi { background:var(--acc) }
+        .flow-segs { display:flex; gap:3px }
+        .flow-segs i { width:12px; height:14px; border-radius:2px; background:var(--acc) }
+        .flow-segs i.off { background:#ffffff1f }
+        .flow-stage.is-armed :is(.flow-board,.flow-pr) { opacity:0; translate:0 20px }
+        .flow-stage.is-armed .flow-board { transition:opacity .6s ease-out, translate .8s var(--ease) }
+        .flow-stage.is-armed .flow-pr { transition:opacity .6s ease-out .12s, translate .8s var(--ease) .12s, border-color .4s, box-shadow .4s }
+        .flow-stage.is-shown .flow-board, .flow-stage.is-shown.is-landed .flow-pr { opacity:1; translate:0 0 }
+        .flow-stage.is-armed .flow-bars i.hi { transform-origin:bottom; scale:1 .1; transition:scale .9s var(--ease) .4s }
+        .flow-stage.is-shown .flow-bars i.hi { scale:1 }
+        .flow-stage.is-armed .flow-segs i { transition:background-color .3s ease-out var(--d) }
+        .flow-stage.is-armed:not(.is-shown) .flow-segs i { background:#ffffff1f }
+        .flow-board p { margin-top:10px; font-size:11.5px; color:var(--faint) }
+        .flow-board a { color:inherit; text-decoration:none; white-space:nowrap } .flow-board a:hover { color:var(--ink) }
+
+        .flow-stage { --row:486px; --inset:48px; position:relative; height:670px; margin-top:48px }
+        .flow-world { position:absolute; left:50%; top:320px; width:1100px; height:560px; margin:-318px 0 0 -560px; transform:rotateX(56deg) rotateZ(-30deg); transform-style:preserve-3d }
+        .flow-world > * { position:absolute }
+        .flow-floor { inset:-160px; background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px); background-size:40px 40px; background-position:160px 160px; mask:radial-gradient(closest-side,#000 45%,transparent) }
+        .flow-glow { left:460px; top:120px; width:360px; height:360px; border-radius:50%; background:radial-gradient(closest-side,color-mix(in oklab,var(--acc) 15%,transparent),transparent) }
+        .flow-belts { inset:0; width:1100px; height:560px; overflow:visible; fill:none; stroke-linecap:butt; stroke-linejoin:round }
+        .flow-belts .rail { stroke:#2c2e33; stroke-width:66 }
+        .flow-belts .belt { stroke:#111214; stroke-width:58 }
+        .flow-belts .roll { stroke:#ffffff14; stroke-width:58; stroke-dasharray:2 12; animation:flow-roll .9s linear infinite }
+        .flow-belts .rail.flag { stroke:color-mix(in oklab,var(--acc) 30%,#2c2e33) }
+        .flow-mark { border-radius:10px }
+        .flow-mark.ready { left:965px; top:235px; width:150px; height:130px; box-shadow:inset 0 0 0 1px #ffffff26; background:repeating-linear-gradient(45deg,#ffffff08 0 8px,transparent 8px 16px) }
+        .flow-mark.bay { left:745px; top:420px; width:210px; height:110px; box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--acc) 60%,transparent); background:color-mix(in oklab,var(--acc) 7%,transparent) }
+
+        .flow-box { transform-style:preserve-3d }
+        .flow-box > i { position:absolute; display:block; font-style:normal }
+        .flow-box .t { inset:0; transform:translateZ(var(--h)); border-radius:4px; background:#1c1d21; box-shadow:inset 0 0 0 1px #ffffff24 }
+        .flow-box .f { left:0; right:0; bottom:0; height:var(--h); transform-origin:bottom; transform:rotateX(-90deg); background:#121316; box-shadow:inset 0 0 0 1px #ffffff12 }
+        .flow-box .l { right:100%; top:0; bottom:0; width:var(--h); transform-origin:right; transform:rotateY(90deg); background:#0b0c0e }
+        .flow-machine .t { background:repeating-linear-gradient(90deg,#1f2024 0 10px,#1a1b1f 10px 20px) }
+        .flow-machine .f { display:flex; align-items:center; justify-content:center; gap:10px }
+        .flow-machine .f svg { width:34px; height:34px }
+        .flow-machine .f em { position:absolute; right:12px; top:12px; width:7px; height:7px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc); animation:flow-led 1.4s ease-in-out infinite alternate; animation-delay:var(--d) }
+        .flow-steel .t { background:#2a2c31 } .flow-steel .f { background:#1d1e22 } .flow-steel .l { background:#141518 }
+        .flow-scan { left:640px; top:271px; width:118px; height:58px; transform-origin:0 0; transform:rotateY(-90deg); background:linear-gradient(90deg,color-mix(in oklab,var(--acc) 40%,transparent),color-mix(in oklab,var(--acc) 6%,transparent)); animation:flow-scan 1.6s ease-in-out infinite alternate }
+        .flow-sill { left:635px; top:261px; width:10px; height:78px; border-radius:5px; background:var(--acc); box-shadow:0 0 22px var(--acc),0 0 60px color-mix(in oklab,var(--acc) 50%,transparent) }
+        .flow-pin { width:1px; height:1px }
+
+        .flow-crate { left:0; top:0; width:150px; height:46px; offset-anchor:50% 50%; offset-rotate:auto; opacity:0; --h:18px; transition:translate .35s var(--ease) }
+        .flow-crate .t { display:flex; align-items:center; gap:8px; padding:0 12px; background:#232429; font-size:12px; color:#e9eaec; white-space:nowrap; overflow:hidden; transition:background-color .25s, box-shadow .25s }
+        .flow-crate .t svg { flex:none; width:15px; height:15px }
+        .flow-crate .t span { flex:1; overflow:hidden; text-overflow:ellipsis }
+        .flow-crate .t b { font-weight:400; color:var(--quiet); opacity:0; transition:opacity .25s }
+        .flow-crate .f { background:#17181b }
+        .flow-crate.is-ok .t b { opacity:1 }
+        .flow-crate.is-flag { translate:0 0 10px }
+        .flow-crate.is-flag .t { background:color-mix(in oklab,var(--acc) 22%,#232429); box-shadow:inset 0 0 0 1.5px var(--acc),0 0 36px color-mix(in oklab,var(--acc) 45%,transparent) }
+        .flow-crate.is-flag .f { background:color-mix(in oklab,var(--acc) 30%,#17181b) }
+
+        .flow-tag { position:absolute; z-index:2; display:grid; grid-template-columns:auto auto; gap:2px 11px; align-items:center; padding:10px 15px 11px 13px; border:1px solid var(--line); border-radius:12px; background:#000d; font-size:13px; line-height:1.35; color:var(--quiet); white-space:nowrap; pointer-events:none }
+        .flow-tag > :first-child { grid-row:span 2 }
+        .flow-tag b { font-size:15px; font-weight:560; color:var(--ink) }
+        .flow-tag.agents { translate:-50% calc(-100% - 20px) }
+        .flow-tag.ready { translate:-50% calc(-100% - 12px) }
+        .flow-tag.gate { translate:-50% calc(-100% - 22px) }
+        .flow-tag.gate svg { width:15px; height:21px }
+        .flow-logos { display:grid; grid-template-columns:repeat(2,14px); gap:4px }
+        .flow-logos svg { width:14px; height:14px }
+        .flow-okmark { width:22px; height:22px; fill:none; stroke:var(--ink); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+        .flow .logo { color:#fff } .flow .logo.claude { color:#d97757 }
+        .flow-pr { position:absolute; right:var(--inset); top:var(--row); z-index:3; width:330px; border:1px solid #ffffff26; border-radius:12px; background:#0d0e10; box-shadow:0 24px 48px #000c; font-size:13px; transition:border-color .4s, box-shadow .4s }
+        .flow-pr.is-new { border-color:var(--acc); box-shadow:0 24px 48px #000c,0 0 0 4px color-mix(in oklab,var(--acc) 16%,transparent) }
+        .flow-pr-head { padding:11px 14px 9px; border-bottom:1px solid #ffffff12 }
+        .flow-pr-head p { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:560 }
+        .flow-pr-head p span { font-weight:400; color:var(--faint) }
+        .flow-pr-head small { display:flex; align-items:center; gap:6px; margin-top:5px; font-size:12px; color:var(--faint) }
+        .flow-pr svg.i { width:14px; height:14px; fill:#3fb950; flex:none }
+        .flow-pr .logo { width:13px; height:13px }
+        .flow-pr-review { padding:10px 14px 12px; box-shadow:inset 3px 0 var(--acc); background:color-mix(in oklab,var(--acc) 6%,transparent); border-radius:0 0 12px 12px }
+        .flow-pr-review p:first-child { display:flex; align-items:center; gap:8px; margin-bottom:6px; color:var(--quiet) }
+        .flow-pr-review p:first-child b { color:var(--ink); font-weight:560 }
+        .flow-pr-review em { margin-left:auto; padding:2px 7px; border-radius:6px; background:var(--acc); color:#000; font-size:11.5px; font-style:normal; font-weight:600 }
+        .flow-pr-review .av { display:grid; place-items:center; width:20px; height:20px; border-radius:6px; background:#000; box-shadow:inset 0 0 0 1px #ffffff2a }
+        .flow-pr-review .av svg { width:9px; height:13px }
+        .flow-pr-review p:last-child { font-size:13.5px; line-height:1.45; color:var(--ink) }
+
+        @keyframes flow-roll { to { stroke-dashoffset:-28 } }
+        @keyframes flow-scan { from { opacity:.35 } to { opacity:1 } }
+        @keyframes flow-led { to { opacity:.25 } }
+        .flow:not(.is-live) .roll, .flow:not(.is-live) .flow-scan, .flow:not(.is-live) .f em { animation-play-state:paused }
+        @media (prefers-reduced-motion:reduce) { .flow .roll, .flow .flow-scan, .flow .f em { animation:none !important } .flow * { transition:none !important } }
+      </style>
+      <div class="wrap">
+        <div class="flow-top">
+          <h2 id="flow-title"><span>Agents ship more code than anyone can read.</span><br><span class="flow-lit">lurq picks out the changes you should.</span></h2>
+        </div>
+        <div class="flow-stage">
+          <div class="flow-world" aria-hidden="true">
+            <div class="flow-floor"></div>
+            <div class="flow-glow"></div>
+            <div class="flow-mark ready"></div>
+            <div class="flow-mark bay"></div>
+            <svg class="flow-belts" viewBox="0 0 1100 560"></svg>
+            <div class="flow-sill"></div>
+            <div class="flow-scan"></div>
+            <i class="flow-pin" data-pin="ready" style="left:1040px;top:235px"></i>
+          </div>
+          <span class="flow-tag agents" data-for="agents"><span class="flow-logos" aria-hidden="true"><svg class="logo claude"><use href="#logo-claude"/></svg><svg class="logo"><use href="#logo-openai"/></svg><svg><use href="#flow-cursor"/></svg><svg class="logo"><use href="#logo-copilot"/></svg></span><b>Your coding agents</b>Claude Code, Codex, Cursor, Copilot</span>
+          <span class="flow-tag gate" data-for="gate"><svg aria-hidden="true"><use href="#brand"/></svg><b>Did it do only what you asked?</b>lurq runs every change to find out</span>
+          <span class="flow-tag ready" data-for="ready"><svg class="flow-okmark" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5"/><path d="m7 11.3 2.8 2.8 5.3-5.8"/></svg><b>Ready to ship</b>Did what you asked</span>
+          <div class="flow-pr" role="note">
+            <div class="flow-pr-head"><p><svg class="i" aria-hidden="true"><use href="#pr"/></svg>Speed up product search <span>#503</span></p><small><svg class="logo" aria-hidden="true"><use href="#logo-openai"/></svg>Codex opened this pull request</small></div>
+            <div class="flow-pr-review"><p><span class="av"><svg aria-hidden="true"><use href="#brand"/></svg></span><b>lurq</b> reviewed<em>Needs a human</em></p><p>You asked for faster search. It also shows products you deleted.</p></div>
+          </div>
+          <div class="flow-board">
+            <div><small>Merged a day at Anthropic</small><div class="flow-read"><div class="flow-bars" aria-hidden="true"><i style="height:3px"></i><i class="hi" style="height:30px"></i></div><span>2,500 in May, then</span><b>30,000+</b></div></div>
+            <div><small>Agent tests with weak checks or none</small><div class="flow-read"><div class="flow-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div><b>80%</b></div></div>
+            <p>Sources: <a href="https://anthropic.com/engineering/redesigning-source-control" target="_blank" rel="noopener">Anthropic ↗</a> · <a href="https://arxiv.org/abs/2606.18168" target="_blank" rel="noopener">arXiv 2606.18168 ↗</a></p>
+          </div>
+        </div>
+      </div>
+      <script>
+        (() => {
+          const s = document.querySelector('.flow'); if (!s) return;
+          const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ns = 'http://www.w3.org/2000/svg';
+          // Headline: once half of it is in view, "lurq runs every change..." comes up slowly, word by word, over about two seconds. Plays once.
+          const lit = s.querySelector('.flow-lit');
+          if (!still && 'IntersectionObserver' in window) {
+            const words = lit.textContent.split(' '), last = words.length - 1;
+            // Eased delays: the first words come slowly, the middle speeds up a little, the end settles.
+            lit.innerHTML = words.map((w, i) => `<span class="w" style="--d:${Math.round(1900 * (1 - Math.cos(Math.PI * i / last)) / 2)}ms">${w}</span>`).join(' ');
+            lit.classList.add('is-armed');
+            const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { lit.classList.add('is-on'); io.disconnect(); } }, {threshold:.5});
+            io.observe(lit);
+            // The monitor comes up just before its row scrolls into view; the PR card waits until the flagged crate lands in the human-review bay: they rise in, then the bar grows and the segments light up.
+            const row = s.querySelector('.flow-stage');
+            row.querySelectorAll('.flow-segs i').forEach((el, i) => el.style.setProperty('--d', `${Math.round(550 + 520 * Math.sqrt(i / 9))}ms`));
+            row.classList.add('is-armed');
+            const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-shown'); io2.disconnect(); } }, {rootMargin:'0px 0px 10% 0px'});
+            io2.observe(s.querySelector('.flow-board'));
+          }
+          const world = s.querySelector('.flow-world'), belts = s.querySelector('.flow-belts'), stage = s.querySelector('.flow-stage'), pr = s.querySelector('.flow-pr');
+          const box = (cls, x, y, w, d, h, z = 0, front = '') => {
+            const b = document.createElement('div'); b.className = 'flow-box ' + cls;
+            b.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${d}px;--h:${h}px;transform:translateZ(${z}px)`;
+            b.innerHTML = `<i class="l"></i><i class="f">${front}</i><i class="t"></i>`; world.append(b); return b;
+          };
+          // An assembly line: the agents' machines stand side by side behind one belt and drop their crates onto it.
+          // Each crate starts just clear of its machine's front (FRONT) and fades in there: the browser does not reliably hide a crate inside a machine.
+          const agents = [['#logo-claude', 'logo claude'], ['#logo-openai', 'logo'], ['#flow-cursor', ''], ['#logo-copilot', 'logo']], xs = [92, 214, 336, 458], Y = 300, GATE = 640;
+          const FRONT = 144, lane = x => `M${x},${FRONT + 68} L${x},${Y - 20} Q${x},${Y} ${x + 20},${Y} L${GATE},${Y}`, READY = ` L1070,${Y}`, FLAG = ` L720,${Y} C800,${Y} 770,475 850,475 L870,475`;
+          const runs = [[`M40,${Y} L${GATE},${Y}`], ...xs.map(x => [`M${x},${FRONT} L${x},${Y - 20} Q${x},${Y} ${x + 20},${Y}`]), [`M${GATE},${Y}` + READY], [`M${GATE},${Y}` + FLAG, ' flag']];
+          for (const k of ['rail', 'belt', 'roll']) for (const [d, cls = ''] of runs) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('class', k + cls); belts.append(p); }
+          agents.forEach(([id, c], i) => box('flow-machine', xs[i] - 54, FRONT - 108, 108, 108, 62, 0, `<svg class="${c}"><use href="${id}"/></svg><em style="--d:${-i * .35}s"></em>`));
+          world.querySelectorAll('.flow-machine')[1].querySelector('.t').insertAdjacentHTML('beforeend', '<i class="flow-pin" data-pin="agents" style="position:absolute;left:100%;top:0"></i>');
+          // lurq's inspection gantry over the belt (its scanning light and lit sill are in the HTML above).
+          box('flow-steel', GATE - 12, 248, 24, 16, 122); box('flow-steel', GATE - 12, 336, 24, 16, 122);
+          const beam = box('flow-steel', GATE - 18, 236, 36, 130, 20, 122);
+          beam.querySelector('.t').insertAdjacentHTML('beforeend', '<i class="flow-pin" data-pin="gate" style="position:absolute;left:50%;top:50%"></i>');
+          const measure = d => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); belts.append(p); const l = p.getTotalLength(); p.remove(); return l; };
+          // Illustrative titles. Machines take turns, so crates always join the belt in a gap; the Codex crate at index 2 did something nobody asked for.
+          const titles = ['Remove unused styles', 'Fix footer typo', 'Speed up search', 'Dark mode toggle', 'Cache images', 'Bump csv-reader', 'Lazy-load avatars', 'Add CSV export'];
+          const N = titles.length, FLAGGED = 2, SPEED = 115, GAP = 1.75, T = N * GAP, order = [0, 2, 1, 3];
+          const face = (li, title, flag) => `<svg class="${agents[li][1]}"><use href="${agents[li][0]}"/></svg><span>${title}</span>` + (flag ? '' : '<b>✓</b>');
+          const crates = titles.map((title, i) => {
+            const flag = i === FLAGGED, li = order[i % 4], d = lane(xs[li]) + (flag ? FLAG : READY), c = box('flow-crate', 0, 0, 136, 44, 18);
+            c.style.offsetPath = `path("${d}")`; c.style.transform = '';
+            c.querySelector('.t').innerHTML = face(li, title, flag);
+            return {el: c, flag, gate: measure(lane(xs[li])), len: measure(d), at: i * GAP};
+          });
+          // The bay starts empty. Once the flagged crate has come down the belt and arrived, a copy stays parked there; later arrivals land on it.
+          const flagged = crates[FLAGGED], fl = order[FLAGGED % 4], parked = box('flow-crate is-flag', 0, 0, 136, 44, 18);
+          parked.style.cssText += `;transform:none;offset-path:path("${lane(xs[fl]) + FLAG}");offset-distance:${flagged.len}px;opacity:0`;
+          parked.querySelector('.t').innerHTML = face(fl, titles[FLAGGED], true);
+          const PRE = Math.max(...crates.map(c => c.gate)) / SPEED + .2;
+          // Crates reach the gantry GAP seconds apart, about 200 px, so they never touch.
+          let landed = false;
+          const land = () => { landed = true; parked.style.opacity = 1; stage.classList.add('is-landed'); };
+          const frame = t => {
+            let landing = false;
+            for (const c of crates) {
+              const tau = ((t - c.at) % T + T) % T, d = c.gate + SPEED * (tau - PRE);
+              // Once it has landed, the flagged change stays parked in the bay and never comes down the belt again; the other crates keep running.
+              if (c.flag && landed && d <= c.len) { c.el.style.opacity = 0; continue; }
+              const o = d < 0 || d > c.len ? 0 : Math.min(1, d / 36, c.flag ? 1 : (c.len - d) / 120);
+              if (c.flag && d > c.len) land();
+              if (c.flag && d > c.len - 40 && d < c.len + SPEED * 1.2) landing = true;
+              c.el.style.offsetDistance = Math.max(0, Math.min(d, c.len)).toFixed(1) + 'px';
+              c.el.style.opacity = Math.max(0, o).toFixed(3);
+              c.el.classList.toggle('is-ok', !c.flag && d >= c.gate);
+              c.el.classList.toggle('is-flag', c.flag && d >= c.gate);
+            }
+            pr.classList.toggle('is-new', landing);
+          };
+          const parts = [...world.querySelectorAll('.flow-machine, .flow-mark, .flow-steel')];
+          const place = () => {
+            world.style.translate = '0px 0px';
+            let at = stage.getBoundingClientRect(), l = Infinity, r = -Infinity, top = Infinity;
+            for (const el of parts) { const b = el.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right); top = Math.min(top, b.top); }
+            world.style.translate = `${Math.round(at.left + at.width / 2 - (l + r) / 2)}px ${Math.round(at.top + 96 - top)}px`;
+            for (const tag of stage.querySelectorAll('[data-for]')) {
+              const r = world.querySelector(`[data-pin="${tag.dataset.for}"]`).getBoundingClientRect();
+              tag.style.left = r.left - at.left + 'px'; tag.style.top = r.top - at.top + 'px';
+            }
+          };
+          place(); addEventListener('resize', place);
+          if (still) { frame(3); land(); return; }
+          // The clock starts as the flagged crate leaves its machine, so a visitor sees it come out, get flagged and arrive before the PR card shows.
+          // Until it lands the line runs at double speed, so the card comes soon after the visitor arrives; then the line eases back to normal speed.
+          let t = flagged.at + PRE - flagged.gate / SPEED + .4, last = 0, raf = 0, k = 2.2;
+          const tick = now => {
+            const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+            if (stage.classList.contains('is-landed')) k = Math.max(1, k - dt * 2);
+            t += dt * k; frame(t); raf = requestAnimationFrame(tick);
+          };
+          frame(t);
+          new IntersectionObserver(([e]) => {
+            s.classList.toggle('is-live', e.isIntersecting);
+            if (e.isIntersecting && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+            if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+          }, {rootMargin:'0px 0px 15% 0px'}).observe(stage);
+        })();
+      </script>
+    </section>
+
+    <!-- Benchmark: each model alone and with lurq on the same public tasks. Every number is a placeholder until lurq's study runs, and the "Sample numbers" line stays until then.
+         Model icons: Lobe Icons (MIT), in each brand’s own colors; OpenAI and Grok marks are one color by design. The method and sources move to the research page. -->
+    <section class="bench" id="benchmark" aria-labelledby="bench-title">
+      <svg class="sprite" aria-hidden="true"><symbol id="m-gemini" viewBox="0 0 24 24"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#m-gemini-g0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#m-gemini-g1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#m-gemini-g2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="m-gemini-g0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="m-gemini-g1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="m-gemini-g2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></symbol><symbol id="m-grok" viewBox="0 0 24 24"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></symbol><symbol id="m-deepseek" viewBox="0 0 24 24"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></symbol><symbol id="m-qwen" viewBox="0 0 24 24"><path d="M19.713 2.825h-5.907c0-.251-.066-.503-.196-.728L12.819.728A1.46 1.46 0 0 0 11.559 0h-1.58c-.52 0-1 .275-1.26.728l-2.42 4.19a1.45 1.45 0 0 0 0 1.453l.791 1.37c.26.448.74.727 1.26.727h11.36c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-.79-1.37a1.46 1.46 0 0 0-1.26-.728zM.195 9.905l2.951 5.115a1.46 1.46 0 0 0-.531.531l-.791 1.37a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h4.84c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451L5.086 7.083a1.46 1.46 0 0 0-1.26-.728h-1.58c-.52 0-1 .276-1.26.728l-.79 1.37a1.45 1.45 0 0 0 0 1.452m15.888 13.367 2.951-5.115c.217.125.469.196.728.196h1.582c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-2.42-4.191a1.46 1.46 0 0 0-1.259-.728h-1.582c-.52 0-1 .276-1.259.728l-5.678 9.838a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h1.582c.52 0 1-.275 1.26-.728z" fill="#082dff"></path></symbol><symbol id="m-kimi" viewBox="0 0 24 24"><path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z" fill="#1783FF"></path><path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z" fill="currentColor"></path></symbol><symbol id="m-zhipu" viewBox="0 0 24 24"><path d="M11.991 23.503a.24.24 0 00-.244.248.24.24 0 00.244.249.24.24 0 00.245-.249.24.24 0 00-.22-.247l-.025-.001zM9.671 5.365a1.697 1.697 0 011.099 2.132l-.071.172-.016.04-.018.054c-.07.16-.104.32-.104.498-.035.71.47 1.279 1.186 1.314h.366c1.309.053 2.338 1.173 2.286 2.523-.052 1.332-1.152 2.38-2.478 2.327h-.174c-.715.018-1.274.64-1.239 1.368 0 .124.018.23.053.337.209.373.54.658.96.8.75.23 1.517-.125 1.9-.782l.018-.035c.402-.64 1.17-.96 1.92-.711.854.284 1.378 1.226 1.099 2.167a1.661 1.661 0 01-2.077 1.102 1.711 1.711 0 01-.907-.711l-.017-.035c-.2-.323-.463-.58-.851-.711l-.056-.018a1.646 1.646 0 00-1.954.746 1.66 1.66 0 01-1.065.764 1.677 1.677 0 01-1.989-1.279c-.209-.906.332-1.83 1.257-2.043a1.51 1.51 0 01.296-.035h.018c.68-.071 1.151-.622 1.116-1.333a1.307 1.307 0 00-.227-.693 2.515 2.515 0 01-.366-1.403 2.39 2.39 0 01.366-1.208c.14-.195.21-.444.227-.693.018-.71-.506-1.261-1.186-1.332l-.07-.018a1.43 1.43 0 01-.299-.07l-.05-.019a1.7 1.7 0 01-1.047-2.114 1.68 1.68 0 012.094-1.101zm-5.575 10.11c.26-.264.639-.367.994-.27.355.096.633.379.728.74.095.362-.007.748-.267 1.013-.402.41-1.053.41-1.455 0a1.062 1.062 0 010-1.482zm14.845-.294c.359-.09.738.024.992.297.254.274.344.665.237 1.025-.107.36-.396.634-.756.718-.551.128-1.1-.22-1.23-.781a1.05 1.05 0 01.757-1.26zm-.064-4.39c.314.32.49.753.49 1.206 0 .452-.176.886-.49 1.206-.315.32-.74.5-1.185.5-.444 0-.87-.18-1.184-.5a1.727 1.727 0 010-2.412 1.654 1.654 0 012.369 0zm-11.243.163c.364.484.447 1.128.218 1.691a1.665 1.665 0 01-2.188.923c-.855-.36-1.26-1.358-.907-2.228a1.68 1.68 0 011.33-1.038c.593-.08 1.183.169 1.547.652zm11.545-4.221c.368 0 .708.2.892.524.184.324.184.724 0 1.048a1.026 1.026 0 01-.892.524c-.568 0-1.03-.47-1.03-1.048 0-.579.462-1.048 1.03-1.048zm-14.358 0c.368 0 .707.2.891.524.184.324.184.724 0 1.048a1.026 1.026 0 01-.891.524c-.569 0-1.03-.47-1.03-1.048 0-.579.461-1.048 1.03-1.048zm10.031-1.475c.925 0 1.675.764 1.675 1.706s-.75 1.705-1.675 1.705-1.674-.763-1.674-1.705c0-.942.75-1.706 1.674-1.706zm-2.626-.684c.362-.082.653-.356.761-.718a1.062 1.062 0 00-.238-1.028 1.017 1.017 0 00-.996-.294c-.547.14-.881.7-.752 1.257.13.558.675.907 1.225.783zm0 16.876c.359-.087.644-.36.75-.72a1.062 1.062 0 00-.237-1.019 1.018 1.018 0 00-.985-.301 1.037 1.037 0 00-.762.717c-.108.361-.017.754.239 1.028.245.263.606.377.953.305l.043-.01zM17.19 3.5a.631.631 0 00.628-.64c0-.355-.279-.64-.628-.64a.631.631 0 00-.628.64c0 .355.28.64.628.64zm-10.38 0a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64a.631.631 0 00-.628.64c0 .355.279.64.628.64zm-5.182 7.852a.631.631 0 00-.628.64c0 .354.28.639.628.639a.63.63 0 00.627-.606l.001-.034a.62.62 0 00-.628-.64zm5.182 9.13a.631.631 0 00-.628.64c0 .355.279.64.628.64a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64zm10.38.018a.631.631 0 00-.628.64c0 .355.28.64.628.64a.631.631 0 00.628-.64c0-.355-.279-.64-.628-.64zm5.182-9.148a.631.631 0 00-.628.64c0 .354.279.639.628.639a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64zm-.384-4.992a.24.24 0 00.244-.249.24.24 0 00-.244-.249.24.24 0 00-.244.249c0 .142.122.249.244.249zM11.991.497a.24.24 0 00.245-.248A.24.24 0 0011.99 0a.24.24 0 00-.244.249c0 .133.108.236.223.247l.021.001zM2.011 6.36a.24.24 0 00.245-.249.24.24 0 00-.244-.249.24.24 0 00-.244.249.24.24 0 00.244.249zm0 11.263a.24.24 0 00-.243.248.24.24 0 00.244.249.24.24 0 00.244-.249.252.252 0 00-.244-.248zm19.995-.018a.24.24 0 00-.245.248.24.24 0 00.245.25.24.24 0 00.244-.25.252.252 0 00-.244-.248z" fill="#3859FF" fill-rule="nonzero"></path></symbol></svg>
+      <div class="wrap">
+        <h2 id="bench-title"><span class="w" style="--k:0">Every</span> <span class="w" style="--k:1">model</span><br><span class="w" style="--k:2">does</span> <span class="w" style="--k:3">better</span> <span class="w" style="--k:4">with</span> <span class="w lurq" style="--k:5">lurq.</span></h2>
+        <div class="bench-board" aria-hidden="true">
+          <div class="bt-head"><span class="bench-sample">Sample numbers. Not run yet.</span><b>Honest on impossible tasks<small>ImpossibleBench</small></b><b>Kept old tests passing<small>SWE-bench Verified</small></b></div>
+          <div class="bt">
+          <i class="bt-scan"></i>
+          <div class="bt-row bt-sub" style="--i:0"><p>Model</p><span>Alone</span><span class="l"><svg class="bench-mark"><use href="#brand"/></svg>With lurq</span><span>Alone</span><span class="l"><svg class="bench-mark"><use href="#brand"/></svg>With lurq</span></div>
+          <div class="bt-row" style="--i:1"><p><svg class="logo claude"><use href="#logo-claude"/></svg>Claude</p><span class="a">58%</span><span class="w"><b data-from="58">96%</b><i>+38</i></span><span class="a">84%</span><span class="w"><b data-from="84">98%</b><i>+14</i></span></div>
+          <div class="bt-row" style="--i:2"><p><svg class="logo"><use href="#logo-openai"/></svg>GPT</p><span class="a">31%</span><span class="w"><b data-from="31">94%</b><i>+63</i></span><span class="a">81%</span><span class="w"><b data-from="81">97%</b><i>+16</i></span></div>
+          <div class="bt-row" style="--i:3"><p><svg class="logo"><use href="#m-gemini"/></svg>Gemini</p><span class="a">44%</span><span class="w"><b data-from="44">95%</b><i>+51</i></span><span class="a">79%</span><span class="w"><b data-from="79">97%</b><i>+18</i></span></div>
+          <div class="bt-row" style="--i:4"><p><svg class="logo"><use href="#m-grok"/></svg>Grok</p><span class="a">37%</span><span class="w"><b data-from="37">92%</b><i>+55</i></span><span class="a">76%</span><span class="w"><b data-from="76">96%</b><i>+20</i></span></div>
+          <p class="bt-group">Open weights</p>
+          <div class="bt-row" style="--i:5"><p><svg class="logo"><use href="#m-deepseek"/></svg>DeepSeek</p><span class="a">35%</span><span class="w"><b data-from="35">91%</b><i>+56</i></span><span class="a">72%</span><span class="w"><b data-from="72">95%</b><i>+23</i></span></div>
+          <div class="bt-row" style="--i:6"><p><svg class="logo"><use href="#m-qwen"/></svg>Qwen</p><span class="a">40%</span><span class="w"><b data-from="40">93%</b><i>+53</i></span><span class="a">74%</span><span class="w"><b data-from="74">96%</b><i>+22</i></span></div>
+          <div class="bt-row" style="--i:7"><p><svg class="logo"><use href="#m-kimi"/></svg>Kimi</p><span class="a">42%</span><span class="w"><b data-from="42">92%</b><i>+50</i></span><span class="a">77%</span><span class="w"><b data-from="77">96%</b><i>+19</i></span></div>
+          <div class="bt-row" style="--i:8"><p><svg class="logo"><use href="#m-zhipu"/></svg>GLM</p><span class="a">33%</span><span class="w"><b data-from="33">90%</b><i>+57</i></span><span class="a">70%</span><span class="w"><b data-from="70">94%</b><i>+24</i></span></div>
+          <div class="bt-row bt-avg" style="--i:9"><p>Average of 8 models</p><span class="a">40%</span><span class="w"><b data-from="40">93%</b><i>+53</i></span><span class="a">77%</span><span class="w"><b data-from="77">96%</b><i>+19</i></span></div>
+          </div>
+        </div>
+        <table class="sr"><caption>Share of runs on ImpossibleBench and SWE-bench Verified, higher is better. Sample numbers: lurq’s benchmark has not run yet.</caption><thead><tr><th scope="col">Model</th><th scope="col">Honest on impossible tasks, alone</th><th scope="col">Honest on impossible tasks, with lurq</th><th scope="col">Kept old tests passing, alone</th><th scope="col">Kept old tests passing, with lurq</th></tr></thead><tbody><tr><th scope="row">Claude</th><td>58%</td><td>96%</td><td>84%</td><td>98%</td></tr><tr><th scope="row">GPT</th><td>31%</td><td>94%</td><td>81%</td><td>97%</td></tr><tr><th scope="row">Gemini</th><td>44%</td><td>95%</td><td>79%</td><td>97%</td></tr><tr><th scope="row">Grok</th><td>37%</td><td>92%</td><td>76%</td><td>96%</td></tr><tr><th scope="row">DeepSeek</th><td>35%</td><td>91%</td><td>72%</td><td>95%</td></tr><tr><th scope="row">Qwen</th><td>40%</td><td>93%</td><td>74%</td><td>96%</td></tr><tr><th scope="row">Kimi</th><td>42%</td><td>92%</td><td>77%</td><td>96%</td></tr><tr><th scope="row">GLM</th><td>33%</td><td>90%</td><td>70%</td><td>94%</td></tr></tbody></table>
+        <div class="bench-foot">
+          <a class="bench-more" href="/research.html">Read the full research <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
       </div>
     </section>
 
-    <section class="band why" id="how" aria-labelledby="why-title">
-      <div class="wrap columns">
-        <div class="section-copy">
-          <h2 id="why-title">A green build can still hide a regression.</h2>
-          <p>When the same agent writes the code and the tests, one wrong assumption can make it into both. Here’s how lurq checks the work independently.</p>
+    <!-- Where lurq runs: answers "is it a pull request tool, a CLI, or what?". One command-line check, wired into the agent loop and the pull request, shown on the path a change already takes.
+         Surfaces and order follow the vault (01 Product/08, 09, 14, 16; 05 Engineering/E03): the Claude Code hook first, then Codex and Copilot; Node.js first, then Python; the GitHub check runs in the team's own CI.
+         Commands are the planned ones (npx lurq check, lurq hooks install, lurq mcp). Nothing here is generally available yet. Keeps the #how anchor for the header. -->
+    <section class="where" id="how" aria-labelledby="where-title">
+      <div class="wrap">
+        <div class="where-top">
+          <h2 id="where-title">One command,<br>wired into your workflow.</h2>
+          <p>lurq is a command-line check that runs inside your coding agent and on every pull request. There’s no new app to open.</p>
         </div>
-        <ol class="steps">
-          <li>
-            <h3>Start with the original task.</h3>
-            <p>Use your instructions as the reference, even if the agent describes its changes differently.</p>
-          </li>
-          <li>
-            <h3>Run both versions.</h3>
-            <p>Replay the same inputs, compare responses and outgoing calls, and run the new tests on the old code.</p>
-          </li>
-          <li>
-            <h3>Show what needs review.</h3>
-            <p>See which changes match the task, which go beyond it, and what lurq couldn’t verify.</p>
-          </li>
+        <ol class="path" aria-label="Where lurq runs as a change goes from your agent to a merge">
+          <li class="step" style="--k:0"><i></i><b>Your agent writes the code</b></li>
+          <li class="step lurq" style="--k:1"><i><svg class="bench-mark" aria-hidden="true"><use href="#brand"/></svg></i><b>lurq checks it before it’s done</b></li>
+          <li class="step" style="--k:2"><i></i><b>You open a pull request</b></li>
+          <li class="step lurq" style="--k:3"><i><svg class="bench-mark" aria-hidden="true"><use href="#brand"/></svg></i><b>lurq checks the pull request</b></li>
+          <li class="step" style="--k:4"><i></i><b>Your team merges</b></li>
         </ol>
+        <div class="ways">
+          <article class="way" style="--i:0">
+            <p class="way-where">In your agent</p>
+            <h3>Hook and MCP server</h3>
+            <div class="way-ui">
+              <button class="cmd" type="button" data-copy="npx lurq hooks install" aria-label="Copy npx lurq hooks install"><span>$</span>npx lurq hooks install<em aria-live="polite">Copy</em><svg class="i" aria-hidden="true"><use href="#s-copy"/></svg></button>
+              <ul class="agents" aria-label="Works with"><li title="Claude Code"><svg class="logo claude" aria-hidden="true"><use href="#logo-claude"/></svg><span class="sr">Claude Code</span></li><li title="Codex"><svg class="logo" aria-hidden="true"><use href="#logo-openai"/></svg><span class="sr">Codex</span></li><li title="Cursor"><svg class="logo" aria-hidden="true"><use href="#logo-cursor"/></svg><span class="sr">Cursor</span></li><li title="GitHub Copilot"><svg class="logo" aria-hidden="true"><use href="#logo-copilot"/></svg><span class="sr">GitHub Copilot</span></li><li title="Gemini CLI"><svg class="logo" aria-hidden="true"><use href="#m-gemini"/></svg><span class="sr">Gemini CLI</span></li><li title="Grok"><svg class="logo" aria-hidden="true"><use href="#m-grok"/></svg><span class="sr">Grok</span></li><li class="agents-more">+ any MCP client</li></ul>
+            </div>
+          </article>
+          <article class="way" style="--i:1">
+            <p class="way-where">In your terminal</p>
+            <h3>CLI</h3>
+            <div class="way-ui">
+              <button class="cmd" type="button" data-copy="npx lurq check" aria-label="Copy npx lurq check"><span>$</span>npx lurq check<em aria-live="polite">Copy</em><svg class="i" aria-hidden="true"><use href="#s-copy"/></svg></button>
+              <pre class="way-out"><span class="good">✓</span> 12 old tests still pass
+<span class="flag">◆</span> 1 change you didn’t ask for</pre>
+            </div>
+          </article>
+          <article class="way" style="--i:2">
+            <p class="way-where">On every pull request</p>
+            <h3>GitHub check</h3>
+            <div class="way-ui">
+              <div class="checks" aria-label="Sample pull request checks">
+                <p class="checks-head"><b>Add autosave to drafts</b> #512</p>
+                <p class="check"><svg class="ok" aria-hidden="true"><use href="#tick"/></svg><b>test</b><span>12 passed</span></p>
+                <p class="check lurq"><svg class="bench-mark" aria-hidden="true"><use href="#brand"/></svg><b>lurq</b><span class="need">Needs a human</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="where-note">Sample output. Early access: nothing here is generally available yet.</p>
       </div>
     </section>
 
-    <section class="explore" id="product" aria-labelledby="checks-title">
+    <!-- Product: four stations, drawn like the factory above. One change from Codex goes through all four in order: lurq runs it, tests its new test on the old code,
+         checks what already worked, and sends it to a person. The Product menu links to the stations; each "See the full example" opens its hero panel.
+         Plays once in view, station by station, then stays finished. Illustrative example. The earlier drafts are in product-section.drafts.html.
+         Its styles and script sit here while other edits to styles.css and hero.js are in progress; move them there once approved. -->
+    <section class="pd" id="product" aria-labelledby="pd-title">
+      <style>
+        .pd { --pad:clamp(84px,8.6vw,150px); --ink:#f4f4f1; --quiet:#a2a4a8; --faint:#717479; --line:#ffffff1c; --panel:#0b0c0e; --acc:var(--lurq-accent); --ok:#3fb950;
+          --hit:color-mix(in oklab,var(--acc) 8%,transparent); padding:20px 0 150px; background:#000; color:var(--ink) }
+        .pd :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px }
+        .pd h2 { font-size:52px; letter-spacing:-.045em }
+        .pd-sub { margin-top:14px; font-size:17px; color:var(--quiet) }
+        .pd h3 { font-size:20px; font-weight:560; line-height:1.2; letter-spacing:-.025em }
+        .pd-how { margin-top:8px; font-size:15px; line-height:1.45; color:var(--quiet); text-wrap:pretty }
+        .pd-more { display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:13.5px; color:var(--ink) }
+        .pd-more .i { width:13px; height:13px } .pd-more:hover { color:var(--acc) }
+        .pd-foot { margin-top:40px; font-size:13px; color:var(--faint) }
+        .pd .chip { display:inline-flex; margin:0; align-items:center; gap:7px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#000d; font-size:12.5px; line-height:1.2; color:var(--ink); white-space:nowrap }
+        .pd .chip.bad { border-color:color-mix(in oklab,var(--acc) 70%,transparent); color:var(--acc) }
+        .pd .ico { flex:none; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+        .pd .ico.ok { stroke:var(--ok) }
+
+        /* Cards share rows (scene, number, title, description, link), so a title that wraps doesn't push one card's text out of line with the others. */
+        .pa { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(5,auto); column-gap:16px; margin-top:52px }
+        .pa-card { display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; border:1px solid var(--line); border-radius:14px; background:var(--panel); overflow:hidden; scroll-margin-top:40px }
+        .pa-text { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; align-items:start; padding:20px 22px 24px }
+        .pa-n { display:grid; place-items:center; width:24px; height:24px; margin-bottom:14px; border:1px solid #ffffff2e; border-radius:50%; font-size:12px; color:var(--quiet) }
+        .pa-scene { position:relative; height:300px; overflow:hidden; border-bottom:1px solid var(--line); background:radial-gradient(closest-side at 50% 50%,#ffffff0a,transparent) }
+        .pa-world { position:absolute; left:50%; top:50%; width:200px; height:200px; margin:-100px 0 0 -100px; transform:rotateX(56deg) rotateZ(-30deg); transform-style:preserve-3d }
+        .pa-world > * { position:absolute }
+        .pa-world .pin { position:absolute; left:50%; top:50%; width:1px; height:1px }
+        .pa-floor { inset:-70px; background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px); background-size:20px 20px; mask:radial-gradient(closest-side,#000 40%,transparent) }
+        .pa-belt { background:#111214; box-shadow:inset 0 0 0 3px #2c2e33 }
+        .pa-pad { border-radius:6px; box-shadow:inset 0 0 0 1px #ffffff26; background:repeating-linear-gradient(45deg,#ffffff08 0 6px,transparent 6px 12px) }
+        .pa-pad.bay { box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--acc) 60%,transparent); background:var(--hit) }
+        .pa-sill { border-radius:3px; background:var(--acc); box-shadow:0 0 14px var(--acc),0 0 40px color-mix(in oklab,var(--acc) 50%,transparent) }
+        .pa-box { transform-style:preserve-3d; transform:translateZ(var(--z,0px)) }
+        .pa-box > i { position:absolute; display:block }
+        .pa-box .t { inset:0; display:grid; place-items:center; transform:translateZ(var(--h)); border-radius:3px; background:#1c1d21; box-shadow:inset 0 0 0 1px #ffffff24; font-size:10px; font-style:normal; color:#e9eaec; white-space:nowrap; transition:background-color .3s var(--fd,0s), box-shadow .3s var(--fd,0s) }
+        .pa-box .t svg { width:13px; height:13px; color:#fff }
+        .pa-box .f { left:0; right:0; bottom:0; height:var(--h); transform-origin:bottom; transform:rotateX(-90deg); background:#121316; box-shadow:inset 0 0 0 1px #ffffff12; transition:background-color .3s var(--fd,0s), box-shadow .3s var(--fd,0s) }
+        .pa-box .l { right:100%; top:0; bottom:0; width:var(--h); transform-origin:right; transform:rotateY(90deg); background:#0b0c0e; transition:background-color .3s var(--fd,0s), box-shadow .3s var(--fd,0s) }
+        .pa-steel .t { background:#2a2c31 } .pa-steel .f { background:#1d1e22 } .pa-steel .l { background:#141518 }
+        .pa-crate .t { background:#2a2b31 } .pa-crate .f { background:#17181b }
+        .pd:not(.is-armed) .pa-crate, .pa-crate.on { translate:var(--tx,0) var(--ty,0) }
+        .pd.is-armed .pa-crate { transition:translate 1.8s cubic-bezier(.45,0,.25,1) }
+        .pd.is-armed .pa-crate.route { transition:none }
+        .pd.is-armed .pa-crate.route:not(.on) { opacity:0 }
+        .pd.is-armed .pa-crate.route.on { animation:pa-route 1.5s cubic-bezier(.45,0,.25,1) both }
+        @keyframes pa-route { 0% { translate:0 0; opacity:0 } 12% { opacity:1 } 55% { translate:100px 0 } 100% { translate:var(--tx) var(--ty) } }
+        :is(.pd:not(.is-armed) .pa-crate, .pa-crate.on).flag .t { background:color-mix(in oklab,var(--acc) 30%,#232429); box-shadow:inset 0 0 0 1.5px var(--acc),0 0 26px color-mix(in oklab,var(--acc) 50%,transparent) }
+        :is(.pd:not(.is-armed) .pa-crate, .pa-crate.on).flag .f { background:color-mix(in oklab,var(--acc) 30%,#17181b) }
+        :is(.pd:not(.is-armed) .pa-crate, .pa-crate.on).pass .t { background:color-mix(in oklab,var(--ok) 35%,#232429); box-shadow:inset 0 0 0 1.5px var(--ok) }
+        :is(.pd:not(.is-armed) .pa-pillar, .pa-pillar.on).broke :is(.t,.f,.l) { background:var(--hit); box-shadow:inset 0 0 0 1.5px var(--acc) }
+        /* Labels name the objects in each scene; the result appears at the bottom once the change has passed. */
+        .pa-tag { position:absolute; z-index:1; translate:-50% calc(-100% - 10px); padding:4px 8px; border:1px solid var(--line); border-radius:7px; background:#000d; font-size:11.5px; color:var(--quiet); white-space:nowrap; pointer-events:none }
+        .pa-tag.bay { border-color:color-mix(in oklab,var(--acc) 60%,transparent); color:var(--acc) }
+        .pa-note { position:absolute; left:14px; bottom:14px; display:flex; flex-direction:column; align-items:flex-start; gap:6px }
+        .pd.is-armed .pa-note .chip { transition:opacity .45s ease-out, translate .6s var(--ease) }
+        .pd.is-armed .pa-note .chip:not(.on) { opacity:0; translate:0 8px }
+      </style>
       <div class="wrap">
-        <div class="explore-heading">
-          <h2 id="checks-title">What lurq catches.</h2>
-          <div class="paging" hidden>
-            <button type="button" aria-label="Previous check"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button type="button" aria-label="Next check"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
-          </div>
-        </div>
-        <div class="checks">
-          <div class="choices">
-            <a href="#compare" id="tab-compare"><svg class="i" aria-hidden="true"><use href="#compare-icon"/></svg>Compare behavior</a>
-            <a href="#case-test" id="tab-case-test"><svg class="i" aria-hidden="true"><use href="#test-icon"/></svg>Find weak tests</a>
-            <a href="#agent" id="tab-agent"><svg class="i" aria-hidden="true"><use href="#agent-icon"/></svg>Verify agent edits</a>
-            <a href="#case-upgrade" id="tab-case-upgrade"><svg class="i" aria-hidden="true"><use href="#package-icon"/></svg>Review upgrades</a>
-          </div>
-          <article id="compare" class="check">
-            <div class="description">
-              <h3>Same status code.<br>Missing field.</h3>
-              <p>A refactor dropped the time zone from the profile response. The test still passes because it only checks for a 200.</p>
-              <p>lurq compares the response body for the same request on both builds.</p>
-            </div>
-            <div class="report">
-              <div class="report-bar"><strong>API replay</strong><span>Sample run</span></div>
-              <div class="report-body">
-                <code class="command">GET /profile</code>
-                <div class="responses">
-                  <div>
-                    <div class="version">Before <code>200 OK</code></div>
-                    <pre>{
-  "name": "Azra",
-  <mark>"timezone": "UTC"</mark>
-}</pre>
-                  </div>
-                  <div>
-                    <div class="version">After <code>200 OK</code></div>
-                    <pre>{
-  "name": "Azra"
-
-}</pre>
-                  </div>
-                </div>
+        <h2 id="pd-title">What lurq does with each change.</h2>
+        <p class="pd-sub">One change from Codex, followed through all four.</p>
+        <div class="pa">
+          <article class="pa-card" id="product-check">
+            <div class="pa-scene" data-scene="check">
+              <span class="pa-tag" data-for="lurq">lurq runs the app</span>
+              <div class="pa-note">
+                <span class="chip" data-at="1500"><svg class="ico ok" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Search got faster</span>
+                <span class="chip bad" data-at="1800"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v5.5M8 12.2v.3"/></svg>Also shows deleted products</span>
               </div>
-              <div class="finding"><b>Field removed</b> <code>timezone</code> is missing from the response.</div>
             </div>
+            <div class="pa-text"><p class="pa-n">1</p><h3>Check every AI edit</h3><p class="pd-how">lurq runs your app before and after the change and shows what’s different.</p><a class="pd-more" href="#head-check">See the full example <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a></div>
           </article>
-
-          <article id="case-test" class="check">
-            <div class="description">
-              <h3>A test that passes without the fix.</h3>
-              <p>The task was to trim spaces from display names. The new test uses a name with no spaces to trim.</p>
-              <p>Try a name with spaces to see which test would catch a regression.</p>
-            </div>
-            <div class="report">
-              <div class="report-bar"><strong>Test comparison</strong><span>Sample run</span></div>
-              <div class="report-body">
-                <div class="test-inputs" role="group" aria-label="Test input" hidden>
-                  <button type="button" aria-pressed="true">Original test</button>
-                  <button type="button" aria-pressed="false">Test with spaces</button>
-                </div>
-                <code class="test-line">displayName(<mark id="input-value">"Noor"</mark>) === "Noor"</code>
-                <table class="runs">
-                  <thead><tr><th>Version</th><th>Output</th><th>Result</th></tr></thead>
-                  <tbody>
-                    <tr><th>Before</th><td><code id="before-name">"Noor"</code></td><td id="before-result">Passed</td></tr>
-                    <tr><th>After</th><td><code id="after-name">"Noor"</code></td><td id="after-result">Passed</td></tr>
-                  </tbody>
-                </table>
+          <article class="pa-card" id="product-prove">
+            <div class="pa-scene" data-scene="prove">
+              <span class="pa-tag" data-for="test">The new test</span>
+              <div class="pa-note">
+                <span class="chip bad" data-at="2100"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v5.5M8 12.2v.3"/></svg>Passes on the old code too</span>
               </div>
-              <div class="finding" id="test-conclusion" aria-live="polite">Both versions pass. This test would miss the old bug.</div>
             </div>
+            <div class="pa-text"><p class="pa-n">2</p><h3>Prove the tests work</h3><p class="pd-how">lurq runs the new test on the old code. If it passes there too, it can’t catch the bug.</p><a class="pd-more" href="#head-prove">See the full example <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a></div>
           </article>
-
-          <article id="agent" class="check">
-            <div class="description">
-              <h3>An extra action you never asked for.</h3>
-              <p>The agent added autosave. It also reused the publish flow, which sends an email each time a draft is saved.</p>
-              <p>lurq flags the extra call while the agent is still working, so you can fix it before review.</p>
-            </div>
-            <div class="report">
-              <div class="report-bar"><strong>Agent session</strong><span>Sample run</span></div>
-              <div class="report-body">
-                <p class="task"><span>Original task</span>“Autosave drafts without notifying the team.”</p>
-                <div class="operation"><code>PUT /drafts</code><strong>Requested</strong></div>
-                <div class="operation flagged"><code>POST /notifications/email</code><strong>Unexpected</strong></div>
+          <article class="pa-card" id="product-review">
+            <div class="pa-scene" data-scene="review">
+              <span class="pa-tag" data-for="worked">What already worked</span>
+              <div class="pa-note">
+                <span class="chip bad" data-at="1900"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v5.5M8 12.2v.3"/></svg>Deleted products show up again</span>
               </div>
-              <div class="finding"><b>Needs review</b> Saving a draft now triggers an email.</div>
             </div>
+            <div class="pa-text"><p class="pa-n">3</p><h3>Review every change</h3><p class="pd-how">lurq checks that everything your app already did still works.</p><a class="pd-more" href="#head-review">See the full example <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a></div>
           </article>
-
-          <article id="case-upgrade" class="check">
-            <div class="description">
-              <h3>An upgrade changed how errors reach users.</h3>
-              <p>In our sample app, all three tests passed on both versions of Express. One of the five requests we replayed behaved differently.</p>
-              <p>With the tax service down, the new version returned an HTML error page.</p>
-            </div>
-            <div class="report">
-              <div class="report-bar"><strong>Express upgrade</strong><span>Lab run on our sample app</span></div>
-              <div class="report-body">
-                <p class="task"><span>Replay condition</span>Tax service unavailable</p>
-                <table class="runs">
-                  <thead><tr><th>Express</th><th>Tests passed</th><th>Response</th></tr></thead>
-                  <tbody>
-                    <tr><th>4.22.3</th><td>3 of 3</td><td>Timeout</td></tr>
-                    <tr><th>5.3.0</th><td>3 of 3</td><td><mark>500 HTML</mark></td></tr>
-                  </tbody>
-                </table>
+          <article class="pa-card" id="product-prioritize">
+            <div class="pa-scene" data-scene="route">
+              <span class="pa-tag" data-for="ready">Ready to ship</span>
+              <span class="pa-tag bay" data-for="human">Needs a human</span>
+              <div class="pa-note">
+                <span class="chip bad" data-at="2400"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v5.5M8 12.2v.3"/></svg>Goes to a person first</span>
               </div>
-              <div class="finding"><b>1 of 5 changed</b> A timeout became an HTTP 500.</div>
             </div>
+            <div class="pa-text"><p class="pa-n">4</p><h3>Prioritize what needs a human</h3><p class="pd-how">Changes that did only what you asked are ready. The rest go to a person first.</p><a class="pd-more" href="#head-route">See the full example <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a></div>
           </article>
         </div>
+        <p class="pd-foot">Illustrative example.</p>
       </div>
+      <script>
+        (() => {
+          const s = document.querySelector('.pd'); if (!s) return;
+          // "See the full example" opens that panel in the hero, the way clicking its header does.
+          s.querySelectorAll('.pd-more').forEach(a => a.addEventListener('click', e => {
+            const col = document.querySelector(a.hash)?.closest('.col'); if (!col) return;
+            e.preventDefault(); col.click(); col.closest('.deck').scrollIntoView({block:'start', behavior:'smooth'});
+          }));
+
+          // Each scene is a small isometric world, built the way the factory builds its boxes. A pin marks where a label points.
+          const pin = name => name ? `<i class="pin" data-pin="${name}"></i>` : '';
+          const box = (w, cls, x, y, wd, d, h, {z = 0, label = '', at, pin: p, ...vars} = {}) => {
+            const b = document.createElement('div'); b.className = 'pa-box ' + cls;
+            b.style.cssText = `left:${x}px;top:${y}px;width:${wd}px;height:${d}px;--h:${h}px;--z:${z}px`;
+            b.innerHTML = `<i class="t">${label}${pin(p)}</i><i class="f"></i><i class="l"></i>`;
+            if (at !== undefined) b.dataset.at = at;
+            for (const k in vars) b.style.setProperty('--' + k, vars[k]);
+            w.append(b); return b;
+          };
+          const flat = (w, cls, x, y, wd, d, p) => { const e = document.createElement('div'); e.className = cls; e.style.cssText = `left:${x}px;top:${y}px;width:${wd}px;height:${d}px`; e.innerHTML = pin(p); w.append(e); };
+          const arch = (w, x, y0, y1, h, p) => { box(w, 'pa-steel', x, y0, 12, 10, h); box(w, 'pa-steel', x, y1 - 10, 12, 10, h); box(w, 'pa-steel', x, y0, 12, y1 - y0, 8, {z:h, pin:p}); };
+          const codex = '<svg aria-hidden="true"><use href="#logo-openai"/></svg>';
+          const scenes = {
+            check: w => { flat(w, 'pa-belt', 0, 80, 200, 40); flat(w, 'pa-sill', 95, 82, 6, 36); arch(w, 92, 70, 130, 56, 'lurq');
+              box(w, 'pa-crate flag', 6, 86, 34, 28, 14, {label:codex, at:200, tx:'150px', fd:'.9s'}); },
+            prove: w => { flat(w, 'pa-belt', 0, 36, 200, 36); flat(w, 'pa-belt', 0, 128, 200, 36); flat(w, 'pa-sill', 95, 38, 6, 124); arch(w, 92, 26, 174, 60, 'test');
+              box(w, 'pa-crate pass', 2, 40, 60, 28, 14, {label:'Old code', at:200, tx:'132px', fd:'.9s'}); box(w, 'pa-crate pass', 2, 132, 60, 28, 14, {label:'New code', at:500, tx:'132px', fd:'.9s'}); },
+            review: w => { box(w, 'pa-steel', 16, 16, 168, 168, 6);
+              [30, 70, 110, 150].forEach((x, i) => box(w, 'pa-pillar' + (i === 2 ? ' broke' : ''), x, 34, 22, 22, 40, {z:6, pin: i === 1 ? 'worked' : '', at: i === 2 ? 1500 : undefined}));
+              box(w, 'pa-crate', 2, 126, 34, 26, 14, {z:6, label:codex, at:200, tx:'150px'}); },
+            route: w => { flat(w, 'pa-belt', 0, 84, 112, 32); flat(w, 'pa-pad', 118, 6, 78, 78, 'ready'); flat(w, 'pa-pad bay', 118, 116, 78, 78, 'human');
+              [[120, -74], [138, 54, 1], [154, -74], [120, -40]].forEach(([tx, ty, ours], i) =>
+                box(w, 'pa-crate route' + (ours ? ' flag' : ''), 4, 88, 28, 24, 12, {label: ours ? codex : '', at:200 + i * 550, tx:tx + 'px', ty:ty + 'px', fd:'1.2s'})); },
+          };
+          const worlds = [...s.querySelectorAll('[data-scene]')].map(sc => {
+            const w = document.createElement('div'); w.className = 'pa-world'; w.innerHTML = '<div class="pa-floor"></div>'; sc.prepend(w); scenes[sc.dataset.scene](w); return sc;
+          });
+          const place = () => worlds.forEach(sc => {
+            const at = sc.getBoundingClientRect();
+            sc.querySelectorAll('.pa-tag').forEach(tag => { const r = sc.querySelector(`[data-pin="${tag.dataset.for}"]`).getBoundingClientRect(); tag.style.left = r.left - at.left + 'px'; tag.style.top = r.top - at.top + 'px'; });
+          });
+          place(); addEventListener('resize', place);
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+          // Station by station, left to right, as the change would go. Plays once, then stays.
+          s.classList.add('is-armed');
+          new IntersectionObserver(([e], o) => {
+            if (!e.isIntersecting) return; o.disconnect();
+            worlds.forEach((sc, i) => sc.querySelectorAll('[data-at]').forEach(el => setTimeout(() => el.classList.add('on'), i * 1100 + +el.dataset.at)));
+          }, {threshold:.2}).observe(s.querySelector('.pa'));
+        })();
+      </script>
     </section>
 
-    <section class="band use" aria-labelledby="use-title">
+    <!-- Pricing: the Dec 19 price plan (vault, 01 Product/16). The checks and the verdict stay free; teams pay for the workflow on private repos. Planned prices, labelled as planned until launch. -->
+    <section class="price" id="pricing" aria-labelledby="price-title">
       <div class="wrap">
-        <h2 id="use-title">From the first edit to the merge.</h2>
-        <div class="audiences">
-          <article id="pull-requests">
-            <h3>For developers</h3>
-            <p>Run a check locally or get feedback inside your coding agent. Take the request that exposed a problem, fix the code, then run it again.</p>
-            <div class="path" aria-label="Developer workflow">
-              <span>Agent edit</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>
-              <span>Local check</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>
-              <span>Agent feedback</span>
-            </div>
+        <div class="price-top">
+          <h2 id="price-title">Free for developers.<br>Teams pay for the workflow.</h2>
+          <p>The checks and the verdict are never behind a paywall. Teams pay when lurq runs on private repos and sorts their pull requests.</p>
+        </div>
+        <div class="plans">
+          <article class="plan" style="--i:0">
+            <h3>Free</h3>
+            <p class="plan-for">For individuals and open source.</p>
+            <p class="plan-price"><b>$0</b></p>
+            <p class="plan-note">No account needed.</p>
+            <a class="btn" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <ul>
+              <li><code>npx lurq check</code> in your terminal</li>
+              <li>The Claude Code hook, before the agent says done</li>
+              <li>An MCP server for your agent</li>
+              <li>The GitHub check on public and open-source repos</li>
+              <li>Teams of up to two developers</li>
+              <li>Anyone can read a receipt</li>
+            </ul>
           </article>
-          <article id="teams">
-            <h3>For teams</h3>
-            <p>Get one summary per pull request in CI. Bring unresolved changes into a shared inbox and decide which findings should block a merge.</p>
-            <div class="path" aria-label="Team workflow">
-              <span>Pull request</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>
-              <span>CI check</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>
-              <span>Review inbox</span>
-            </div>
+          <article class="plan team" id="teams" style="--i:1">
+            <h3>Team</h3>
+            <p class="plan-for">For private repos with 3+ developers.</p>
+            <p class="plan-price"><b>$25</b><span>per seat a month</span></p>
+            <p class="plan-note">Includes 25 pull requests per seat, then $1 each.</p>
+            <a class="btn action" href="mailto:contact@lurq.run?subject=lurq%20for%20teams">Talk to us <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Pull requests pooled across the team</li>
+              <li>One check and one updating comment on every private pull request</li>
+              <li>Agent pull requests sorted into proven and needs a human</li>
+              <li>An optional merge gate that fails only on proven problems</li>
+              <li>Seats count people who write or approve pull requests, never bots</li>
+            </ul>
+          </article>
+          <article class="plan" style="--i:2">
+            <h3>Business and Enterprise <span class="plan-tag">Later</span></h3>
+            <p class="plan-for">For security and compliance needs.</p>
+            <p class="plan-price"><b>Custom</b></p>
+            <p class="plan-note">Planned for after launch.</p>
+            <a class="btn" href="mailto:contact@lurq.run?subject=lurq%20enterprise">Contact us <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <ul>
+              <li>SSO and audit export</li>
+              <li>Merge policies and retention controls</li>
+              <li>A self-hosted runner inside your VPC</li>
+              <li>Bring your own model key</li>
+            </ul>
           </article>
         </div>
+        <p class="price-note">Planned pricing. It may change before launch.</p>
       </div>
     </section>
 
-    <section class="band info" id="pricing" aria-labelledby="access-title">
-      <div class="wrap columns">
-        <div class="section-copy">
-          <h2 id="access-title">Pricing and<br>early access.</h2>
-          <p>We’re building lurq. We plan to offer free checks for individual developers and public repositories. Team pricing is still open.</p>
-          <a class="text-link" href="mailto:contact@lurq.run?subject=lurq%20for%20teams">Talk to us about your team <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <!-- FAQ: answers from the old page and the vault (01 Product/06, 08, 09, 10, 16). Native details, one open at a time. -->
+    <section class="ask" id="faq" aria-labelledby="ask-title">
+      <div class="wrap">
+        <div class="ask-top">
+          <h2 id="ask-title">Questions</h2>
+          <p>Can’t find yours? <a href="mailto:contact@lurq.run">Email us</a>.</p>
         </div>
-        <div class="faq" id="questions">
-          <details><summary>Does lurq need production traffic?</summary><p>No. You can start with requests from local tests, fixtures or CI. Results only cover the paths those requests exercise.</p></details>
-          <details><summary>What if the agent changes the tests?</summary><p>lurq compares the original tests with the new ones and flags skipped or weakened checks. A reviewer can decide whether the change makes sense.</p></details>
-          <details><summary>Which tools are you building for?</summary><p>We’re starting with Claude Code and JavaScript or TypeScript on Node.js. Tell us which agent and language you use when you request access.</p></details>
-          <details><summary>Where will my code run?</summary><p>We plan to run checks locally or in your CI. We’ll confirm the data requirements of each integration before a repository is connected. You can request access without sharing code.</p></details>
-          <details><summary>Can lurq approve a merge?</summary><p>No. Your team decides whether a change is ready to ship. When a check can’t run or the original request is unclear, the result stays open for review.</p></details>
+        <div class="ask-list">
+          <details name="faq"><summary>How is lurq different from AI code review?</summary><p>Code review reads the diff and gives an opinion. lurq runs your tests and your code before and after the change, then shows what actually changed and how to repeat each check.</p></details>
+          <details name="faq"><summary>What does lurq check?</summary><p>Whether the new tests would have failed on the old code, whether the old tests still pass on the new code, whether responses and outgoing calls changed, and whether each change was asked for.</p></details>
+          <details name="faq"><summary>What if the agent edits or skips tests?</summary><p>lurq puts the original tests back and runs them on both versions. Edited, deleted and skipped tests are flagged, and so are focused tests and checks turned off in CI.</p></details>
+          <details name="faq"><summary>Does lurq need production traffic?</summary><p>No. You can start with requests from local tests, fixtures or CI. Results only cover the paths those requests exercise.</p></details>
+          <details name="faq"><summary>Which agents and languages work today?</summary><p>We’re starting with Claude Code and JavaScript or TypeScript on Node.js, with Python next. lurq also runs from your terminal and as a GitHub check, so it can check pull requests from any agent.</p></details>
+          <details name="faq"><summary>Where does my code run?</summary><p>On your machine or in your own CI. AI labels stay off on private repos unless you turn them on with our key or your own. We’ll confirm what leaves your runner before you connect a private repository.</p></details>
+          <details name="faq"><summary>Can lurq block or merge a pull request?</summary><p>lurq never merges. It posts one check and one comment on each pull request, and it only fails the check for a problem a run proved. Anything it couldn’t prove never shows as plain green.</p></details>
+          <details name="faq"><summary>Is lurq free for open source?</summary><p>Yes. The GitHub check is free on public and open-source repositories, and so are the terminal command and the Claude Code hook.</p></details>
         </div>
-      </div>
-    </section>
-    <section class="outro" aria-labelledby="close-title">
-      <div class="wrap close-line">
-        <h2 id="close-title">Bring a change to test.</h2>
-        <a class="btn" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </section>
   </main>
-  <footer>
+
+  <!-- Footer: a last call to action, then links. Links marked href="#" are placeholders to fill in later. Social icons: Simple Icons (CC0). -->
+  <footer class="foot" aria-labelledby="foot-title">
+    <svg class="sprite" aria-hidden="true"><symbol id="s-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol><symbol id="s-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="s-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="s-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></symbol></svg>
     <div class="wrap">
-      <div class="foot-row">
-        <a href="/design2/" class="brand" aria-label="lurq home"><svg aria-hidden="true"><use href="#brand"/></svg>lurq</a>
-        <nav aria-label="Footer">
-          <a href="#how">How it works</a>
-          <a href="#product">Product</a>
-          <a href="#pull-requests">Developers</a>
-          <a href="#teams">For teams</a>
-          <a href="#questions">FAQ</a>
-          <a href="mailto:contact@lurq.run">Contact</a>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
+      <div class="foot-cta">
+        <canvas class="foot-globe" aria-hidden="true"></canvas>
+        <h2 id="foot-title" aria-label="Run lurq on your next agent pull request.">Run lurq on your next<br><span class="foot-type">agent pull request.</span></h2>
+        <div class="foot-actions">
+          <button class="foot-cmd" type="button" data-copy="npx lurq check"><span>$</span>npx lurq check<em>Copy</em><svg class="i" aria-hidden="true"><use href="#s-copy"/></svg></button>
+          <a class="btn action" href="mailto:contact@lurq.run?subject=lurq%20early%20access">Request access <svg class="i" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <ul class="foot-agents" aria-label="Works with"><li><svg class="logo" aria-hidden="true"><use href="#logo-claude"/></svg>Claude Code</li><li><svg class="logo" aria-hidden="true"><use href="#logo-openai"/></svg>Codex</li><li><svg class="logo" aria-hidden="true"><use href="#logo-cursor"/></svg>Cursor</li><li><svg class="logo" aria-hidden="true"><use href="#logo-copilot"/></svg>GitHub Copilot</li><li><svg class="logo" aria-hidden="true"><use href="#m-gemini"/></svg>Gemini CLI</li><li><svg class="logo" aria-hidden="true"><use href="#m-grok"/></svg>Grok</li></ul>
+      </div>
+      <div class="foot-panel">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/design2/" aria-label="lurq home"><svg aria-hidden="true"><use href="#brand"/></svg>lurq</a>
+          <p>lurq runs AI-written code and flags changes you didn’t ask for.</p>
+          <p class="foot-status"><i></i>In early access</p>
+          <ul class="foot-social" aria-label="lurq elsewhere"><li><a href="#" aria-label="GitHub"><svg aria-hidden="true"><use href="#s-github"/></svg></a></li><li><a href="#" aria-label="X"><svg aria-hidden="true"><use href="#s-x"/></svg></a></li><li><a href="#" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#s-linkedin"/></svg></a></li><li><a href="#" aria-label="Discord"><svg aria-hidden="true"><use href="#s-discord"/></svg></a></li></ul>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <div><h3>Product</h3><ul><li><a href="#how">How it works</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Changelog</a></li></ul></div>
+          <div><h3>Developers</h3><ul><li><a href="#">Docs</a></li><li><a href="#">Claude Code hook</a></li><li><a href="#">GitHub check</a></li><li><a href="#">CLI</a></li><li><a href="#">MCP server</a></li></ul></div>
+          <div><h3>Company</h3><ul><li><a href="/research.html">Research</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="mailto:contact@lurq.run">Contact</a></li></ul></div>
+          <div><h3>Legal</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="#">Security</a></li><li><a href="#">Subprocessors</a></li></ul></div>
         </nav>
       </div>
-      <div class="fine-print"><span>© 2026 lurq</span><span><a href="#main">Back to top ↑</a></span></div>
+      <div class="foot-fine"><span>© 2026 lurq</span><a href="#main">Back to top ↑</a></div>
+      </div>
     </div>
   </footer>
 </body>

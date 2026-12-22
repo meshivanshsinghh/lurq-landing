@@ -8,6 +8,7 @@ export const pages = ['index', 'method', 'research', 'verify', 'terms', 'privacy
 const assets = [
   ...['index.html', 'styles.css', 'tokens.css', 'base.css', 'hero.js'].map(name => 'design2/'+name),
   ...['hero-1', 'hero-2'].flatMap(dir => ['index.html', 'styles.css', 'hero.js'].map(name => 'design2/'+dir+'/'+name)),
+  ...['abhishek', 'himanshu'].map(name => 'design2/people/'+name+'.jpg'),
   ...['design3', 'design4'].flatMap(dir => ['index.html', 'styles.css', 'nav.js'].map(name => dir+'/'+name)),
   ...['nvidia','google','walmart','netflix','yc','northeastern'].map(name => 'assets/logos/'+name+'.svg'),
   'assets/training-maze.jpg', 'assets/maze-study.jpg', 'assets/mountain.svg',
