@@ -7,6 +7,8 @@ import {resolve, extname} from 'node:path';
 export const pages = ['index', 'method', 'research', 'verify', 'terms', 'privacy'];
 const assets = [
   ...['index.html', 'styles.css', 'tokens.css', 'base.css', 'hero.js'].map(name => 'design2/'+name),
+  ...['hero-1', 'hero-2'].flatMap(dir => ['index.html', 'styles.css', 'hero.js'].map(name => 'design2/'+dir+'/'+name)),
+  ...['design3', 'design4'].flatMap(dir => ['index.html', 'styles.css', 'nav.js'].map(name => dir+'/'+name)),
   ...['nvidia','google','walmart','netflix','yc','northeastern'].map(name => 'assets/logos/'+name+'.svg'),
   'assets/training-maze.jpg', 'assets/maze-study.jpg', 'assets/mountain.svg',
   ...['dates', 'holdout', 'loophole', 'census', 'every'].map(name => 'assets/covers/'+name+'.svg'), 'main.js', 'motion.js', 'study-data.js', 'assets/humaneval-study.py', 'styles.css', 'mark.svg', 'fixture.js', 'sample.json', 'verify.js',
@@ -23,7 +25,7 @@ export const files = new Set([...pages.map(name => name+'.html'), ...assets]);
 export function preview(port = 0) {
   return createServer(async (req, res) => {
     const path = req.url.split('?')[0].slice(1);
-    const file = path === 'design2' || path === 'design2/' ? 'design2/index.html' : path || 'index.html';
+    const file = /^design2(\/hero-[12])?\/?$|^design[34]\/?$/.test(path) ? path.replace(/\/?$/, '/index.html') : path || 'index.html';
     if (!files.has(file)) return res.writeHead(404).end();
     try {
       const data = await readFile(new URL('../'+file, import.meta.url));

@@ -1,0 +1,80 @@
+/* Hallmark · shape: Masthead · genre: atmospheric · theme: brand · posture: night field, the mark drawn as two runs of one structure · job: try · hero: type over a computed object · signature: the lurq mark built from thousands of points, one run diverging · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, the artwork carries the product until the next section names it */
+/* Hallmark · waive 37 · Commit is the wordmark only · the project sets UI, prose and code in Hanken, Garamond and Fragment */
+/* Hallmark · waive 24b · .affiliations and .affiliation-label · the logo strip keeps the main page's own spacing, copied exactly as the founder asked */
+@import url("/design2/tokens.css");
+@import url("/design2/base.css");
+
+:root { --font-strip: Arial, sans-serif; --fg: var(--color-night-ink); --fg-muted: var(--color-night-muted); --line-strong: var(--color-night-rule); --focus: var(--color-night-ink); }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 0; }
+body { font-size: 1.0625rem; background: var(--color-night); color: var(--fg); }
+body :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); background: var(--color-surface); color: var(--color-ink); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-control); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* The field stays on screen while the hero scrolls off and the next section arrives over it. */
+.stage { position: relative; }
+.field { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
+.field canvas { display: block; width: 100%; height: 100%; }
+.mast, main { position: relative; z-index: 1; }
+
+/* Mast */
+.mast { display: flex; align-items: center; gap: var(--space-xl); min-height: 64px; font-size: var(--text-md); font-weight: 500; letter-spacing: -0.012em; }
+.brand { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; text-decoration: none; color: var(--color-night-ink); }
+.mark { fill: none; stroke: currentColor; stroke-width: 4; }
+.brand .mark { width: 20px; height: 28px; }
+.brand span { font: 400 1.875rem/1 var(--font-outlier); letter-spacing: -0.08em; }
+.mast nav { display: flex; gap: var(--space-xl); margin-left: auto; }
+.mast nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--color-night-muted); white-space: nowrap; transition: color var(--dur-micro) var(--ease-out); }
+.mast nav a:hover { color: var(--color-night-ink); }
+.mast-action { display: inline-flex; align-items: center; min-height: 40px; padding-inline: var(--space-md); border: 1px solid var(--color-night-rule); border-radius: var(--radius-control); color: var(--color-night-ink); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.mast-action:hover { background: var(--color-night-ink); color: var(--color-night); }
+.mast-action:active { transform: translateY(1px); }
+
+/* Buttons */
+.actions { display: flex; gap: var(--space-sm); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding-inline: var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-control); background: var(--color-night-ink); color: var(--color-night); font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out); }
+.button:hover { background: var(--color-surface); }
+.button:active { transform: translateY(1px); }
+.button-ghost { background: color-mix(in oklab, var(--color-night) 55%, transparent); color: var(--fg); border-color: var(--line-strong); font-weight: 500; }
+.button-ghost:hover { background: var(--color-night-3); }
+
+/* Hero: the line on the left, the object on the right, the affiliations on the floor of the first screen. */
+.hero { display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100svh - 64px); }
+.pitch { padding-top: clamp(var(--space-xl), 11svh, 120px); }
+.hero h1 { text-wrap: balance; font-size: clamp(96px, min(11.4vw, 19svh), 172px); font-weight: 520; line-height: 0.9; letter-spacing: -0.058em; }
+.lede { max-width: 25em; margin-top: clamp(var(--space-lg), 4.4svh, var(--space-xl)); font-size: clamp(1.1875rem, 1.45vw, 1.375rem); line-height: 1.42; letter-spacing: -0.012em; color: var(--fg-muted); text-wrap: pretty; }
+.hero .actions { margin-top: clamp(var(--space-lg), 4.4svh, var(--space-xl)); }
+
+/* The start of the next section. The lane labels live on the field and are placed by the script on the lanes it draws. */
+.how { position: relative; min-height: 100svh; }
+.how-head { padding-top: clamp(var(--space-2xl), 14svh, 140px); }
+.how h2 { max-width: 12em; font-size: clamp(2.75rem, 2.4vw + 1.25rem, 4rem); font-weight: 540; line-height: 1; letter-spacing: -0.045em; }
+.how-head p { max-width: 30em; margin-top: var(--space-lg); font-size: 1.1875rem; line-height: 1.5; color: var(--fg-muted); }
+.field .lane { position: absolute; left: var(--lane-x, 64px); top: 0; font-size: var(--text-sm); font-weight: 500; color: var(--fg-muted); transform: translateY(calc(var(--lane-y, 0px) - 50%)); transition: opacity var(--dur-long) var(--ease-out); }
+.field .lane-before { --lane-y: var(--before-y); }
+.field .lane-after { --lane-y: var(--after-y); color: var(--fg); }
+/* The labels belong to the drawing: without a script there is no drawing, so there are no labels. */
+html:not(.js) .field .lane { display: none; }
+.js .field:not(.is-set) .lane { opacity: 0; }
+
+/* Affiliations: the main page's strip, spacing and motion unchanged, its logos turned light for the night ground. */
+.affiliations { width: 100%; max-width: 1920px; margin: auto; padding-bottom: clamp(42px, 5vw, 88px); }
+.affiliation-label { margin: 0 auto clamp(18px, 2.8svh, 30px); font-weight: 470; font-size: clamp(15px, 1.1vw, 19px); color: var(--fg-muted); letter-spacing: -0.012em; text-align: center; }
+.logo-strip { display: flex; align-items: center; overflow: clip; min-height: 48px; font-size: clamp(15px, 1.38vw, 26px); }
+.logo-set { display: flex; align-items: center; justify-content: space-evenly; gap: 1.5em; flex-wrap: wrap; flex: 0 0 100%; padding-inline: 3%; color: var(--color-night-ink); }
+.logo-set img { width: auto; height: 1.52em; filter: brightness(0) invert(1); opacity: 0.86; }
+.logo-set .google { height: 1.8em; transform: translateY(0.15em); }
+.logo-set .netflix { height: 1.43em; }
+.logo-set .walmart { height: 1.7em; }
+.logo-set .northeastern { height: 2.32em; }
+.logo-set .yc { display: flex; align-items: center; gap: 0.32em; font: 500 1.08em var(--font-strip); letter-spacing: -0.035em; opacity: 0.86; }
+.yc img { height: 1.66em; filter: grayscale(1) invert(1) brightness(1.5) contrast(1.2); opacity: 1; }
+@keyframes logos { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .affiliations.moving .logo-strip { mask-image: linear-gradient(90deg, transparent, var(--color-night) 8%, var(--color-night) 92%, transparent); }
+  .moving .logo-set { --gap: clamp(80px, 8vw, 156px); flex: 0 0 auto; width: max-content; min-width: 100%; flex-wrap: nowrap; justify-content: space-around; gap: var(--gap); padding-inline: calc(var(--gap) / 2); animation: logos 34s -30.1s linear infinite; }
+  @media (hover: hover) { .logo-strip:hover .logo-set { animation-play-state: paused; } }
+}
+@media (prefers-reduced-motion: reduce) { .logo-set[aria-hidden] { display: none; } }

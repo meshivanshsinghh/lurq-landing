@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lurq | Know what changed</title>
+  <meta name="description" content="lurq runs your code before and after an AI edit to catch unintended changes, even when tests pass.">
+  <meta name="robots" content="noindex">
+  <script>
+    document.documentElement.classList.add('js');
+    // A reload always starts at the top. Links and Back keep their normal behaviour.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      addEventListener('pageshow', () => requestAnimationFrame(() => { scrollTo(0, 0); history.scrollRestoration = 'auto'; }), { once: true });
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="preload" href="/assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/design2/hero-2/styles.css">
+  <script defer src="/design2/hero-2/hero.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="stage">
+    <!-- The artwork: the lurq mark engraved as two runs of the same stroke. Drawn from code, held on screen while the hero scrolls away. -->
+    <div class="field" aria-hidden="true">
+      <canvas></canvas>
+      <p class="lane lane-before">Before the edit</p>
+      <p class="lane lane-after">After the edit</p>
+    </div>
+
+    <header class="mast container">
+      <a class="brand" href="/design2/hero-2/" aria-label="lurq home">
+        <svg class="mark" viewBox="0 0 22 30" aria-hidden="true"><path d="M7.72 9.1 16.84 18.24 7.72 27.4" stroke-opacity=".5"/><path d="M14.24 2.56 5.12 11.72 14.24 20.88"/></svg>
+        <span>lurq</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#pull-requests">Pull requests</a>
+        <a href="#teams">For teams</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="mast-action" href="mailto:contact@lurq.run">Contact</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="plate container">
+          <h1 id="title">Know<br>what<br>changed.</h1>
+          <!-- The mark is drawn on the field, in this column. -->
+          <div class="figure" aria-hidden="true"></div>
+          <div class="pitch">
+            <p class="lede">lurq runs your code before and after an AI edit to catch unintended changes, even when tests pass.</p>
+            <div class="actions">
+            <a class="button" href="mailto:contact@lurq.run?subject=lurq%20private%20beta&amp;body=The%20agent%20I%20use%3A%20%0D%0AMy%20repo%27s%20language%3A%20">Join the private beta</a>
+            <!-- Owner: put the hosted demo video's URL in data-video-url. With a URL, this becomes "Watch demo". -->
+            <a class="button button-ghost" href="#how" data-video-url="">See how it works</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="affiliations" aria-label="Individual user affiliations" data-clear>
+          <p class="affiliation-label">Used by founders and builders from</p>
+          <div class="logo-strip">
+            <div class="logo-set">
+              <img src="/assets/logos/nvidia.svg" alt="NVIDIA" width="656" height="120">
+              <img class="google" src="/assets/logos/google.svg" alt="Google" width="272" height="92">
+              <img class="netflix" src="/assets/logos/netflix.svg" alt="Netflix" width="1024" height="277">
+              <img class="walmart" src="/assets/logos/walmart.svg" alt="Walmart" width="956" height="226">
+              <span class="yc" role="img" aria-label="A founder of a Y Combinator company"><img src="/assets/logos/yc.svg" alt="" width="256" height="256">Combinator</span>
+              <img class="northeastern" src="/assets/logos/northeastern.svg" alt="Northeastern University" width="247" height="79">
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- The start of the next section: the mark unfolds until its two strokes lie flat, one above the other. -->
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="container how-head">
+          <h2 id="how-title" data-clear>Every edit runs twice.</h2>
+          <p data-clear>Your tests check what someone thought to test. lurq runs the same requests through your software before and after the edit, and shows exactly where the two runs part.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

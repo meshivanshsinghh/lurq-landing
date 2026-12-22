@@ -1,0 +1,55 @@
+@font-face { font-family: Hanken; src: url("/assets/fonts/hankengrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Commit; src: url("/assets/fonts/commit-mono-lurq.woff") format("woff"); font-display: block; }
+
+* { box-sizing: border-box }
+:root {
+  --coal: #111719;
+  --pale: #f1f6f4;
+  --soft: #f1f6f4c7;  /* links and descriptions, about 11:1 on coal */
+  --dim: #f1f6f499;   /* the indicator at rest */
+  --line: #f1f6f440;  /* the vertical rule and hairlines */
+  --sea: #96eccd;
+  --sea-up: #b9f3de;
+  --back: var(--sea);
+  --pad: clamp(65px, 7vw, 126px);
+  --bar: clamp(72px, 9svh, 84px);
+  color: var(--pale);
+  background: var(--coal);
+  font: 400 16px/1.5 Hanken, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body, ul { margin: 0 }
+ul { padding: 0; list-style: none }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+svg { display: block; fill: none }
+[hidden] { display: none !important }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 5px; border-radius: 3px }
+
+.bar { position: relative; z-index: 10; display: flex; align-items: center; height: var(--bar); padding: 0 var(--pad); background: var(--coal) }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 400 31px/1 Commit, ui-monospace, monospace; letter-spacing: -.075em }
+.brand svg { width: 22px; height: 30px }
+.rule { width: 1px; height: 24px; margin: 0 26px 0 24px; background: var(--line) }
+
+.product button, .links a { font-size: 16px; font-weight: 500; letter-spacing: -.01em; color: var(--soft); padding: 10px 0 }
+.product button { display: inline-flex; align-items: center; gap: 7px }
+.product button svg { width: 12px; height: 12px; stroke: var(--dim); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s }
+.product button:hover, .links a:hover { color: var(--pale) }
+.product button[aria-expanded="true"] { color: var(--sea) }
+.product button[aria-expanded="true"] svg { stroke: var(--sea); transform: rotate(180deg) }
+
+.links { display: flex; align-items: center; gap: 30px; margin-left: auto }
+.links .action { margin-left: 6px; padding: 0 18px; line-height: 40px; border-radius: 7px; background: var(--sea); color: var(--coal); font-weight: 600 }
+.links .action:hover { background: var(--sea-up); color: var(--coal) }
+
+/* The open index hangs from a gutter-to-gutter hairline and overlays the page. */
+.panel { position: absolute; top: 100%; left: 0; right: 0; padding: 0 var(--pad) 46px; background: var(--coal); border-bottom: 1px solid #f1f6f41a }
+.panel ul { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-auto-flow: column; row-gap: 30px; padding-top: 38px; border-top: 1px solid var(--line) }
+.panel a { display: inline-grid; gap: 5px }
+.panel b { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em }
+.panel span { font-size: 16px; line-height: 1.4; color: var(--soft) }
+.panel a:hover b { color: var(--sea) }
+.panel a:hover span { color: var(--pale) }
+.panel a:focus-visible { outline-offset: 9px }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

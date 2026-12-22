@@ -1,7 +1,7 @@
 @font-face { font-family: Hanken; src: url("/assets/fonts/hankengrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: Garamond; src: url("/assets/fonts/ebgaramond.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Fragment; src: url("/assets/fonts/fragmentmono.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: Commit; src: url("/assets/fonts/commit-mono-lurq.woff") format("woff"); font-display: swap; }
+@font-face { font-family: Commit; src: url("/assets/fonts/commit-mono-lurq.woff") format("woff"); font-display: block; }
 
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -28,6 +28,13 @@
   --color-accent-ink: var(--color-surface);
   --color-accent-hover: oklch(32% 0.02 262);
   --color-focus: oklch(48% 0.19 258);
+
+  /* Ultramarine: lurq's one strong colour. Full blue only for the key demonstration; tints and small details elsewhere. */
+  --color-blue: #2547eb;
+  --color-blue-wash: color-mix(in oklab, #2547eb 10%, var(--color-paper));
+  --color-blue-ink: color-mix(in oklab, #fff 82%, #2547eb);
+  /* Claude's own orange, for its small mark only. */
+  --color-claude: #d97757;
 
   /* The five verdict hues: one set, none of them the theme. Ink for text on the slip, wash for row grounds. */
   --color-asked: oklch(50% 0.095 164);

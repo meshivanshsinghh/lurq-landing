@@ -1,0 +1,61 @@
+@font-face { font-family: Hanken; src: url("/assets/fonts/hankengrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Commit; src: url("/assets/fonts/commit-mono-lurq.woff") format("woff"); font-display: block; }
+
+/* Design C: pale lilac canvas, plum type, one berry action. Quiet tones are plum mixed into the lilac. */
+:root {
+  --lilac: #f5f1fb;
+  --sheet: #fbf9fe;
+  --plum: #2d153d;
+  --plum-quiet: #6b587a;
+  --hair: #2d153d1f;
+  --berry: #932454;
+  --berry-deep: #7a1c45;
+  --pad: clamp(65px, 7vw, 126px);
+  --bar: 81px;
+  color: var(--plum);
+  background: var(--lilac);
+  font: 500 15px/1.4 Hanken, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, ul { margin: 0 }
+ul { padding: 0; list-style: none }
+a { color: inherit; text-decoration: none }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+svg { display: block; fill: none }
+[hidden] { display: none !important }
+.icons { position: absolute; pointer-events: none }
+:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px }
+
+.mast { position: sticky; top: 0; z-index: 20; background: var(--lilac) }
+.bar { display: flex; align-items: center; gap: 36px; width: calc(100% - 2 * var(--pad)); max-width: 1344px; height: var(--bar); margin: 0 auto }
+
+/* The lockup (symbol and wordmark) is centered on the viewport; the header, not the bar, is its containing block.
+   The symbol's ink starts 2px inside its box, so 2px of right padding puts the ink center on the box center too. */
+.brand { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 8px; padding-right: 2px; font: 400 31px/1 Commit, ui-monospace, monospace; letter-spacing: -.075em; --back: #a07fba }
+.brand svg { width: 22px; height: 30px }
+
+nav { flex: 1; display: flex; align-items: center; gap: 36px }
+nav > a, .product { display: flex; align-items: center; padding: 12px 0; border-radius: 4px; transition: color .15s }
+nav > a:hover, .product:hover, .product[aria-expanded=true] { color: var(--berry) }
+.far { margin-left: auto }
+.product { gap: 5px }
+.product .i { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: .7 }
+.product[aria-expanded=true] .i { rotate: 180deg; opacity: 1 }
+
+.action { display: flex; align-items: center; min-height: 41px; padding: 0 20px; border-radius: 999px; background: var(--berry); color: #fff; font-weight: 600; transition: background-color .15s }
+.action:hover { background: var(--berry-deep) }
+
+/* The band spans the viewport so it reads as the header opening downward; its columns keep the page gutters. */
+.band { position: absolute; top: 100%; left: 0; right: 0; background: var(--sheet); border-top: 1px solid var(--hair); box-shadow: 0 1px 0 var(--hair), 0 28px 40px -30px #2d153d40 }
+.band ul { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 56px; width: calc(100% - 2 * var(--pad)); max-width: 1344px; margin: 0 auto; padding: 24px 0 28px }
+.band li { position: relative }
+.band li + li::before { content: ""; position: absolute; left: -28px; top: 0; bottom: 0; width: 1px; background: var(--hair) }
+.band a { display: grid; gap: 6px; padding: 8px 0; border-radius: 4px }
+.band strong { font-size: 16px; font-weight: 600 }
+.band span { max-width: 30ch; font-weight: 400; line-height: 1.45; color: var(--plum-quiet) }
+.band a:hover strong, .band a:focus-visible strong { color: var(--berry) }
+.band a:focus-visible { outline-offset: 8px }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
